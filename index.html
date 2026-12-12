@@ -149,7 +149,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .next li b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.1;margin-bottom:8px;color:var(--ink)}
 footer{color:var(--dim);font-size:15px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.pj,.frame figure{transition:none!important}}
+.hero{position:relative}.hero>.wrap{position:relative;z-index:1}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.stage .panel{cursor:pointer}
+.spot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px}
+.spot[hidden]{display:none}
+.spot .bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,#14245acc,#05080fee 70%);backdrop-filter:blur(6px);animation:fade .35s ease-out}
+.spot .box{position:relative;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center;max-width:980px}
+.spot .media{height:min(78svh,720px);aspect-ratio:9/16;max-width:88vw;border-radius:16px;overflow:hidden;border:1px solid var(--gold2);box-shadow:0 0 0 1px #e3c88f44,0 30px 80px -10px #000,0 0 70px #4a78ff55;background:#0e1730;transform-origin:center}
+.spot .media video,.spot .media img{width:100%;height:100%;object-fit:cover;display:block}
+.spot .cap{max-width:340px;animation:fade .5s .15s ease-out both}
+.spot .cap h3{font-size:clamp(34px,4vw,48px);line-height:1}
+.spot .cap p{color:var(--dim);margin:12px 0 20px}
+.spot .x{position:absolute;top:-6px;right:-6px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold2);background:#0a1020;color:var(--gold);font-size:24px;cursor:pointer;z-index:2}
+@media(max-width:700px){.spot .media{height:62svh}.spot .cap{text-align:center}.spot .x{top:-14px;right:0}}
+@keyframes fade{from{opacity:0}}
+.mo .bar{transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.months:not(.grown) .bar{width:6%!important}
+.months.grown .mo.peak .bar{animation:peak 2.4s 1.1s ease-in-out infinite alternate}
+@keyframes peak{to{box-shadow:0 0 38px #e3c88fbb}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mo .bar{transition:none}.months:not(.grown) .bar{width:auto}.spot .bg,.spot .cap{animation:none}.card,.pj,.frame figure{transition:none!important}}
 </style>
 </head>
 <body>
@@ -274,6 +293,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div>
 </footer>
 
+<div class="spot" id="spot" hidden role="dialog" aria-modal="true" aria-labelledby="spotT"><div class="bg"></div><div class="box"><button class="x" aria-label="Close">&times;</button><div class="media" id="spotM"></div><div class="cap"><h3 class="gold" id="spotT"></h3><p id="spotP"></p><a class="btn pri" id="spotA" target="_blank" rel="noopener"></a></div></div></div>
 <script>
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -288,11 +308,11 @@ let ang=0,camTilt=-11,rad=300,drag=null,spin=0;const vel=RM?0:.12;
 const layout=()=>{const pw=Math.max(100,Math.min(190,stage.clientWidth/4)),ph=pw*1.78,fr=rad=(pw/2)/Math.tan(Math.PI/posters.length)*1.12;ring.style.setProperty('--pw',pw+'px');const f=fr*1.12;Object.assign(floor.style,{width:2*f+'px',height:2*f+'px',left:-f+'px',top:-f+'px',transform:`translateY(${ph/2+14}px) rotateX(90deg)`})};
 const paint=()=>{ring.style.transform=`translateZ(${-rad}px) rotateX(${camTilt}deg) rotateY(${ang}deg)`;panels.forEach((el,i)=>{const a=i*360/posters.length;el.style.transform=`rotateY(${a}deg) translateZ(${rad}px)`;const d=Math.cos((a+ang)*Math.PI/180);el.style.setProperty('--sh',(.28+.72*Math.max(0,d)+.18*Math.max(0,-d)).toFixed(2))})};
 const stageRO=new ResizeObserver(()=>{layout();paint()});stageRO.observe(stage);
-const tick=()=>{if(!drag){ang+=spin-vel;spin*=.95;if(Math.abs(spin)<.01)spin=0;paint()}requestAnimationFrame(tick)};
+const tick=()=>{if(!drag&&!spotOn){ang+=spin-vel;spin*=.95;if(Math.abs(spin)<.01)spin=0;paint()}requestAnimationFrame(tick)};
 if(!RM)requestAnimationFrame(tick);
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:ang,t:camTilt,lx:e.clientX};spin=0;stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(!drag)return;ang=drag.a+(e.clientX-drag.x)*.35;camTilt=Math.max(-24,Math.min(2,drag.t-(e.clientY-drag.y)*.08));spin=(e.clientX-drag.lx)*.35;drag.lx=e.clientX;paint()});
-const end=()=>{drag=null;if(RM)spin=0};stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:ang,t:camTilt,lx:e.clientX,p:e.target.closest('.panel'),mv:0};spin=0;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;drag.mv=Math.max(drag.mv,Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y));ang=drag.a+(e.clientX-drag.x)*.35;camTilt=Math.max(-24,Math.min(2,drag.t-(e.clientY-drag.y)*.08));spin=(e.clientX-drag.lx)*.35;drag.lx=e.clientX;paint()});
+const end=()=>{drag=null;if(RM)spin=0};stage.addEventListener('pointerup',e=>{const d=drag;end();if(d&&d.p&&d.mv<6){spin=0;openSpot(posters[panels.indexOf(d.p)],d.p)}});stage.addEventListener('pointercancel',end);
 
 /* wrapped deck */
 const cards=[
@@ -416,6 +436,55 @@ count.textContent=list.length+' of '+pj.length+' projects shown';
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.f;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw()});
 draw();
+
+/* spotlight: click a poster to open its episode */
+let spotOn=false,spotFrom=null;
+const spot=document.getElementById('spot'),spotM=document.getElementById('spotM'),spotT=document.getElementById('spotT'),spotP=document.getElementById('spotP'),spotA=document.getElementById('spotA');
+function openSpot(key,fromEl){
+  const v=vids.find(x=>x[0]===key),pr=pj.find(x=>x[4]===key);
+  spotT.textContent=v?v[1]:(pr?pr[0]:'');
+  spotP.textContent=pr?pr[2]:'An episode from my RepoRoulette Studio series.';
+  if(pr&&pr[3]){spotA.hidden=false;spotA.href=pr[3];spotA.textContent=pr[3].includes('github.com')?'View code':'Open app'}else spotA.hidden=true;
+  spotM.innerHTML=v?`<video src="assets/v/${key}.mp4" poster="assets/p/${key}.webp" playsinline controls></video>`:`<img src="assets/p/${key}.webp" alt="">`;
+  spotFrom=fromEl;spotOn=true;spot.hidden=false;document.body.style.overflow='hidden';
+  const vid=spotM.querySelector('video');if(vid)vid.play().catch(()=>{});
+  if(!RM&&fromEl){const a=fromEl.getBoundingClientRect(),b=spotM.getBoundingClientRect();
+    spotM.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`,opacity:.6},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.2,.8,.2,1)'})}
+  spot.querySelector('.x').focus();
+}
+function closeSpot(){if(!spotOn)return;const vid=spotM.querySelector('video');if(vid)vid.pause();spot.hidden=true;spotM.innerHTML='';spotOn=false;document.body.style.overflow='';stage.focus&&stage.focus({preventScroll:true})}
+spot.querySelector('.x').onclick=closeSpot;spot.querySelector('.bg').onclick=closeSpot;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSpot()});
+stage.tabIndex=0;stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();let best=0,bd=-2;panels.forEach((el,i)=>{const d=Math.cos((i*360/posters.length+ang)*Math.PI/180);if(d>bd){bd=d;best=i}});openSpot(posters[best],panels[best])}if(e.key==='ArrowLeft'){ang+=360/posters.length;paint()}if(e.key==='ArrowRight'){ang-=360/posters.length;paint()}});
+stage.setAttribute('aria-label','Rotating 3D gallery of my 2026 projects. Drag to spin, click a poster to watch it. Keyboard: arrows to turn, Enter to open.');
+document.querySelector('.hint').textContent='Drag to spin, tap a poster to watch';
+
+/* starfield behind the hero */
+(()=>{const hero=document.querySelector('.hero'),cv=document.createElement('canvas');cv.id='stars';hero.prepend(cv);
+const cx=cv.getContext('2d');let W,H,stars=[],mx=0,my=0,tx=0,ty=0,run=false,t0=performance.now();
+const cols=['#ffffff','#c9d1dc','#e3c88f','#7da2ff'];
+const make=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(240,W*H/6500));stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1,r:Math.random()*1.3+.3,c:cols[Math.random()<.7?(Math.random()<.5?0:1):(Math.random()<.5?2:3)],p:Math.random()*6.28,s:Math.random()*1.5+.5}))};
+const draw=now=>{const t=(now-t0)/1000;tx+=(mx-tx)*.05;ty+=(my-ty)*.05;cx.clearRect(0,0,W,H);
+  for(const s of stars){let x=s.x+tx*s.z*28-(RM?0:t*4*s.z),y=s.y+ty*s.z*18;x=((x%W)+W)%W;
+    const a=RM?.7:.35+.65*(.5+.5*Math.sin(t*s.s+s.p));cx.globalAlpha=a*s.z;cx.fillStyle=s.c;cx.beginPath();cx.arc(x,y,s.r*(s.z+.4),0,6.283);cx.fill();
+    if(s.r>1.35&&s.z>.7){cx.globalAlpha=a*.25;cx.beginPath();cx.arc(x,y,s.r*4,0,6.283);cx.fill()}}
+  cx.globalAlpha=1;if(run&&!RM)requestAnimationFrame(draw)};
+make();new ResizeObserver(()=>{make();if(RM)draw(0)}).observe(hero);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+if(RM){draw(0)}else new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(draw)}run=v}).observe(hero);
+})();
+
+/* count up numbers and grow the timeline when they come into view */
+(()=>{const nums=[...document.querySelectorAll('.card .big,.fig .big')].filter(el=>/^\d/.test(el.textContent));
+const count=el=>{const m=(el.dataset.full||el.textContent).match(/^([\d,]+)(.*)$/);if(!m)return;const end=+m[1].replace(/,/g,''),rest=m[2],dur=1400;let st=null;
+  setTimeout(()=>{el.textContent=m[1]+rest},dur+250);
+  const step=()=>{const now=performance.now();if(st===null)st=now;const k=Math.max(0,Math.min(1,(now-st)/dur)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e).toLocaleString()+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const mo=document.getElementById('months');
+if(RM||!('IntersectionObserver' in window)){mo.classList.add('grown');return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);if(e.target===mo)mo.classList.add('grown');else count(e.target)}),{threshold:.3});
+nums.forEach(n=>{n.dataset.full=n.textContent;n.textContent=n.textContent.replace(/^[\d,]+/,'0');io.observe(n)});io.observe(mo);
+})();
 }
 </script>
 </body>
