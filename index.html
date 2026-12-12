@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2026, built different. Angela's year in review">
-<meta property="og:description" content="140 repos, 13 in 3D, a master's restart with straight A's, 525 hours rating AI, and the studio family behind it.">
+<meta property="og:description" content="140 repos, 14 in 3D, a master's restart with straight A's, 525 hours rating AI, and the studio family behind it.">
 <meta property="og:image" content="https://dacameragirl.github.io/Year-In-Review-2026/assets/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://dacameragirl.github.io/Year-In-Review-2026/">
@@ -166,6 +166,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .spot .bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,#14245acc,#05080fee 70%);backdrop-filter:blur(6px);animation:fade .35s ease-out}
 .spot .box{position:relative;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center;max-width:980px}
 .spot .media{height:min(78svh,720px);aspect-ratio:9/16;max-width:88vw;border-radius:16px;overflow:hidden;border:1px solid var(--gold2);box-shadow:0 0 0 1px #e3c88f44,0 30px 80px -10px #000,0 0 70px #4a78ff55;background:#0e1730;transform-origin:center}
+.spot .media.wide{aspect-ratio:16/9;height:auto;width:min(92vw,900px);max-width:none}
 .spot .media video,.spot .media img{width:100%;height:100%;object-fit:cover;display:block}
 .spot .cap{max-width:340px;animation:fade .5s .15s ease-out both}
 .spot .cap h3{font-size:clamp(34px,4vw,48px);line-height:1}
@@ -225,11 +226,62 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .film .pl{position:absolute;top:10px;right:10px;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#0a1020cc;border:1px solid var(--gold2);color:var(--gold);font-size:13px}
 .film:hover,.film:focus-visible{transform:translateY(-8px) rotateX(6deg) scale(1.02);box-shadow:0 30px 44px -18px #000,0 0 0 1px var(--gold),0 0 30px #4a78ff44}
 .film:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sh{font-size:clamp(28px,3vw,36px);margin-bottom:16px}.sh.big3{margin-top:56px;margin-bottom:0}
+.primal{background:radial-gradient(ellipse 70% 50% at 30% 20%,#3a1d12aa,transparent 70%),radial-gradient(ellipse 60% 60% at 90% 80%,#1c3a8f66,transparent 70%),var(--bg2)}
+.pkhero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:30px;align-items:stretch}
+@media(max-width:880px){.pkhero{grid-template-columns:minmax(0,1fr)}}
+.pkmain,.pkc{all:unset;cursor:pointer;position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--gold2);box-shadow:0 30px 60px -24px #000,0 0 50px #ff6a2a22;transition:transform .25s ease-out,box-shadow .25s}
+.pkmain img,.pkc img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9}
+.pkmain:hover,.pkc:hover,.pkmain:focus-visible,.pkc:focus-visible{transform:translateY(-6px);box-shadow:0 36px 60px -24px #000,0 0 0 1px var(--gold),0 0 50px #ff6a2a44}
+.pkmain:focus-visible,.pkc:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pkmain .pl,.pkc .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#0a1020cc;border:1px solid var(--gold);color:var(--gold);font-size:22px}
+.pkmain .tag{position:absolute;left:14px;top:14px;background:#0a1020cc;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.pkfacts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pkfacts div{border:1px solid var(--line);border-radius:14px;padding:16px;background:#0a1020aa}
+.pkfacts b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(30px,3.4vw,42px);color:var(--gold);line-height:1}
+.pkfacts span{display:block;color:var(--dim);font-size:14px;margin-top:6px}
+.pksteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:760px){.pksteps{grid-template-columns:minmax(0,1fr)}}
+.pksteps div,.flow li{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:linear-gradient(165deg,#16244a,#0e1730);position:relative}
+.pksteps i,.flow i{font-style:normal;font-weight:800;color:#0a1020;background:var(--champ);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px}
+.pksteps h3,.flow h3{font-size:26px}
+.pksteps p,.flow p{color:var(--dim);font-size:15px;margin-top:6px}
+.pkh{font-size:clamp(28px,3vw,36px);margin:40px 0 16px}
+.pkclips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.pkclips{grid-template-columns:minmax(0,1fr)}}
+.pkc b{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,#0a1020ee);font-family:"Cormorant Garamond",serif;font-size:22px}
+.pkc .pl{width:52px;height:52px;font-size:18px}
+.pkstills{display:flex;gap:12px;overflow-x:auto;margin-top:16px;padding-bottom:8px;scrollbar-width:thin}
+.pkstills img{height:170px;width:auto;border-radius:10px;border:1px solid var(--line);flex:0 0 auto}
+.note{color:var(--dim);font-size:14px;margin-top:14px;font-style:italic}
+.mgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px;margin-top:24px}
+.mcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(165deg,#16244a,#0e1730);display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.mcard .mv{aspect-ratio:3/2;background:radial-gradient(circle at 50% 40%,#2a3d6e,#0a1020);position:relative}
+.mcard .mv img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.mtx{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mtx b{font-family:"Cormorant Garamond",serif;font-size:24px}
+.mtx span{color:var(--dim);font-size:14px}
+.mtx .btn{margin-top:auto;align-self:flex-start;min-height:40px;padding:8px 14px;font-size:14px;cursor:pointer}
+.mcard.on .mtx .btn{border-color:var(--gold);color:var(--gold)}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:24px}
+.tech .grp{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#0a1020aa}
+.tech h4{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold);margin:0 0 10px}
+.tech .chips{display:flex;flex-wrap:wrap;gap:8px}
+.tech .chips span{border:1px solid #c9d1dc44;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.tech .chips span b{color:var(--sap2);margin-right:6px}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:30px}
+.crew div{border:1px solid #e3c88f55;border-radius:14px;padding:18px 20px;background:#0a1020aa}
+.crew b{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--gold);display:block}
+.crew span{color:var(--dim)}
+.flow{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.flow{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}}
+@media(prefers-reduced-motion:reduce){.pkmain,.pkc{transition:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film{transition:none}.mo .bar{transition:none}.months:not(.grown) .bar{width:auto}.spot .bg,.spot .cap{animation:none}.card,.pj,.frame figure{transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#family">Studio</a><a href="#videos">Videos</a><a href="#films">Films</a><a href="#timeline">Timeline</a><a href="#stack">Stack</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
+<nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#family">Studio</a><a href="#videos">Videos</a><a href="#films">Films</a><a href="#primal">Primal Kingdom</a><a href="#timeline">Timeline</a><a href="#stack">Stack</a><a href="#ai">AI crew</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
 
 <header class="band hero">
 <div class="wrap">
@@ -287,8 +339,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <div class="wrap">
 <div class="rule"></div>
 <h2>Short films</h2>
-<p class="sub">23 short films I cut from real footage of my apps and games, each with narration and an original score. Tap one to watch it.</p>
+<p class="sub">24 short films I cut from real footage of my apps and games, each with narration and an original score. Tap one to watch it.</p>
 <div class="fgrid" id="fgrid"></div>
+</div>
+</section>
+
+<section class="band primal" id="primal">
+<div class="wrap">
+<div class="rule"></div>
+<h2>Primal Kingdom</h2>
+<p class="sub">My jump into serious 3D game development. I built a silverback gorilla from scratch in Blender, then took him into Unreal Engine 5.8 and built a playable island campaign around him.</p>
+<div class="pkhero">
+<button class="pkmain" data-v="crimson" data-t="Crimson Awakening" data-d="One uncut Blender shot. The head rises, the eyes ignite crimson, then the roar. Rendered in Cycles."><img src="assets/pk/crimson.webp" alt="The gorilla roaring with glowing crimson eyes, lit by fire" loading="lazy" width="640" height="360"><span class="pl" aria-hidden="true">&#9654;</span><span class="tag">Blender cinematic</span></button>
+<div class="pkfacts">
+<div><b>386k</b><span>vertex hero mesh, sculpted for anatomy</span></div>
+<div><b>420,000</b><span>fur strands, groomed to follow real coat flow</span></div>
+<div><b>57</b><span>bone rig with IK hands and feet, plus 7 facial shapes</span></div>
+<div><b>6</b><span>island chapters in a packaged Windows build</span></div>
+</div>
+</div>
+<div class="pksteps">
+<div><i>1</i><h3>Blender 5.1</h3><p>Modeling, sculpting, a 420,000 strand groom, rigging, and animation takes for idle, knuckle walk, roar, chest beat and the Crimson Awakening.</p></div>
+<div><i>2</i><h3>Export</h3><p>A skeletal mesh with morph targets and animation takes, plus groom guides, exported for the engine.</p></div>
+<div><i>3</i><h3>Unreal Engine 5.8</h3><p>Checkpointed missions across six islands, guardian battles, scenery collision, reactive wildlife, adaptive audio, graphics presets, and a New Game to credits flow.</p></div>
+</div>
+<h3 class="pkh">Playing it in Unreal</h3>
+<div class="pkclips">
+<button class="pkc" data-v="sanctuary" data-t="The Sanctuary" data-d="Unreal Engine 5.8 gameplay from the packaged Windows build, moving through the jungle sanctuary."><img src="assets/pk/sanctuary.webp" alt="" loading="lazy" width="800" height="450"><span class="pl" aria-hidden="true">&#9654;</span><b>The Sanctuary</b></button>
+<button class="pkc" data-v="rootfall" data-t="Rootfall" data-d="Unreal Engine 5.8 gameplay on the Rootfall island, with collision and contact checks."><img src="assets/pk/rootfall.webp" alt="" loading="lazy" width="800" height="450"><span class="pl" aria-hidden="true">&#9654;</span><b>Rootfall</b></button>
+<button class="pkc" data-v="guardian" data-t="A guardian appears" data-d="Unreal Engine 5.8 gameplay from the Rootfall chapter, with one of the island guardians."><img src="assets/pk/guardian.webp" alt="" loading="lazy" width="800" height="450"><span class="pl" aria-hidden="true">&#9654;</span><b>A guardian appears</b></button>
+</div>
+<div class="pkstills">
+<img src="assets/pk/v9_three_quarter.webp" alt="Hero gorilla, three quarter view" loading="lazy">
+<img src="assets/pk/v9_face.webp" alt="Hero gorilla face" loading="lazy">
+<img src="assets/pk/v9_crimson_eyes.webp" alt="Crimson eyes close up" loading="lazy">
+<img src="assets/pk/v9_fur_closeup.webp" alt="Fur groom close up" loading="lazy">
+<img src="assets/pk/v9_hands.webp" alt="Knuckle walking hands" loading="lazy">
+</div>
+<p class="note">Still in progress. A new realism pass on the face, shoulders and fur is waiting on my review.</p>
 </div>
 </section>
 
@@ -305,15 +393,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <div class="wrap">
 <div class="rule"></div>
 <h2>What I built with</h2>
-<p class="sub">22 languages across my 140 repos this year. Each bar counts how many repos used that language, not just their main one.</p>
+<p class="sub">21 programming languages across my 140 repos this year, plus the engines and tools I build with. Each bar counts how many repos used that language, not just their main one.</p>
 <div class="stackg">
 <div class="d3"><div class="d3in">
 <div class="k">3D work</div>
-<div class="big metal">13</div>
+<div class="big metal">14</div>
 <p>repos with real 3D in them: walkable arcades, a Halloween crime sandbox, planets, and a photo to 3D model factory.</p>
-<div class="tools"><span><b>10</b>Three.js and WebGL</span><span><b>5</b>Blender</span><span><b>4</b>Godot</span></div>
-</div><div class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div><div class="langs" id="langs"></div><div class="also" id="also"></div></div>
+<div class="tools"><span><b>10</b>Three.js and WebGL</span><span><b>5</b>Blender</span><span><b>4</b>Godot</span><span><b>1</b>Unreal Engine 5.8</span></div>
+</div></div>
+<div><h3 class="sh">Languages</h3><div class="langs" id="langs"></div><div class="also" id="also"></div></div>
+</div>
+<h3 class="sh big3">Models I made in Blender</h3>
+<p class="sub">Spin them yourself. Each one loads only when you tap it.</p>
+<div class="mgal" id="mgal">
+<div class="mcard" data-m="mantis_shrimp"><div class="mv"><img src="assets/m/mantis_shrimp.webp" alt="Mantis shrimp model render" loading="lazy" width="1000" height="667"></div><div class="mtx"><b>Mantis shrimp</b><span>Animated strike, 4.5 MB</span><button class="btn">Spin it in 3D</button></div></div>
+<div class="mcard" data-m="black_mamba"><div class="mv"><img src="assets/m/black_mamba.webp" alt="Black mamba model render" loading="lazy" width="1000" height="667"></div><div class="mtx"><b>Black mamba</b><span>Animated slither, 7 MB</span><button class="btn">Spin it in 3D</button></div></div>
+<div class="mcard" data-m="komodo"><div class="mv"><img src="assets/m/komodo.webp" alt="Komodo dragon model render" loading="lazy" width="1000" height="667"></div><div class="mtx"><b>Komodo dragon</b><span>Animated walk and tongue flick, 14 MB</span><button class="btn">Spin it in 3D</button></div></div>
+<a class="mcard gor" href="#primal"><div class="mv"><img src="assets/pk/v9_three_quarter.webp" alt="Hero gorilla render" loading="lazy"></div><div class="mtx"><b>Silverback gorilla</b><span>386k vertices and 420,000 fur strands, too heavy for a web page</span><span class="btn">See Primal Kingdom</span></div></a>
+</div>
+<h3 class="sh big3">Engines, frameworks and tools</h3>
+<p class="sub">These aren't languages, but they're a big part of how I build. Numbers are how many of my 2026 repos use each one.</p>
+<div class="tech" id="tech"></div>
 </div>
 </div>
 </section>
@@ -339,6 +439,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <h2>Rating AI models with Handshake AI</h2>
 <p class="sub">I started in early June. I compare AI model responses side by side and write up the reasons behind every rating. My Handshake recap called me "The Anchor," which only 0.9% of Fellows got.</p>
 <div class="figs" id="figs"></div>
+</div>
+</section>
+
+<section class="band alt" id="ai">
+<div class="wrap">
+<div class="rule"></div>
+<h2>How I build with an AI crew</h2>
+<p class="sub">I don't just prompt one chatbot. I direct several AI coding assistants like a small studio, and I stay the one who decides what ships.</p>
+<div class="crew">
+<div><b>Claude</b><span>Architecture and long build sessions. Built the Blender pipeline for Primal Kingdom.</span></div>
+<div><b>Cheetah</b><span>My ChatGPT coding partner for building, fixing and second opinions.</span></div>
+<div><b>Cheetah Jr.</b><span>A local model I run on my own iMac for jobs that stay on my machines.</span></div>
+</div>
+<ol class="flow">
+<li><i>1</i><h3>Plan</h3><p>I write the brief and what "done" means before anyone writes code.</p></li>
+<li><i>2</i><h3>Build</h3><p>Assistants work on separate branches, so one can build while another fixes.</p></li>
+<li><i>3</i><h3>Prove it</h3><p>Every change needs evidence: screenshots, gameplay recordings, and automated tests with Playwright, pytest and Vitest.</p></li>
+<li><i>4</i><h3>Ship</h3><p>GitHub Actions in 54 repos, then out to GitHub Pages, Render, Vercel or Cloudflare.</p></li>
+<li><i>5</i><h3>My call</h3><p>Nothing goes public without my review. Two films stay on hold, and the newest gorilla pass waits on my approval.</p></li>
+</ol>
 </div>
 </section>
 
@@ -400,7 +520,8 @@ let ang=0,camTilt=-11,rad=300,drag=null,spin=0;const vel=RM?0:.12;
 const layout=()=>{const sw=stage.clientWidth,pw=Math.max(60,Math.min(190,sw/(sw<600?5.6:4))),ph=pw*1.78,fr=rad=(pw/2)/Math.tan(Math.PI/posters.length)*1.12;ring.style.setProperty('--pw',pw+'px');const f=fr*1.12;Object.assign(floor.style,{width:2*f+'px',height:2*f+'px',left:-f+'px',top:-f+'px',transform:`translateY(${ph/2+14}px) rotateX(90deg)`})};
 const paint=()=>{ring.style.transform=`translateZ(${-rad}px) rotateX(${camTilt}deg) rotateY(${ang}deg)`;panels.forEach((el,i)=>{const a=i*360/posters.length;el.style.transform=`rotateY(${a}deg) translateZ(${rad}px)`;const d=Math.cos((a+ang)*Math.PI/180);el.style.setProperty('--sh',(.28+.72*Math.max(0,d)+.18*Math.max(0,-d)).toFixed(2))})};
 const stageRO=new ResizeObserver(()=>{layout();paint()});stageRO.observe(stage);
-const tick=()=>{if(!drag&&!spotOn){ang+=spin-vel;spin*=.95;if(Math.abs(spin)<.01)spin=0;paint()}requestAnimationFrame(tick)};
+let ringVis=true;new IntersectionObserver(es=>{ringVis=es[0].isIntersecting}).observe(stage);
+const tick=()=>{if(!drag&&!spotOn&&ringVis){ang+=spin-vel;spin*=.95;if(Math.abs(spin)<.01)spin=0;paint()}requestAnimationFrame(tick)};
 if(!RM)requestAnimationFrame(tick);
 stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:ang,t:camTilt,lx:e.clientX,p:e.target.closest('.panel'),mv:0};spin=0;stage.setPointerCapture(e.pointerId)});
 stage.addEventListener('pointermove',e=>{if(!drag)return;drag.mv=Math.max(drag.mv,Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y));ang=drag.a+(e.clientX-drag.x)*.35;camTilt=Math.max(-24,Math.min(2,drag.t-(e.clientY-drag.y)*.08));spin=(e.clientX-drag.lx)*.35;drag.lx=e.clientX;paint()});
@@ -410,8 +531,8 @@ const end=()=>{drag=null;if(RM)spin=0};stage.addEventListener('pointerup',e=>{co
 const cards=[
 [SAP,'Repos created','140','new GitHub repos in 2026, and my first one went up on March 23.'],
 [GOLD,'Busiest month','June','40 new repos in one month, the same month I started at Handshake AI.'],
-[SKY,'Languages','22','across my 2026 repos, led by HTML, JavaScript, CSS and Python.'],
-[SAP,'Built in 3D','13','repos with real 3D work in Three.js, Blender and Godot.'],
+[SKY,'Languages','21','across my 2026 repos, led by HTML, JavaScript, CSS and Python.'],
+[SAP,'Built in 3D','14','repos with real 3D work in Three.js, Blender, Godot and Unreal Engine.'],
 [SIL,'Live right now','78','apps you can open in your browser today, and I checked every link.'],
 [SAP,'AI hours','525','hours spent rating AI models, over 550 submitted tasks.'],
 [GOLD,'Longest streak','33 days','in a row of Handshake work.'],
@@ -454,7 +575,7 @@ const months=[
 ['Jul',18,'GLB Factory, DeckFlowWeb, Worldcraft, EXIF Lens'],
 ['Aug',17,'RetroArcade, PredictaOps Pro, Music Mash Lab'],
 ['Sep',8,'Spades Online, CheetahLab'],
-['Oct',2,'<b>Started my master’s.</b> Stock analysis platform'],
+['Oct',2,'<b>Started my master’s.</b> Signal Harbor'],
 ['Nov',11,'CheetahCloud, RepoRoulette Studio, Cheetah Chat, Primal Kingdom, Summon Dock'],
 ['Dec',4,'Marisela’s Market, SharkToothFinder']
 ];
@@ -471,7 +592,8 @@ const pj=[
 ['RetroArcade 3D','games','Walk around a 3D arcade. This is an early preview build.',H+'RetroArcade-3D-Preview'],
 ['Spades Online','games','Play spades with friends anywhere, with accounts and ratings.','https://spades-online.onrender.com'],
 ['Chase’s Halloween Heat','games','Third person 3D Halloween crime sandbox built in Godot 4.3.',G+'Chases_Parody_GTA_Haunt/','halloween-heat'],
-['Primal Kingdom','games','Cinematic third person gorilla action adventure, made in Blender.',''],
+['Primal Kingdom','games','Cinematic third person gorilla action adventure. Modeled in Blender, playable in Unreal Engine 5.8.',''],
+['Signal Harbor','real','Stock alert analysis with backtests, audit trails and simulated orders. Formerly my Automated Stock Analysis platform.',''],
 ['Spectrum','games','Bring color back to a gray world. My Pride game jam entry.',G+'Spectrum/','spectrum'],
 ['Sporelight','games','A relaxing glow in the dark grow toy. Plant things, watch them bloom, and bonk the mushrooms.',G+'Sporelight/'],
 ['Texas Hold’em Arcade','games','Retro arcade poker against three bots.',G+'texas-holdem-arcade/'],
@@ -537,8 +659,8 @@ function openSpot(key,fromEl){
   const v=vids.find(x=>x[0]===key),pr=pj.find(x=>x[4]===key);
   showSpot(v?v[1]:(pr?pr[0]:''),pr?pr[2]:'An episode from my RepoRoulette Studio series.',pr&&pr[3],
     v?`<video src="assets/v/${key}.mp4" poster="assets/p/${key}.webp" playsinline controls></video>`:`<img src="assets/p/${key}.webp" alt="">`,fromEl)}
-function showSpot(title,desc,href,media,fromEl){
-  spotT.textContent=title;spotP.textContent=desc;
+function showSpot(title,desc,href,media,fromEl,wide){
+  spotM.classList.toggle('wide',!!wide);spotT.textContent=title;spotP.textContent=desc;
   if(href){spotA.hidden=false;spotA.href=href;spotA.textContent=href.includes('github.com')?'View code':'Open app'}else spotA.hidden=true;
   spotM.innerHTML=media;
   spotFrom=fromEl;spotOn=true;spot.hidden=false;document.body.style.overflow='hidden';
@@ -565,9 +687,10 @@ const draw=now=>{const t=(now-t0)/1000;tx+=(mx-tx)*.05;ty+=(my-ty)*.05;cx.clearR
     const a=RM?.7:.35+.65*(.5+.5*Math.sin(t*s.s+s.p));cx.globalAlpha=a*s.z;cx.fillStyle=s.c;cx.beginPath();cx.arc(x,y,s.r*(s.z+.4),0,6.283);cx.fill();
     if(s.r>1.35&&s.z>.7){cx.globalAlpha=a*.25;cx.beginPath();cx.arc(x,y,s.r*4,0,6.283);cx.fill()}}
   cx.globalAlpha=1;if(run&&!RM)requestAnimationFrame(draw)};
-make();new ResizeObserver(()=>{make();if(RM)draw(0)}).observe(hero);
+const calm=RM||matchMedia('(max-width:700px),(pointer:coarse)').matches;
+make();new ResizeObserver(()=>{make();if(calm)draw(performance.now())}).observe(hero);
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
-if(RM){draw(0)}else new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(draw)}run=v}).observe(hero);
+if(calm){requestAnimationFrame(()=>{run=false;draw(performance.now())})}else new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(draw)}run=v}).observe(hero);
 })();
 
 /* count up numbers and grow the timeline when they come into view */
@@ -582,14 +705,39 @@ nums.forEach(n=>{n.dataset.full=n.textContent;n.textContent=n.textContent.replac
 })();
 
 /* short films */
-const films=[["primal-kingdom", "Primal Kingdom", "I'm building my dream gorilla game", "I wanted the eyes to change right in front of you. This is the gorilla my agents and I are building in Blender."], ["arcade-crossing", "Retro Arcade × FroggerForge", "One more lane", "One bad step and this crossing is over. I built the classic crossing into the same arcade cabinet."], ["arcade-after-dark", "PixelForge × Game Engine Lab", "Two arcades. Three ways to miss.", "Miss that jump and the whole run ends. Take the same timing into an asteroid field."], ["panda-in-color", "Floating Panda Dream × Spectrum", "Two games that light up when you move", "The first game gives you a target in the sky. Take the ring, then slip between the neon hazards."], ["playground-round", "Pride Game Jam × Halloween Heat", "Same reflex. Two very different arenas.", "The street is glowing. Keep moving after the throw. In Parade Catch, your first job is to catch the bright pieces."], ["tableau-tokyo", "Passport Solitaire × Solitaire", "A new deck, a new problem", "I put Tokyo behind a real solitaire deal. That next card changes what you can move right now."], ["math-before-the-mark", "Math Bingo × Number Genius Lab", "Don't mark that square yet", "Sixty-five plus twenty-six. Which square would you mark? Now try twenty-nine times two. I found fifty-eight."], ["tiny-wins", "Jaxon's apps × Chloe's puzzle", "Three little wins I built into apps", "When the piece snaps in, you know it belongs. For Jaxon's clock, one tap gives you a new rhyme."], ["follow-the-wrong-door", "Sea Drifter × Lost Little Girl", "Would you take the blinking phone booth?", "I put a blinking phone booth in a quiet street. Would you go in? Pick it and you can reach the Ringing Home ending."], ["proof-in-the-file", "Payload Revealer × EXIF Lens × Reveal Suite", "What the file doesn't show you", "This text looks plain. The scanner counted fifteen hidden characters. Start with a clean control, then scan the look-alike."], ["beach-window", "Folly Beach Flow", "Find the window before you leave", "Here's the high tide, and here's the window after it starts dropping. Before I leave, I also check the wind."], ["judge-the-draft", "Hydra Evaluator × Quality Trainer × Selection Improvement Experts", "Which image followed the instruction?", "One response changed a color it was supposed to keep. Can you spot it? Make your pick, then score the response."], ["visible-checks", "OpenClaw Academy × My Job Assistant × Work Hours Tracker", "Show me the evidence for that answer", "The wrong answer is only useful if you can see why. So my quiz shows feedback after you make a choice."], ["shop-preview", "Vibe Coding Platform × Andy's Woodworks", "From a prompt to a cart", "One prompt gave me this storefront concept. I switched back and the same tool previewed an arcade."], ["three-hooks", "VibeCut Studio", "One product. Three different openings.", "Would this line stop your scroll? Maybe the glow-shot opening lands better."], ["compass-release", "Compass Ultra", "Why did the rollout get blocked?", "I put a hundred percent into a fifty-percent canary. Compass blocked it. The context matters. Switch the sample user before you decide."], ["pass-and-proof", "Angel Gates × GateKeeper × Vaultline", "A saved pass is only part of the job", "I gave this visitor pass a start time and an expiry. The simulator puts those limits on the record."], ["imaging-workbench", "DICOM Forge × Slicer Forge", "Six CT slices become one volume", "Six fictional C T slices went through quality checks and came out as a volume. The browser workbench lets you copy the sample command."], ["find-the-clue", "Public Profile Finder × Latent Observatory", "A match should show its work", "This sample match shows the clues used to rank it. I started with four profiles from the bundled demo."], ["wearable-finish", "Cheetah Luxe", "Watch what light does to this card", "The design changes as light moves across the finish. Turn it back and the brushed-gold face reads completely differently."], ["make-creatures", "GLB Factory × Animated Lionfish × Bubble Punch", "Three ways to make a digital creature move", "Watch the strike leave a ring. GLB Factory starts with a generated creature profile."], ["garden-defends", "Garden of Doom", "The lawn fires back", "The Baron is in my garden. What would you plant first? I planted a sunflower and watched the next wave reach it."], ["warehouse-evidence", "AI Video Annotator", "What the camera saw, in rows", "I took a synthetic warehouse clip and turned it into structured rows. Here's the actual sample that went into the run."]];
+const films=[["primal-kingdom", "Primal Kingdom", "I'm building my dream gorilla game", "I wanted the eyes to change right in front of you. This is the gorilla my agents and I are building in Blender."], ["arcade-crossing", "Retro Arcade × FroggerForge", "One more lane", "One bad step and this crossing is over. I built the classic crossing into the same arcade cabinet."], ["arcade-after-dark", "PixelForge × Game Engine Lab", "Two arcades. Three ways to miss.", "Miss that jump and the whole run ends. Take the same timing into an asteroid field."], ["panda-in-color", "Floating Panda Dream × Spectrum", "Two games that light up when you move", "The first game gives you a target in the sky. Take the ring, then slip between the neon hazards."], ["playground-round", "Pride Game Jam × Halloween Heat", "Same reflex. Two very different arenas.", "The street is glowing. Keep moving after the throw. In Parade Catch, your first job is to catch the bright pieces."], ["tableau-tokyo", "Passport Solitaire × Solitaire", "A new deck, a new problem", "I put Tokyo behind a real solitaire deal. That next card changes what you can move right now."], ["math-before-the-mark", "Math Bingo × Number Genius Lab", "Don't mark that square yet", "Sixty-five plus twenty-six. Which square would you mark? Now try twenty-nine times two. I found fifty-eight."], ["tiny-wins", "Jaxon's apps × Chloe's puzzle", "Three little wins I built into apps", "When the piece snaps in, you know it belongs. For Jaxon's clock, one tap gives you a new rhyme."], ["follow-the-wrong-door", "Sea Drifter × Lost Little Girl", "Would you take the blinking phone booth?", "I put a blinking phone booth in a quiet street. Would you go in? Pick it and you can reach the Ringing Home ending."], ["proof-in-the-file", "Payload Revealer × EXIF Lens × Reveal Suite", "What the file doesn't show you", "This text looks plain. The scanner counted fifteen hidden characters. Start with a clean control, then scan the look-alike."], ["beach-window", "Folly Beach Flow", "Find the window before you leave", "Here's the high tide, and here's the window after it starts dropping. Before I leave, I also check the wind."], ["judge-the-draft", "Hydra Evaluator × Quality Trainer × Selection Improvement Experts", "Which image followed the instruction?", "One response changed a color it was supposed to keep. Can you spot it? Make your pick, then score the response."], ["visible-checks", "OpenClaw Academy × My Job Assistant × Work Hours Tracker", "Show me the evidence for that answer", "The wrong answer is only useful if you can see why. So my quiz shows feedback after you make a choice."], ["shop-preview", "Vibe Coding Platform × Andy's Woodworks", "From a prompt to a cart", "One prompt gave me this storefront concept. I switched back and the same tool previewed an arcade."], ["three-hooks", "VibeCut Studio", "One product. Three different openings.", "Would this line stop your scroll? Maybe the glow-shot opening lands better."], ["compass-release", "Compass Ultra", "Why did the rollout get blocked?", "I put a hundred percent into a fifty-percent canary. Compass blocked it. The context matters. Switch the sample user before you decide."], ["pass-and-proof", "Angel Gates × GateKeeper × Vaultline", "A saved pass is only part of the job", "I gave this visitor pass a start time and an expiry. The simulator puts those limits on the record."], ["imaging-workbench", "DICOM Forge × Slicer Forge", "Six CT slices become one volume", "Six fictional C T slices went through quality checks and came out as a volume. The browser workbench lets you copy the sample command."], ["find-the-clue", "Public Profile Finder × Latent Observatory", "A match should show its work", "This sample match shows the clues used to rank it. I started with four profiles from the bundled demo."], ["wearable-finish", "Cheetah Luxe", "Watch what light does to this card", "The design changes as light moves across the finish. Turn it back and the brushed-gold face reads completely differently."], ["make-creatures", "GLB Factory × Animated Lionfish × Bubble Punch", "Three ways to make a digital creature move", "Watch the strike leave a ring. GLB Factory starts with a generated creature profile."], ["garden-defends", "Garden of Doom", "The lawn fires back", "The Baron is in my garden. What would you plant first? I planted a sunflower and watched the next wave reach it."], ["signal-harbor", "Signal Harbor", "What does this alert have to back it up?", "I want to see how many examples support a result before I trust it. And a backtest needs costs on the record, too. Synthetic data and simulated orders only."], ["warehouse-evidence", "AI Video Annotator", "What the camera saw, in rows", "I took a synthetic warehouse clip and turned it into structured rows. Here's the actual sample that went into the run."]];
 const fgrid=document.getElementById('fgrid');
 fgrid.innerHTML=films.map((f,i)=>`<button class="film" data-i="${i}" aria-label="Watch ${f[2].replace(/"/g,'&quot;')}"><img src="assets/f/${f[0]}.webp" alt="" loading="lazy" width="432" height="768"><span class="pl" aria-hidden="true">&#9654;</span><span class="fc"><small>${f[1]}</small><b>${f[2]}</b></span></button>`).join('');
 fgrid.addEventListener('click',e=>{const b=e.target.closest('.film');if(!b)return;const f=films[+b.dataset.i];
   showSpot(f[2],f[1]+'. '+f[3],'',`<video src="assets/f/${f[0]}.mp4" poster="assets/f/${f[0]}.webp" playsinline controls></video>`,b)});
 
+/* Primal Kingdom clips */
+document.querySelectorAll('.pkmain,.pkc').forEach(b=>b.addEventListener('click',()=>showSpot(b.dataset.t,b.dataset.d,'',`<video src="assets/pk/${b.dataset.v}.mp4" poster="assets/pk/${b.dataset.v}.webp" playsinline controls muted loop></video>`,b,true)));
+
+/* 3D model gallery: load model-viewer only on first tap, one model live at a time */
+(()=>{const gal=document.getElementById('mgal');let mvReady=null,live=null;
+const loadMV=()=>mvReady||(mvReady=new Promise((res,rej)=>{const sc=document.createElement('script');sc.type='module';sc.src='https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';sc.onload=()=>customElements.whenDefined('model-viewer').then(res);sc.onerror=rej;document.head.appendChild(sc)}));
+const reset=c=>{const v=c.querySelector('.mv'),k=c.dataset.m;v.innerHTML=`<img src="assets/m/${k}.webp" alt="" width="1000" height="667">`;c.classList.remove('on');c.querySelector('.btn').textContent='Spin it in 3D'};
+gal.addEventListener('click',async e=>{const b=e.target.closest('button.btn');if(!b)return;const c=b.closest('.mcard');
+  if(c===live){reset(c);live=null;return}
+  if(live)reset(live);live=c;b.textContent='Loading...';
+  try{await loadMV()}catch(err){b.textContent='Could not load 3D';live=null;return}
+  if(live!==c)return;const k=c.dataset.m;
+  c.querySelector('.mv').innerHTML=`<model-viewer src="assets/m/${k}.glb" poster="assets/m/${k}.webp" alt="${c.querySelector('b').textContent} 3D model" camera-controls touch-action="pan-y" autoplay ${RM?'':'auto-rotate'} shadow-intensity="1" exposure="1.1" interaction-prompt="none"></model-viewer>`;
+  c.classList.add('on');b.textContent='Close 3D'});
+})();
+
+/* engines, frameworks and tools */
+document.getElementById('tech').innerHTML=[
+['3D and game engines',[['Unreal Engine 5.8',1],['Blender 5.1',5],['Godot 4',4],['Three.js and WebGL',10]]],
+['Frameworks',[['React',24],['Vite',18],['Express',12],['Tailwind CSS',12],['FastAPI',7],['Next.js',5],['Streamlit',2],['Electron',2]]],
+['Testing',[['Playwright',12],['pytest',9],['Vitest',7]]],
+['Shipping',[['GitHub Actions',54],['Docker',11],['Render',9],['Vercel',2],['Cloudflare Workers',2]]],
+['AI',[['Anthropic SDK',5],['OpenAI SDK',3]]]
+].map(g=>`<div class="grp"><h4>${g[0]}</h4><div class="chips">${g[1].map(t=>`<span><b>${t[1]}</b>${t[0]}</span>`).join('')}</div></div>`).join('');
+
 /* languages */
-(()=>{const L=[['HTML',104],['JavaScript',78],['CSS',57],['Python',48],['TypeScript',28],['PowerShell',23],['Docker',11],['Shell',10],['Batch',10],['GDScript (Godot)',3,1],['C++',2],['C#',2]];
+(()=>{const L=[['HTML',104],['JavaScript',78],['CSS',57],['Python',48],['TypeScript',28],['PowerShell',23],['Shell',10],['Batch',10],['GDScript (Godot)',3,1],['C++',2],['C#',2]];
 const lg=document.getElementById('langs');
 lg.innerHTML=L.map(l=>`<div class="lg${l[2]?' td':''}"><div class="nm">${l[0]}</div><div class="bar" style="width:${Math.max(l[1]/104*100,8)}%">${l[1]}</div></div>`).join('');
 document.getElementById('also').innerHTML=['Swift','SQL','PL/pgSQL','Lua','Jupyter','Godot shaders','CMake','YAML','SCSS','Mako'].map(x=>`<span>${x}</span>`).join('');
