@@ -1,0 +1,248 @@
+"""Automated browser tests for the 2026 Year in Review.
+
+Runs the page in Microsoft Edge through Playwright, mostly as an emulated
+iPhone with real touch input, so creature rotation, carousel swipes and video
+playback get checked without anyone testing by hand.
+
+    python tests/browser_test.py                 # serves this folder locally
+    python tests/browser_test.py --base https://dacameragirl.github.io/Year-In-Review-2026/
+
+Needs: pip install playwright (Edge is used as the browser, no download).
+"""
+import argparse
+import functools
+import http.server
+import os
+import re
+import sys
+import threading
+import time
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IGNORED_CONSOLE = ("Tracking Prevention", "GL Driver Message", "GPU stall", "WebGL")
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append((name, bool(ok), detail))
+    print(("PASS " if ok else "FAIL ") + name + (f"  ({detail})" if detail else ""), flush=True)
+
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    handler = functools.partial(Quiet, directory=ROOT)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_port}/"
+
+
+def swipe(page, x0, y0, x1, y1, steps=14):
+    """A real touch drag through the DevTools protocol."""
+    cdp = page.context.new_cdp_session(page)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": y0}]})
+    for i in range(1, steps + 1):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [
+            {"x": x0 + (x1 - x0) * i / steps, "y": y0 + (y1 - y0) * i / steps}]})
+        time.sleep(0.016)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    cdp.detach()
+
+
+def center(page, selector):
+    page.locator(selector).first.scroll_into_view_if_needed()
+    time.sleep(0.4)
+    b = page.locator(selector).first.bounding_box()
+    return b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
+
+
+def ring_angle(page):
+    t = page.eval_on_selector("#ring", "e => e.style.transform")
+    return float(re.findall(r"rotateY\((-?[\d.]+)deg\)", t)[-1])
+
+
+def video_playing(page, selector, wait=3.0):
+    end = time.time() + wait + 6
+    time.sleep(wait)
+    while time.time() < end:
+        st = page.eval_on_selector(selector, "v => [v.paused, v.currentTime, v.readyState]")
+        if not st[0] and st[1] > 0.3:
+            return True, st
+        time.sleep(0.5)
+    return False, st
+
+
+def close_spot(page):
+    page.locator("#spot .x").tap()
+    page.wait_for_selector("#spot", state="hidden", timeout=4000)
+
+
+def run(base):
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="msedge", args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        phone = p.devices["iPhone 13"]
+        errors = []
+
+        # 1. opening sequence and skip
+        ctx = browser.new_context(**phone)
+        page = ctx.new_page()
+        page.on("console", lambda m: m.type == "error" and not m.text.startswith(IGNORED_CONSOLE) and errors.append(m.text))
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base, wait_until="load")
+        check("intro shows on first visit", page.locator("#intro").is_visible())
+        page.locator("#iskip").tap()
+        page.wait_for_selector("#intro", state="detached", timeout=4000)
+        check("skip removes the intro", page.locator("#intro").count() == 0)
+        page.reload(wait_until="load")
+        check("intro shows once per visit", page.locator("#intro").count() == 0)
+        check("no sideways scrolling on a phone", page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
+              str(page.evaluate("[document.documentElement.scrollWidth, innerWidth]")))
+
+        # 2. carousel: arrows, touch swipe, tap a poster to play
+        page.evaluate("document.documentElement.style.scrollBehavior='auto'; scrollTo(0,0)")
+        time.sleep(0.5)
+        page.locator("#now").scroll_into_view_if_needed()
+        time.sleep(0.4)
+        before, b_ang = page.inner_text("#nowT"), ring_angle(page)
+        page.locator("#rnext").tap()
+        time.sleep(1.6)
+        after, a_ang = page.inner_text("#nowT"), ring_angle(page)
+        check("carousel next arrow changes the project", before != after, f"{before} -> {after}, {b_ang:.1f} -> {a_ang:.1f} deg")
+        x, y = center(page, "#stage")
+        a0 = ring_angle(page)
+        swipe(page, x + 120, y - 40, x - 120, y - 40)
+        a1 = ring_angle(page)
+        check("touch swipe spins the carousel", abs(a1 - a0) > 30, f"{a0:.0f} -> {a1:.0f} deg")
+        time.sleep(4.5)
+        page.locator("#nowGo").tap()
+        page.wait_for_selector("#spot", state="visible", timeout=4000)
+        if page.locator("#spotM video").count():
+            ok, st = video_playing(page, "#spotM video")
+            check("carousel Watch plays the episode", ok, str(st))
+        else:
+            check("carousel Watch opens the poster", page.locator("#spotM img").count() == 1)
+        close_spot(page)
+        time.sleep(0.6)
+        px, py = page.evaluate("(() => {const r=document.querySelector('.panel.on .face.front').getBoundingClientRect();return [r.x+r.width/2, r.y+r.height/2]})()")
+        page.touchscreen.tap(px, py)
+        page.wait_for_selector("#spot", state="visible", timeout=4000)
+        check("tapping the front poster opens the player", page.locator("#spot").is_visible())
+        close_spot(page)
+
+        # 3. episode reel
+        page.locator("#reel .vid button").first.scroll_into_view_if_needed()
+        page.locator("#reel .vid button").first.tap()
+        ok, st = video_playing(page, "#reel .vid video")
+        check("episode plays on tap", ok, str(st))
+        page.locator("#reel .vid button").first.tap()
+        check("episode count", page.locator("#reel .vid").count() == 14, str(page.locator("#reel .vid").count()))
+
+        # 4. short film and Primal Kingdom clip
+        page.locator(".film").first.scroll_into_view_if_needed()
+        page.locator(".film").first.tap()
+        ok, st = video_playing(page, "#spotM video")
+        check("short film plays on tap", ok, str(st))
+        check("no empty link button under films", not page.locator("#spotA").is_visible())
+        close_spot(page)
+        page.locator(".pkc").first.scroll_into_view_if_needed()
+        page.locator(".pkc").first.tap()
+        ok, st = video_playing(page, "#spotM video")
+        check("Primal clip plays wide", ok and page.locator("#spotM.wide").count() == 1, str(st))
+        close_spot(page)
+
+        # 5. creature rotation by touch
+        card = '.mcard[data-m="mantis_shrimp"]'
+        page.locator(card + " button.btn").scroll_into_view_if_needed()
+        page.locator(card + " button.btn").tap()
+        page.wait_for_function(f"(() => {{const m=document.querySelector('{card} model-viewer');return m && m.loaded}})()", timeout=60000)
+        page.eval_on_selector(card + " model-viewer", "m => {m.autoRotate=false;m.removeAttribute('auto-rotate');m.interpolationDecay=10}")
+        time.sleep(0.8)
+        th0 = page.eval_on_selector(card + " model-viewer", "m => m.getCameraOrbit().theta")
+        mx, my = center(page, card + " model-viewer")
+        swipe(page, mx - 110, my, mx + 110, my, steps=18)
+        time.sleep(1.2)
+        th1 = page.eval_on_selector(card + " model-viewer", "m => m.getCameraOrbit().theta")
+        check("touch drag rotates the creature", abs(th1 - th0) > 0.2, f"theta {th0:.2f} -> {th1:.2f}")
+        anims = page.eval_on_selector(card + " model-viewer", "m => m.availableAnimations.length")
+        check("creature animations load", anims >= 1, f"{anims} animations")
+
+        # 6. GitHub sky
+        page.locator("#skycv").scroll_into_view_if_needed()
+        time.sleep(0.6)
+        page.focus("#skycv")
+        page.keyboard.press("ArrowRight")
+        tip = page.inner_text("#skytip")
+        check("sky star shows its repo", "Made" in tip, tip.replace("\n", " | "))
+        page.locator("h2:has-text('My GitHub sky')").tap()
+        check("tapping away closes the star card", page.locator("#skytip").is_hidden())
+        page.focus("#skycv"); page.keyboard.press("ArrowRight")
+        time.sleep(0.3)
+        bb = page.locator("#skyc").bounding_box()
+        sx, sy = page.eval_on_selector("#skytip", "t => [+t.dataset.x, +t.dataset.y]")
+        page.keyboard.press("Escape")
+        page.touchscreen.tap(bb["x"] + sx, bb["y"] + sy)
+        check("tapping a star opens its card", page.locator("#skytip").is_visible())
+        count = page.evaluate("document.querySelectorAll('#skylist li').length")
+        check("sky lists named repos", count > 80, f"{count} named")
+
+        # 7. journey and sound
+        page.locator("#jr li").last.scroll_into_view_if_needed()
+        time.sleep(0.8)
+        check("journey lights up as you scroll", page.locator("#jr li.lit").count() >= 8, str(page.locator("#jr li.lit").count()))
+        page.locator("#snd").tap()
+        check("sound turns on with a tap", page.get_attribute("#snd", "aria-pressed") == "true")
+        time.sleep(1)
+        page.locator("#snd").tap()
+        check("sound turns back off", page.get_attribute("#snd", "aria-pressed") == "false")
+
+        # 8. finale
+        page.locator("#ach").scroll_into_view_if_needed()
+        time.sleep(2.8)
+        nums = page.eval_on_selector_all("#ach .big", "e => e.map(x => x.textContent)")
+        check("finale counters finish on real numbers", nums == ["140", "24", "14", "2", "525"], str(nums))
+        ctx.close()
+
+        # 9. desktop: share card download, intro off with reduced motion
+        ctx = browser.new_context(viewport={"width": 1400, "height": 900}, accept_downloads=True)
+        page = ctx.new_page()
+        page.add_init_script("Object.defineProperty(navigator, 'canShare', {value: undefined})")
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base + "?skipintro", wait_until="load")
+        page.locator("#ach button").first.scroll_into_view_if_needed()
+        with page.expect_download(timeout=15000) as dl:
+            page.locator("#ach button").first.click()
+        path = dl.value.path()
+        size = os.path.getsize(path)
+        check("share card downloads as an image", dl.value.suggested_filename.endswith(".png") and size > 50000,
+              f"{dl.value.suggested_filename} {size // 1024} KB")
+        ctx.close()
+        ctx = browser.new_context(reduced_motion="reduce", **phone)
+        page = ctx.new_page()
+        page.goto(base, wait_until="load")
+        check("reduced motion skips the intro", page.locator("#intro").count() == 0)
+        ctx.close()
+
+        check("no console errors", not errors, "; ".join(errors[:3]))
+        browser.close()
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base")
+    a = ap.parse_args()
+    srv = None
+    base = a.base
+    if not base:
+        srv, base = serve()
+    print("Testing", base, flush=True)
+    try:
+        run(base)
+    finally:
+        if srv:
+            srv.shutdown()
+    failed = [r for r in results if not r[1]]
+    print(f"\n{len(results) - len(failed)} of {len(results)} checks passed")
+    sys.exit(1 if failed else 0)

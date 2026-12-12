@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("yr26intro")||/[?&]skipintro/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("nointro")}catch(e){d.classList.add("nointro")}})(document.documentElement)</script>
 <title>DaCameraGirl 2026 wrapped</title>
 <meta name="description" content="Angela's 2026 year in review. 140 repos, a master's restart with straight A's, 525 hours rating AI, and the studio family behind it.">
 <meta name="theme-color" content="#0a1020">
@@ -213,7 +214,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .fin h2{font-size:clamp(46px,7vw,96px);line-height:1}
 .fin .sub{margin:20px auto 30px;font-size:20px}
 #spark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.rv{opacity:0;transform:perspective(1000px) translateY(46px) rotateX(7deg);transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-22deg) rotateY(35deg)}.lg .bar{transition:none}.langs:not(.grown) .bar{width:auto}.paw,.toast{animation:none}.rv{opacity:1;transform:none;transition:none}}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,44vw),1fr));gap:16px;margin-top:30px;perspective:1200px}
@@ -278,10 +279,114 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 @media(max-width:980px){.flow{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}}
 @media(prefers-reduced-motion:reduce){.pkmain,.pkc{transition:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film{transition:none}.mo .bar{transition:none}.months:not(.grown) .bar{width:auto}.spot .bg,.spot .cap{animation:none}.card,.pj,.frame figure{transition:none!important}}
+
+/* cinematic opening */
+.intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse 80% 60% at 50% 55%,#0f1d45,#05080f 70%);display:none;place-items:center;text-align:center;overflow:hidden;padding:24px}
+.js .intro{display:grid}.nointro .intro{display:none}
+.intro.out{opacity:0;transition:opacity .8s ease;pointer-events:none}
+.isweep{position:absolute;inset:-30%;background:linear-gradient(105deg,transparent 42%,#e3c88f1f 47%,#fff3d64d 50%,#e3c88f1f 53%,transparent 58%);transform:translateX(-75%);animation:isweep 3.4s .2s cubic-bezier(.5,0,.2,1) forwards;pointer-events:none}
+@keyframes isweep{to{transform:translateX(75%)}}
+.ibox{position:relative;display:grid;place-items:center}
+.ilines,.ititle{grid-area:1/1}
+.ilines{animation:iout .7s 4.1s forwards}
+.ilines p{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,5.2vw,60px);line-height:1.15;color:var(--silver);opacity:0;transform:translateY(16px);animation:iin 1s cubic-bezier(.2,.8,.2,1) forwards}
+.ilines p:nth-child(1){animation-delay:.5s}.ilines p:nth-child(2){animation-delay:1.5s}.ilines p:nth-child(3){animation-delay:2.5s;color:var(--gold)}
+@keyframes iin{to{opacity:1;transform:none}}
+@keyframes iout{to{opacity:0;transform:scale(.96);filter:blur(4px)}}
+.ititle{opacity:0;animation:ititle 1.4s 4.5s cubic-bezier(.2,.8,.2,1) forwards}
+.ititle span{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;line-height:.9}
+.ititle .metal{font-size:clamp(90px,17vw,210px)}
+.ititle .gold{font-size:clamp(36px,6vw,74px);margin-top:8px}
+.ititle i{display:block;height:2px;margin:22px auto 0;width:0;background:var(--champ);box-shadow:0 0 24px #e3c88f;animation:ihz 1.2s 5s ease-out forwards}
+@keyframes ititle{from{opacity:0;letter-spacing:.25em;filter:blur(10px)}to{opacity:1;letter-spacing:-.01em;filter:none}}
+@keyframes ihz{to{width:min(60vw,520px)}}
+.iskip{position:absolute;right:20px;bottom:20px;min-height:44px}
+/* sound */
+.snd{position:fixed;left:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #e3c88f66;background:#0a1020e6;color:var(--ink);font-weight:700;font-size:14px;backdrop-filter:blur(8px);box-shadow:0 10px 30px -10px #000}
+.snd i{font-style:normal;color:var(--gold)}
+.snd[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.snd .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.snd .eq b{width:3px;height:4px;background:var(--gold);border-radius:1px}
+.snd[aria-pressed="true"] .eq b{animation:eq 1.1s ease-in-out infinite alternate}
+.snd .eq b:nth-child(2){animation-delay:.3s}.snd .eq b:nth-child(3){animation-delay:.6s}
+@keyframes eq{to{height:14px}}
+/* ring lighting and selection */
+.face.front::before{content:"";position:absolute;inset:-30% -60%;background:linear-gradient(100deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(var(--sx,0%));pointer-events:none;z-index:1;mix-blend-mode:soft-light}
+.panel.on .face.front{border-color:var(--gold);box-shadow:0 20px 40px -10px #000c,0 0 34px #e3c88f66}
+.now{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px;border-radius:999px;background:#0a1020d9;border:1px solid #e3c88f55;backdrop-filter:blur(8px);box-shadow:0 14px 34px -12px #000;max-width:calc(100% - 8px);cursor:default;z-index:2}
+.now .nt{display:flex;flex-direction:column;line-height:1.15;padding:0 6px;min-width:0}
+.now small{color:var(--dim);font-size:12px;white-space:nowrap}
+.now b{font-family:"Cormorant Garamond",serif;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.now .nb{width:44px;height:44px;border-radius:50%;border:1px solid #c9d1dc55;background:var(--glass);color:var(--ink);font-size:20px;flex:none}
+.now .nb:hover{border-color:var(--gold);color:var(--gold)}
+.now .btn{min-height:44px;padding:8px 16px;flex:none}
+/* family reveal */
+.js .frame figure{position:relative;clip-path:inset(46% 46% 46% 46% round 16px);opacity:.2;transition:clip-path 1.6s cubic-bezier(.7,0,.2,1),opacity 1.2s ease,transform .3s ease-out}
+.js .frame.lit figure{clip-path:inset(0 0 0 0 round 16px);opacity:1}
+.frame figure::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff3d655 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.frame.lit figure::after{animation:fsweep 1.8s 1.1s ease-in-out forwards}
+@keyframes fsweep{to{transform:translateX(120%)}}
+.who .chloe{grid-column:1/-1;border:1px solid #e3c88f55;background:var(--glass);border-radius:14px;padding:16px 18px}
+/* section transitions */
+section.band{isolation:isolate}
+section.band:has(> .wrap.rv)::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#e3c88f,transparent);transform:scaleX(0);opacity:0;z-index:2;pointer-events:none}
+section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
+@keyframes seam{40%{opacity:1}to{transform:scaleX(1);opacity:.35}}
+.wrap.rv .rule{width:0;transition:width 1s .35s cubic-bezier(.2,.8,.2,1)}
+.wrap.rv.in .rule{width:72px;box-shadow:0 0 18px #e3c88f88}
+/* journey */
+.journey{background:radial-gradient(ellipse 50% 60% at 85% 30%,#1c3a8f55,transparent 70%),var(--bg2)}
+.jr{list-style:none;margin:40px 0 0;padding:0 0 0 40px;position:relative;max-width:780px}
+.jr::before,.jr::after{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;border-radius:2px}
+.jr::before{background:#c9d1dc22}
+.jr::after{background:var(--champ);box-shadow:0 0 14px #e3c88f99;transform-origin:top;transform:scaleY(var(--p,1))}
+.jr li{position:relative;padding:0 0 36px 14px;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .jr li{opacity:.3;transform:translateX(12px)}
+.js .jr li.lit{opacity:1;transform:none}
+.jr li::before{content:"";position:absolute;left:-35px;top:5px;width:14px;height:14px;border-radius:50%;border:2px solid var(--gold2);background:var(--bg2);transition:background .5s,box-shadow .5s}
+.jr li.lit::before{background:var(--gold);box-shadow:0 0 16px #e3c88f}
+.jr time{color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.jr h3{font-size:clamp(26px,3vw,36px);margin-top:6px}
+.jr li.key h3{font-size:clamp(32px,4.2vw,50px)}
+.jr p{color:var(--dim);margin-top:8px;max-width:36em}
+.jr li.beast h3{background:var(--champ);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jr li.beast::before{width:20px;height:20px;left:-38px;top:3px}
+/* github sky */
+.sky{background:radial-gradient(ellipse 70% 60% at 50% 40%,#13265e,#070b16 75%)}
+.skyleg{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px;font-size:14px;color:var(--dim)}
+.skyleg span{display:inline-flex;align-items:center;gap:7px}
+.skyleg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.skyleg i.pv{background:transparent;border:1px solid #c9d1dc88}
+.skyc{position:relative;margin-top:22px;height:clamp(440px,46vw,580px);border-radius:18px;border:1px solid #e3c88f33;background:radial-gradient(ellipse at 50% 50%,#0f1d4566,#05080f66);overflow:hidden}
+@media(max-width:640px){.skyc{height:820px}}
+.skyc canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.skytip{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 14px));background:#0a1020f2;border:1px solid var(--gold2);border-radius:12px;padding:10px 14px;min-width:150px;max-width:240px;box-shadow:0 14px 30px -10px #000;pointer-events:auto}
+.skytip b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.1}
+.skytip span{display:block;color:var(--dim);font-size:13px;margin-top:3px}
+.skytip a{display:inline-block;margin-top:6px;color:var(--gold);font-weight:700;font-size:14px}
+.skylist{margin-top:16px;color:var(--dim)}
+.skylist summary{cursor:pointer;font-weight:700;color:var(--silver);min-height:44px;display:flex;align-items:center}
+.skylist ul{columns:3 200px;padding-left:18px;font-size:14px}
+.skylist a{color:var(--ink)}
+/* finale */
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:14px;width:100%;max-width:1060px;margin:34px auto 6px}
+.ach div{border:1px solid #e3c88f55;border-radius:16px;padding:18px 14px;background:#0a1020b3;backdrop-filter:blur(4px);display:flex;flex-direction:column;align-items:center;gap:6px}
+.ach .big{font-size:clamp(48px,6vw,72px);line-height:1}
+.ach span{color:var(--dim);font-size:14px;line-height:1.35;min-height:2.7em}
+.ach button{all:unset;cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid #e3c88f55;min-height:28px;display:inline-flex;align-items:center}
+.ach button:hover,.ach button:focus-visible{border-color:var(--gold);background:#e3c88f14}
+.fin .big2{font-size:clamp(40px,6.4vw,92px);line-height:1.02}
+@media(max-width:700px){.snd{left:12px;bottom:12px;width:48px;height:48px;padding:0;justify-content:center;gap:0}.snd #sndl,.snd .eq{display:none}.snd i{font-size:20px}.now{gap:6px;padding:6px}.now .nb{width:40px;height:40px}.now .btn{padding:8px 12px}.now b{font-size:19px;max-width:38vw}}
+@media(prefers-reduced-motion:reduce){.isweep,.ilines,.ilines p,.ititle,.ititle i{animation:none}.js .frame figure{clip-path:none;opacity:1;transition:none}.frame.lit figure::after{animation:none}.js .jr li{opacity:1;transform:none}.snd .eq b{animation:none!important}section.band::before{display:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#family">Studio</a><a href="#videos">Videos</a><a href="#films">Films</a><a href="#primal">Primal Kingdom</a><a href="#timeline">Timeline</a><a href="#stack">Stack</a><a href="#ai">AI crew</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
+<div class="intro" id="intro" role="dialog" aria-label="Opening titles"><div class="isweep"></div>
+<div class="ibox"><div class="ilines"><p>One woman.</p><p>A team of AI collaborators.</p><p>One extraordinary year.</p></div>
+<p class="ititle"><span class="metal">2026</span><span class="gold">Built different.</span><i></i></p></div>
+<button class="btn iskip" id="iskip">Skip intro</button></div>
+<button class="snd" id="snd" aria-pressed="false" aria-label="Soundtrack is off. Turn on my original soundtrack"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><i aria-hidden="true">&#9834;</i><span id="sndl">Sound off</span></button>
+<nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#family">Studio</a><a href="#videos">Videos</a><a href="#films">Films</a><a href="#primal">Primal Kingdom</a><a href="#journey">Journey</a><a href="#timeline">Timeline</a><a href="#sky">Sky</a><a href="#stack">Stack</a><a href="#ai">AI crew</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
 
 <header class="band hero">
 <div class="wrap">
@@ -293,7 +398,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <div class="stage" id="stage" role="img" aria-label="Rotating 3D gallery of my 2026 projects. Drag to spin.">
 <div class="glow"></div>
 <div class="ring" id="ring"></div>
-<p class="hint">Drag to spin through my projects</p>
+<div class="now" id="now"><button class="nb" id="rprev" aria-label="Previous project">&#8249;</button><div class="nt"><small>Now showing</small><b id="nowT" aria-live="polite">RetroArcade</b></div><button class="btn pri" id="nowGo">Watch</button><button class="nb" id="rnext" aria-label="Next project">&#8250;</button></div>
 </div>
 </div>
 </header>
@@ -319,6 +424,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <div><b>Angela</b><span>Builder, student, mom, and the one shipping it all.</span></div>
 <div><b>Cheetah</b><span>My ChatGPT collaborator and coding partner.</span></div>
 <div><b>Claude</b><span>Reasoning, architecture and long build sessions.</span></div>
+<div><b>Dex</b><span>My Codex coding agent, working right in my repos.</span></div>
 <button class="chloe" id="chloe" aria-label="Chloe, CEO. Tap for a surprise"><b>Chloe</b><span>CEO, Chief Emotional Officer. Tap me.</span></button>
 </div>
 </div>
@@ -380,12 +486,43 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div>
 </section>
 
+<section class="band journey" id="journey">
+<div class="wrap">
+<div class="rule"></div>
+<h2>The road through 2026</h2>
+<p class="sub">Follow the gold line, from my first repo of the year to the computer I unboxed today.</p>
+<ol class="jr" id="jr">
+<li><time>Mar 23</time><h3>The first repo</h3><p>Pre-Flight Checklist went up and started the count.</p></li>
+<li><time>May</time><h3>31 repos in one month</h3><p>Compass Ultra, Sea Drifter, GateKeeper, RoseOps Studio and more.</p></li>
+<li class="key"><time>June</time><h3>Handshake AI, and my biggest month</h3><p>I started rating AI models at Handshake AI and still made 40 new repos. My recap later called me The Anchor, a title only 0.9% of Fellows got.</p></li>
+<li><time>August</time><h3>RetroArcade and PredictaOps Pro</h3><p>My arcade went up, and so did a predictive maintenance platform.</p></li>
+<li class="key"><time>October</time><h3>Back to school</h3><p>I started my master's in Agentic AI Engineering at Strayer University, and Signal Harbor began.</p></li>
+<li><time>November</time><h3>The studio era</h3><p>RepoRoulette Studio, CheetahCloud, Cheetah Chat and Primal Kingdom.</p></li>
+<li><time>Fall term</time><h3>Two A's</h3><p>My first master's term ended with an A in both classes.</p></li>
+<li><time>Dec 7</time><h3>First film goes live</h3><p>My Primal Kingdom short was the first RepoRoulette Studio film published on TikTok.</p></li>
+<li><time>Dec 8</time><h3>A playable Unreal build</h3><p>Primal Kingdom became a packaged Windows build with six islands.</p></li>
+<li class="key beast"><time>Dec 12</time><h3>Unboxing the Beast</h3><p>My new development computer arrived today. The next chapter gets built on it.</p></li>
+</ol>
+</div>
+</section>
+
 <section class="band" id="timeline">
 <div class="wrap">
 <div class="rule"></div>
 <h2>June was the big month</h2>
 <p class="sub">These are the new repos I made each month. In June I started rating AI at Handshake and also made 40 new repos.</p>
 <div class="months" id="months"></div>
+</div>
+</section>
+
+<section class="band sky" id="sky">
+<div class="wrap">
+<div class="rule"></div>
+<h2>My GitHub sky</h2>
+<p class="sub">Every star is one of the 140 repos I made in 2026, grouped by the month it was born and colored by its main language. Tap a star to see what it is. Private repos stay as quiet, unnamed stars.</p>
+<div class="skyleg" id="skyleg"></div>
+<div class="skyc" id="skyc"><canvas id="skycv" tabindex="0" role="img" aria-label="Constellation of my 140 repos from 2026, grouped by month. Use the arrow keys to move between stars."></canvas><div class="skytip" id="skytip" hidden></div></div>
+<details class="skylist"><summary>See the named repos as a list</summary><ul id="skylist"></ul></details>
 </div>
 </section>
 
@@ -450,6 +587,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <div class="crew">
 <div><b>Claude</b><span>Architecture and long build sessions. Built the Blender pipeline for Primal Kingdom.</span></div>
 <div><b>Cheetah</b><span>My ChatGPT coding partner for building, fixing and second opinions.</span></div>
+<div><b>Dex</b><span>My Codex agent. It works straight in my GitHub repos and follows my house rules.</span></div>
 <div><b>Cheetah Jr.</b><span>A local model I run on my own iMac for jobs that stay on my machines.</span></div>
 </div>
 <ol class="flow">
@@ -484,6 +622,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <li><b>RetroArcade 3D</b>A walkable 3D arcade that you can already try as a preview.</li>
 <li><b>Music Mash Lab, made at home</b>Making songs with free open source music models on my own computers.</li>
 <li><b>Chase's Haunt After Dark</b>The After Dark edition of my Halloween crime sandbox.</li>
+<li><b>The Beast</b>My new development computer, unboxed December 12. Everything next gets built on it.</li>
 <li><b>Year two of the master's</b>More agentic AI, built while I'm learning it.</li>
 </ul>
 </div>
@@ -492,8 +631,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <section class="band fin" id="fin">
 <canvas id="spark" aria-hidden="true"></canvas>
 <div class="wrap">
-<h2><span class="metal">Thanks for spending</span><br><span class="gold">2026 with me.</span></h2>
-<p class="sub">Same girl. Bigger tomorrow.</p>
+<h2 class="big2"><span class="metal">I didn't wait for the future.</span><br><span class="gold">I started building it.</span></h2>
+<div class="ach" id="ach"></div>
+<p class="sub">Thanks for spending 2026 with me. Same girl. Bigger tomorrow.</p>
 <button class="btn pri" id="totop">Spin back to the top</button>
 </div>
 </section>
@@ -516,16 +656,16 @@ const posters=['retroarcade','angel-gates','vibecut','glb-factory','compass-ultr
 const ring=document.getElementById('ring'),stage=document.getElementById('stage');
 ring.innerHTML='<div class="floor" id="floor"></div>'+posters.map(p=>`<div class="panel"><div class="face front"><img src="assets/p/${p}.webp" alt="" width="432" height="768" draggable="false"></div><div class="face back"><b>2026</b></div></div>`).join('');
 const panels=[...ring.querySelectorAll('.panel')],floor=document.getElementById('floor');
-let ang=0,camTilt=-11,rad=300,drag=null,spin=0;const vel=RM?0:.12;
+let ang=0,camTilt=-11,rad=300,drag=null,spin=0,snap=null,hold=0,frontI=-1,onFront=null;const vel=RM?0:.12;
 const layout=()=>{const sw=stage.clientWidth,pw=Math.max(60,Math.min(190,sw/(sw<600?5.6:4))),ph=pw*1.78,fr=rad=(pw/2)/Math.tan(Math.PI/posters.length)*1.12;ring.style.setProperty('--pw',pw+'px');const f=fr*1.12;Object.assign(floor.style,{width:2*f+'px',height:2*f+'px',left:-f+'px',top:-f+'px',transform:`translateY(${ph/2+14}px) rotateX(90deg)`})};
-const paint=()=>{ring.style.transform=`translateZ(${-rad}px) rotateX(${camTilt}deg) rotateY(${ang}deg)`;panels.forEach((el,i)=>{const a=i*360/posters.length;el.style.transform=`rotateY(${a}deg) translateZ(${rad}px)`;const d=Math.cos((a+ang)*Math.PI/180);el.style.setProperty('--sh',(.28+.72*Math.max(0,d)+.18*Math.max(0,-d)).toFixed(2))})};
+const paint=()=>{let best=-2,fi=0;ring.style.transform=`translateZ(${-rad}px) rotateX(${camTilt}deg) rotateY(${ang}deg)`;panels.forEach((el,i)=>{const a=i*360/posters.length;el.style.transform=`rotateY(${a}deg) translateZ(${rad}px)`;const r=(a+ang)*Math.PI/180,d=Math.cos(r);el.style.setProperty('--sh',(.28+.72*Math.max(0,d)+.18*Math.max(0,-d)).toFixed(2));el.style.setProperty('--sx',(Math.sin(r)*-60).toFixed(1)+'%');if(d>best){best=d;fi=i}});if(fi!==frontI){frontI=fi;if(onFront)onFront(fi)}};
 const stageRO=new ResizeObserver(()=>{layout();paint()});stageRO.observe(stage);
 let ringVis=true;new IntersectionObserver(es=>{ringVis=es[0].isIntersecting}).observe(stage);
-const tick=()=>{if(!drag&&!spotOn&&ringVis){ang+=spin-vel;spin*=.95;if(Math.abs(spin)<.01)spin=0;paint()}requestAnimationFrame(tick)};
+const tick=()=>{if(!drag&&!spotOn&&ringVis){if(snap!==null){ang+=(snap-ang)*.14;if(Math.abs(snap-ang)<.05){ang=snap;snap=null}}else{ang+=spin-(performance.now()<hold?0:vel);spin*=.95;if(Math.abs(spin)<.01)spin=0}paint()}requestAnimationFrame(tick)};
 if(!RM)requestAnimationFrame(tick);
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:ang,t:camTilt,lx:e.clientX,p:e.target.closest('.panel'),mv:0};spin=0;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.now'))return;snap=null;drag={x:e.clientX,y:e.clientY,a:ang,t:camTilt,lx:e.clientX,p:e.target.closest('.panel'),mv:0};spin=0;stage.setPointerCapture(e.pointerId)});
 stage.addEventListener('pointermove',e=>{if(!drag)return;drag.mv=Math.max(drag.mv,Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y));ang=drag.a+(e.clientX-drag.x)*.35;camTilt=Math.max(-24,Math.min(2,drag.t-(e.clientY-drag.y)*.08));spin=(e.clientX-drag.lx)*.35;drag.lx=e.clientX;paint()});
-const end=()=>{drag=null;if(RM)spin=0};stage.addEventListener('pointerup',e=>{const d=drag;end();if(d&&d.p&&d.mv<6){spin=0;openSpot(posters[panels.indexOf(d.p)],d.p)}});stage.addEventListener('pointercancel',end);
+const end=()=>{drag=null;hold=performance.now()+4000;if(RM)spin=0};stage.addEventListener('pointerup',e=>{const d=drag;end();if(d&&d.p&&d.mv<6){spin=0;openSpot(posters[panels.indexOf(d.p)],d.p)}});stage.addEventListener('pointercancel',end);
 
 /* wrapped deck */
 const cards=[
@@ -556,7 +696,7 @@ document.getElementById('nextb').onclick=()=>sd(1);
 deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();sd(1)}if(e.key==='ArrowLeft'){e.preventDefault();sd(-1)}});
 
 /* videos */
-const vids=[['retroarcade','RetroArcade'],['angel-gates','Angel Gates'],['vibecut','VibeCut Studio'],['glb-factory','GLB Factory'],['compass-ultra','Compass Ultra'],['halloween-heat','Chase’s Halloween Heat'],['chloe','Chloe on a Pedestal']];
+const vids=[['retroarcade','RetroArcade'],['angel-gates','Angel Gates'],['vibecut','VibeCut Studio'],['glb-factory','GLB Factory'],['compass-ultra','Compass Ultra'],['halloween-heat','Chase’s Halloween Heat'],['chloe','Chloe on a Pedestal'],['pixelforge','PixelForge'],['number-genius','Jaxon’s Number Genius Lab'],['pride-jam','Pride Game Jam 2026'],['lostlittlegirl','LostLittleGirl'],['exif-lens','EXIF Lens'],['sea-drifter','Sea Drifter'],['rhyming-clock','Jaxon’s Rhyming Clock']];
 const reel=document.getElementById('reel');
 reel.innerHTML=vids.map(v=>`<div class="vid"><video src="assets/v/${v[0]}.mp4" poster="assets/p/${v[0]}.webp" preload="none" playsinline></video><button aria-label="Play the ${v[1]} episode"><i>&#9654;</i><b>${v[1]}</b></button></div>`).join('');
 reel.addEventListener('click',e=>{const b=e.target.closest('.vid button');if(!b)return;const box=b.parentElement,v=box.querySelector('video');
@@ -588,7 +728,7 @@ document.getElementById('figs').innerHTML=figs.map(f=>`<div class="fig"><div cla
 const G='https://dacameragirl.github.io/',H='https://github.com/DaCameraGirl/';
 const cat={games:['Games',GOLD],ai:['AI and agents',SKY],real:['Real world',SIL],create:['Creative tools',ROSE],family:['Family',GOLD]};
 const pj=[
-['RetroArcade','games','Arcade themed solitaire collection with Klondike, Tri-Peaks, FreeCell and more.',G+'RetroArcade/','retroarcade'],
+['RetroArcade Grand','games','A walkable 3D resort with a 30 cabinet arcade and a sports pavilion. It started as my solitaire collection.',G+'RetroArcade/','retroarcade'],
 ['RetroArcade 3D','games','Walk around a 3D arcade. This is an early preview build.',H+'RetroArcade-3D-Preview'],
 ['Spades Online','games','Play spades with friends anywhere, with accounts and ratings.','https://spades-online.onrender.com'],
 ['Chase’s Halloween Heat','games','Third person 3D Halloween crime sandbox built in Godot 4.3.',G+'Chases_Parody_GTA_Haunt/','halloween-heat'],
@@ -674,7 +814,7 @@ spot.querySelector('.x').onclick=closeSpot;spot.querySelector('.bg').onclick=clo
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSpot()});
 stage.tabIndex=0;stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();let best=0,bd=-2;panels.forEach((el,i)=>{const d=Math.cos((i*360/posters.length+ang)*Math.PI/180);if(d>bd){bd=d;best=i}});openSpot(posters[best],panels[best])}if(e.key==='ArrowLeft'){ang+=360/posters.length;paint()}if(e.key==='ArrowRight'){ang-=360/posters.length;paint()}});
 stage.setAttribute('aria-label','Rotating 3D gallery of my 2026 projects. Drag to spin, click a poster to watch it. Keyboard: arrows to turn, Enter to open.');
-document.querySelector('.hint').textContent='Drag to spin, tap a poster to watch';
+
 
 /* starfield behind the hero */
 (()=>{const hero=document.querySelector('.hero'),cv=document.createElement('canvas');cv.id='stars';hero.prepend(cv);
@@ -774,6 +914,147 @@ const burst=()=>{size();const c=['#e3c88f','#f3dfae','#c9d1dc','#7da2ff'];parts=
 const step=()=>{cx.clearRect(0,0,W,H);let alive=0;for(const p of parts){if(p.l<=0)continue;alive++;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.06;p.l-=.009;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}cx.globalAlpha=1;if(alive)requestAnimationFrame(step)};
 if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!fired){fired=true;burst();io.disconnect()}},{threshold:.5});io.observe(fin)}
 document.getElementById('totop').onclick=()=>{scrollTo({top:0,behavior:RM?'auto':'smooth'});if(!RM)setTimeout(()=>{spin=-14},500)};
+})();
+
+/* cinematic opening */
+(()=>{const el=document.getElementById('intro');if(!el)return;const root=document.documentElement;
+if(root.classList.contains('nointro')){el.remove();return}
+document.body.style.overflow='hidden';let done=false;
+const finish=()=>{if(done)return;done=true;try{sessionStorage.setItem('yr26intro','1')}catch(e){}el.classList.add('out');document.body.style.overflow='';setTimeout(()=>el.remove(),850);removeEventListener('keydown',key)};
+const key=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();finish()}};
+addEventListener('keydown',key);document.getElementById('iskip').onclick=finish;
+el.addEventListener('click',e=>{if(e.target.id!=='iskip')finish()});
+document.getElementById('iskip').focus({preventScroll:true});
+setTimeout(finish,6900);
+})();
+
+/* ring: now showing, arrows, watch */
+const ttl=k=>{const v=vids.find(x=>x[0]===k),p=pj.find(x=>x[4]===k);return p?p[0]:v?v[1]:k};
+const nowT=document.getElementById('nowT');
+onFront=i=>{nowT.textContent=ttl(posters[i]);panels.forEach((p,j)=>p.classList.toggle('on',j===i))};
+onFront(frontI<0?0:frontI);
+const goTo=i=>{const n=posters.length;i=((i%n)+n)%n;const a=i*360/n;let t=-a;t+=Math.round((ang-t)/360)*360;hold=performance.now()+6000;spin=0;if(RM){ang=t;paint()}else snap=t};
+document.getElementById('rprev').onclick=()=>goTo(frontI-1);
+document.getElementById('rnext').onclick=()=>goTo(frontI+1);
+document.getElementById('nowGo').onclick=()=>openSpot(posters[frontI<0?0:frontI],panels[frontI<0?0:frontI]);
+
+/* original soundtrack, generated live, off by default */
+(()=>{const btn=document.getElementById('snd'),lab=document.getElementById('sndl');if(!btn)return;
+const AC_=window.AudioContext||window.webkitAudioContext;if(!AC_){btn.remove();return}
+let ac=null,master,bus,on=false,timer=null,nextT=0,ci=0;
+const chords=[[50,57,62,66,69],[47,54,59,62,66],[43,50,55,59,62],[45,52,57,61,64]];
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const build=()=>{ac=new AC_();master=ac.createGain();master.gain.value=0;bus=ac.createBiquadFilter();bus.type='lowpass';bus.frequency.value=1500;
+  const dl=ac.createDelay(1);dl.delayTime.value=.42;const fb=ac.createGain();fb.gain.value=.35;const wet=ac.createGain();wet.gain.value=.32;
+  bus.connect(master);bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);master.connect(ac.destination)};
+const pad=(ch,t)=>ch.slice(0,4).forEach((m,k)=>['sine','triangle'].forEach((w,j)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=hz(k?m:m-12);o.detune.value=j?7:-7;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+2.6);g.gain.linearRampToValueAtTime(.035,t+6.5);g.gain.linearRampToValueAtTime(0,t+9.4);o.connect(g);g.connect(bus);o.start(t);o.stop(t+9.5)}));
+const bell=(m,t)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz(m+12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);o.connect(g);g.connect(bus);o.start(t);o.stop(t+2.7)};
+const sched=()=>{while(nextT<ac.currentTime+1.5){const ch=chords[ci%4];pad(ch,nextT);for(let b=0;b<8;b++)if(Math.random()<.5)bell(ch[1+Math.floor(Math.random()*4)],nextT+b+(Math.random()<.3?.5:0));nextT+=8;ci++}};
+const playing=()=>[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted);
+const level=()=>{if(!ac)return;const v=on?(playing()?.06:.5):0;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(v,ac.currentTime,.35)};
+const set=v=>{on=v;btn.setAttribute('aria-pressed',on);lab.textContent=on?'Sound on':'Sound off';btn.setAttribute('aria-label',on?'Soundtrack is on. Turn it off':'Soundtrack is off. Turn on my original soundtrack');
+  if(on){if(!ac)build();ac.resume();if(nextT<ac.currentTime)nextT=ac.currentTime+.1;sched();clearInterval(timer);timer=setInterval(sched,600);level()}
+  else if(ac){level();clearInterval(timer);timer=null;setTimeout(()=>{if(!on)ac.suspend()},1200)}};
+btn.onclick=()=>set(!on);
+['play','pause','ended','volumechange'].forEach(t=>document.addEventListener(t,e=>{if(e.target.tagName==='VIDEO')level()},true));
+document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;document.hidden?ac.suspend():ac.resume()});
+})();
+
+/* family portrait reveal */
+(()=>{const fr=document.getElementById('frame');if(!fr)return;
+if(RM||!('IntersectionObserver' in window)){fr.classList.add('lit');return}
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){fr.classList.add('lit');io.disconnect()}},{threshold:.25});io.observe(fr);
+setTimeout(()=>fr.classList.add('lit'),20000);
+})();
+
+/* journey: gold line follows the scroll */
+(()=>{const jr=document.getElementById('jr');if(!jr)return;const lis=[...jr.children];
+if(RM||!('IntersectionObserver' in window)){jr.style.setProperty('--p',1);lis.forEach(l=>l.classList.add('lit'));return}
+let raf=0,live=false;
+const upd=()=>{raf=0;const r=jr.getBoundingClientRect(),mark=innerHeight*.62;jr.style.setProperty('--p',Math.max(0,Math.min(1,(mark-r.top)/r.height)).toFixed(3));
+  lis.forEach(l=>l.classList.toggle('lit',l.getBoundingClientRect().top<mark))};
+const on=()=>{if(!raf)raf=requestAnimationFrame(upd)};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!live){live=true;addEventListener('scroll',on,{passive:true});on()}else if(!v&&live){live=false;removeEventListener('scroll',on);upd()}},{rootMargin:'20% 0px'}).observe(jr);
+jr.style.setProperty('--p',0);upd();
+})();
+
+/* GitHub sky: the 140 repos from 2026 */
+(()=>{const cv=document.getElementById('skycv');if(!cv)return;
+const D=[["03-23",2,"Pre Flight Checklist","https://dacameragirl.github.io/Pre-Flight_Checklist/","TypeScript"],["03-30",0],["03-30",1,"Telemetry Flag Adapter","https://dacameragirl.github.io/telemetry-flag-adapter/","HTML"],["03-30",2,"Warehouse Caption Checker","https://dacameragirl.github.io/Warehouse-Caption-Checker/","TypeScript"],["04-04",2],["04-19",2,"AI Video Annotator","https://dacameragirl.github.io/AI-Video-Annotator/","TypeScript"],["04-21",1],["04-27",0,"Public Profile Finder","https://dacameragirl.github.io/Public-Profile-Finder/","JavaScript"],["04-28",2],["05-01",1,"Project101","https://dacameragirl.github.io/Project101/","HTML"],["05-01",1,"OpenClaw Interactive","https://dacameragirl.github.io/OpenClaw-Interactive/","HTML"],["05-01",0,"OpenClaw Academy","https://dacameragirl.github.io/OpenClaw-Academy/","JavaScript"],["05-02",1],["05-02",0,"my Job Assistant","https://dacameragirl.github.io/my-Job_Assistant/","JavaScript"],["05-02",3,"Time Tracker","https://dacameragirl.github.io/time-tracker/","Python"],["05-02",0],["05-03",1,"Sea Drifter","https://dacameragirl.github.io/sea-drifter/","HTML"],["05-03",0,"Jaxons Numbers Games","https://dacameragirl.github.io/Jaxons-Numbers-Games/","JavaScript"],["05-03",0,"Jaxons Number Genius Lab","https://dacameragirl.github.io/Jaxons-Number-Genius-Lab/","JavaScript"],["05-05",0,"Warehouse Annotator","https://dacameragirl.github.io/Warehouse-Annotator/","JavaScript"],["05-07",0],["05-07",0,"Selection Improvement Experts","https://dacameragirl.github.io/selection-improvement-experts/","JavaScript"],["05-12",2,"Vibe Coding Platform","https://vibe-coding-platform-seven-murex-42.vercel.app","TypeScript"],["05-15",1,"Compass Ultra","https://www.compassultra.com","HTML"],["05-17",1,"Quality Trainer","https://dacameragirl.github.io/image-quality-eval-trainer-pages/","HTML"],["05-20",1,"Jaxons Potty Time","https://dacameragirl.github.io/Jaxons_Potty_Time/","HTML"],["05-20",0,"Math Bingo","https://dacameragirl.github.io/Jaxons_Potty_Time_2/","JavaScript"],["05-21",0,"Compass Ultra AI Dev Ops","https://dacameragirl.github.io/Compass-Ultra-AI-Dev-Ops/","JavaScript"],["05-24",2,"Andys Woodworks","https://dacameragirl.github.io/andys-woodworks/","TypeScript"],["05-24",2,"Agent Platform","https://github.com/DaCameraGirl/agent-platform","TypeScript"],["05-24",0,"Gatekeeper","https://dacameragirl.github.io/gatekeeper/","JavaScript"],["05-27",0,"RoseOps Studio","https://dacameragirl.github.io/RoseOps-Studio/","JavaScript"],["05-27",0,"Payload Revealer","https://dacameragirl.github.io/payload-revealer/","JavaScript"],["05-28",0,"Game Engine Lab","https://dacameragirl.github.io/game-engine-lab/","JavaScript"],["05-28",0,"Pixelforge","https://dacameragirl.github.io/pixelforge/","JavaScript"],["05-30",0,"FroggerForge","https://dacameragirl.github.io/FroggerForge/","JavaScript"],["05-30",0],["05-30",0],["05-30",0],["05-30",0],["06-03",4,"Haunt City Halloween Heat","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","GDScript"],["06-03",0,"Floating Panda Dream","https://dacameragirl.github.io/floating-panda-dream/","JavaScript"],["06-04",1,"Spectrum","https://dacameragirl.github.io/Spectrum/","HTML"],["06-04",0,"Pride Game Jam 2026","https://dacameragirl.github.io/pride-game-jam-2026/","JavaScript"],["06-05",1,"Sporelight","https://dacameragirl.github.io/Sporelight/","HTML"],["06-05",0,"OpenClaw Experts","https://dacameragirl.github.io/OpenClaw-Experts/","JavaScript"],["06-06",1,"Launchpad","https://dacameragirl.github.io/launchpad/","HTML"],["06-06",3,"Quantum Command 52","https://dacameragirl.github.io/quantum-command-52/","Python"],["06-07",4],["06-08",4,"Shawns Pressure Washing","https://dacameragirl.github.io/shawns-pressure-washing/","CSS"],["06-08",0,"LostLittleGirl","https://dacameragirl.github.io/LostLittleGirl/","JavaScript"],["06-08",1,"Jaxons Rhyming Clock","https://github.com/DaCameraGirl/Jaxons-Rhyming-Clock","HTML"],["06-08",0],["06-10",3,"Compass Ultra Web Intel","https://compass-ultra-web-intel.streamlit.app/","Python"],["06-10",3,"Angel Gates","https://dacameragirl.github.io/angel-gates/proposal.html","Python"],["06-11",0,"Chloe On A Pedastal","https://dacameragirl.github.io/Chloe_On_A_Pedastal/","JavaScript"],["06-12",4,"License Zapper","https://dacameragirl.github.io/license-zapper/","Shell"],["06-12",3,"Ai Eval Job Radar","https://dacameragirl.github.io/ai-eval-job-radar/","Python"],["06-14",4],["06-15",1,"dacameragirl.github.io","https://github.com/DaCameraGirl/dacameragirl.github.io","HTML"],["06-16",3,"Dicom Forge","https://dacameragirl.github.io/dicom-forge/","Python"],["06-16",3,"Slicer Forge","https://dacameragirl.github.io/slicer-forge/","Python"],["06-17",2,"Bettin2Win","https://dacameragirl.github.io/Bettin2Win/","TypeScript"],["06-18",2,"Hydra Evaluator App","https://github.com/DaCameraGirl/hydra-evaluator-app","TypeScript"],["06-19",1],["06-19",0,"Vibecut Studio","https://dacameragirl.github.io/vibecut-studio/","JavaScript"],["06-21",2,"Lighthouse","https://lighthouse-8b66.onrender.com","TypeScript"],["06-21",2,"Libre Design Workspace","https://dacameragirl.github.io/libre-design-workspace/","TypeScript"],["06-21",1,"Links","https://dacameragirl.github.io/links/","HTML"],["06-22",3,"IAI RESEARCH GENIE","https://github.com/DaCameraGirl/IAI_RESEARCH_GENIE","Python"],["06-23",4],["06-24",4],["06-24",0,"Latent Observatory","https://dacameragirl.github.io/latent-observatory/","JavaScript"],["06-24",3,"Vaultline","https://dacameragirl.github.io/Vaultline/","Python"],["06-25",2,"Voltline","https://github.com/DaCameraGirl/voltline","TypeScript"],["06-26",0,"Solar Planets","https://dacameragirl.github.io/solar-planets/","JavaScript"],["06-27",4],["06-29",1],["06-29",1,"Work Hours Tracker","https://dacameragirl.github.io/work-hours-tracker/","HTML"],["06-30",1,"Chases Parody GTA Haunt","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","HTML"],["07-01",2,"Exif Lens","https://dacameragirl.github.io/exif-lens/","TypeScript"],["07-02",3,"Reveal Suite","https://dacameragirl.github.io/reveal-suite/","Python"],["07-04",1],["07-04",0,"Chases Halloween Heat Realism","https://dacameragirl.github.io/Chases_Halloween_Heat_Realism/","JavaScript"],["07-04",2,"Photo To Glb Auto","https://dacameragirl.github.io/photo-to-glb-auto/","TypeScript"],["07-05",1,"Folly Beach Flow","https://dacameragirl.github.io/Folly-Beach-Flow/","HTML"],["07-06",4],["07-06",2,"GLB FACTORY","https://dacameragirl.github.io/GLB_FACTORY/","TypeScript"],["07-07",4,"Solitaire","https://dacameragirl.github.io/Solitaire/","CSS"],["07-07",1,"The Atelier","https://dacameragirl.github.io/The-Atelier/","HTML"],["07-07",2,"Worldcraft","https://dacameragirl.github.io/Worldcraft/","TypeScript"],["07-09",4],["07-09",0,"THE UPSIDE DOWN ANGEL","https://github.com/DaCameraGirl/THE_UPSIDE_DOWN_ANGEL","JavaScript"],["07-10",1],["07-14",1,"Whoop Quest","https://dacameragirl.github.io/whoop-quest/","HTML"],["07-18",1,"Openclaw Saturday Repo","https://dacameragirl.github.io/openclaw-saturday-repo/","HTML"],["07-22",1,"Mobile Mechanics","https://github.com/DaCameraGirl/mobile-mechanics","HTML"],["07-24",4,"DeckFlowWeb","https://dacameragirl.github.io/DeckFlowWeb/","Jupyter Notebook"],["08-01",0],["08-08",3],["08-12",1,"Pie Charts","https://github.com/DaCameraGirl/pie-charts","HTML"],["08-17",4],["08-18",1,"Ocean Slots","https://dacameragirl.github.io/ocean-slots/","HTML"],["08-20",1,"CrabbyPuzzle","https://dacameragirl.github.io/CrabbyPuzzle/","HTML"],["08-21",2,"Passport Solitaire","https://dacameragirl.github.io/passport-solitaire/","TypeScript"],["08-21",4],["08-21",0,"RetroArcade","https://dacameragirl.github.io/RetroArcade/","JavaScript"],["08-21",3],["08-21",4,"All In 1 Arcade","https://github.com/DaCameraGirl/All_In_1_Arcade",""],["08-22",2],["08-22",1,"Passport Solitaire World Tour","https://dacameragirl.github.io/passport-solitaire-world-tour/","HTML"],["08-24",4],["08-28",2],["08-29",4,"Holdem Arcade","https://github.com/DaCameraGirl/holdem-arcade",""],["08-29",0,"Texas Holdem Arcade","https://dacameragirl.github.io/texas-holdem-arcade/","JavaScript"],["09-01",0],["09-05",4,"Magic Music Maker Showcase","music-mash-lab.onrender.com",""],["09-06",0],["09-09",4,"PredictaOps Pro Showcase","https://github.com/DaCameraGirl/PredictaOps-Pro-Showcase",""],["09-14",4,"Spades Online Showcase","https://spades-online.onrender.com",""],["09-15",3],["09-20",3],["09-25",0,"DaCameraGirl Showcase","https://dacameragirl-showcase.vercel.app","JavaScript"],["10-14",4],["10-30",3],["11-03",1],["11-15",2],["11-16",1],["11-27",0],["11-27",3],["11-28",1,"Chases Parody GTA Haunt After Dark Preview","https://github.com/DaCameraGirl/Chases_Parody_GTA_Haunt_After_Dark_Preview","HTML"],["11-28",3,"Cheetahcloud Smoke Test","https://github.com/DaCameraGirl/cheetahcloud-smoke-test","Python"],["11-28",0,"RetroArcade 3D Preview","https://github.com/DaCameraGirl/RetroArcade-3D-Preview","JavaScript"],["11-28",3],["11-29",3],["11-30",4],["12-05",2,"SharkToothFinder","https://github.com/DaCameraGirl/SharkToothFinder","TypeScript"],["12-05",0],["12-06",1],["12-11",0,"MariselasMarket","https://dacameragirl.github.io/MariselasMarket/","JavaScript"]];
+const box=document.getElementById('skyc'),tip=document.getElementById('skytip'),cx=cv.getContext('2d');
+const LC=[GOLD,SIL,SKY,ROSE,'#8fa0bd'],LN=['JavaScript','HTML','TypeScript','Python','Other languages'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+document.getElementById('skyleg').innerHTML=LN.map((n,i)=>`<span><i style="background:${LC[i]}"></i>${n}</span>`).join('')+'<span><i class="pv"></i>Private</span>';
+document.getElementById('skylist').innerHTML=D.filter(s=>s[2]).map(s=>`<li><a href="${s[3]}" target="_blank" rel="noopener">${s[2]}</a> <small>${MN[+s[0].slice(0,2)-1]} ${+s[0].slice(3)}</small></li>`).join('');
+const calm=RM||matchMedia('(max-width:700px),(pointer:coarse)').matches;
+let W=0,H=0,stars=[],labels=[],sel=-1,hov=-1,vis=false,t0=performance.now();
+const byM={};D.forEach((s,i)=>{const m=+s[0].slice(0,2);(byM[m]=byM[m]||[]).push(i)});
+const ms=Object.keys(byM).map(Number).sort((a,b)=>a-b);
+const lay=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const tall=W<640,n=ms.length;stars=[];labels=[];
+  ms.forEach((m,gi)=>{let x,y,cell;
+    if(tall){const col=gi%2,row=Math.floor(gi/2);x=W*(col?.72:.28);y=(row+.5)*H/Math.ceil(n/2);cell=Math.min(W/2,H/Math.ceil(n/2))}
+    else{x=(gi+.5)*W/n;y=H*.47+Math.sin(gi*1.15)*H*.15;cell=Math.min(W/n,H*.62)}
+    const ids=byM[m],R=Math.min(cell*.44,cell*.062*Math.sqrt(ids.length)+6);
+    ids.forEach((id,k)=>{const a=k*2.39996+gi,r=R*Math.sqrt((k+.5)/ids.length);const s=D[id];
+      stars.push({id,x:x+Math.cos(a)*r,y:y+Math.sin(a)*r*.86,c:LC[s[1]],pv:!s[2],ph:(id*1.7)%6.28,sp:.6+(id%7)/7})});
+    labels.push({x,y:y+R+20,t:MN[m-1],n:ids.length,peak:ids.length===40})});
+  draw(performance.now())};
+const draw=now=>{cx.clearRect(0,0,W,H);const tw=calm?0:(now-t0)/1000;
+  cx.lineWidth=1;let last=null,lm=null;
+  stars.forEach(s=>{const m=D[s.id][0].slice(0,2);if(last&&lm===m){cx.strokeStyle='#e3c88f26';cx.beginPath();cx.moveTo(last.x,last.y);cx.lineTo(s.x,s.y);cx.stroke()}last=s;lm=m});
+  stars.forEach((s,i)=>{const a=calm?1:.72+.28*Math.sin(tw*s.sp*2+s.ph);const r=s.pv?1.7:2.7;
+    cx.globalAlpha=a;if(s.pv){cx.strokeStyle='#c9d1dcaa';cx.beginPath();cx.arc(s.x,s.y,r,0,6.283);cx.stroke()}
+    else{cx.fillStyle=s.c;cx.shadowColor=s.c;cx.shadowBlur=calm?0:8;cx.beginPath();cx.arc(s.x,s.y,r,0,6.283);cx.fill();cx.shadowBlur=0}
+    if(i===sel||i===hov){cx.globalAlpha=1;cx.strokeStyle=GOLD;cx.lineWidth=1.5;cx.beginPath();cx.arc(s.x,s.y,r+6,0,6.283);cx.stroke();cx.lineWidth=1}});
+  cx.globalAlpha=1;cx.textAlign='center';
+  labels.forEach(l=>{cx.fillStyle=l.peak?GOLD:'#b7c0cf';cx.font='600 13px Manrope, sans-serif';cx.fillText(`${l.t} · ${l.n}`,l.x,Math.min(H-8,l.y))})};
+const loop=now=>{if(!vis)return;draw(now);requestAnimationFrame(loop)};
+const nearest=(x,y,lim)=>{let b=-1,bd=lim*lim;stars.forEach((s,i)=>{const d=(s.x-x)**2+(s.y-y)**2;if(d<bd){bd=d;b=i}});return b};
+const show=i=>{sel=i;if(i<0){tip.hidden=true;if(calm)draw(0);return}const s=stars[i],d=D[s.id],dt=`${MN[+d[0].slice(0,2)-1]} ${+d[0].slice(3)}`;
+  tip.innerHTML=d[2]?`<b>${d[2]}</b><span>Made ${dt} · ${d[4]||'No main language'}</span><a href="${d[3]}" target="_blank" rel="noopener">Open it</a>`:`<b>Private repo</b><span>Made ${dt}</span>`;
+  tip.hidden=false;tip.dataset.x=Math.round(s.x);tip.dataset.y=Math.round(s.y);const tw=tip.offsetWidth;tip.style.left=Math.max(tw/2+6,Math.min(W-tw/2-6,s.x))+'px';
+  if(s.y<tip.offsetHeight+24){tip.style.top=(s.y+tip.offsetHeight+28)+'px'}else tip.style.top=s.y+'px';if(calm)draw(0)};
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();show(nearest(e.clientX-r.left,e.clientY-r.top,26))});
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=cv.getBoundingClientRect();const h=nearest(e.clientX-r.left,e.clientY-r.top,16);if(h!==hov){hov=h;cv.style.cursor=h<0?'crosshair':'pointer';if(calm)draw(0)}});
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();show(Math.min(stars.length-1,sel+1))}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();show(Math.max(0,sel<0?0:sel-1))}
+  else if(e.key==='Enter'&&sel>=0&&D[stars[sel].id][3])open(D[stars[sel].id][3],'_blank','noopener')
+  else if(e.key==='Escape')show(-1)});
+document.addEventListener('click',e=>{if(!box.contains(e.target))show(-1)});
+new ResizeObserver(()=>{lay();if(sel>=0)show(sel)}).observe(box);
+if(!calm&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(loop)}else vis=v}).observe(box);
+})();
+
+/* finale achievements and shareable cards */
+(()=>{const host=document.getElementById('ach');if(!host)return;
+const A=[['140','new GitHub repos in 2026','repos'],['24','short films cut from my own apps and games','films'],['14','repos built in real 3D','3d'],['2','A’s in my first master’s term','grades'],['525','hours rating AI models at Handshake AI','hours']];
+host.innerHTML=A.map((a,i)=>`<div><b class="big gold" data-n="${a[0]}">${a[0]}</b><span>${a[1]}</span><button data-i="${i}" aria-label="Share a card: ${a[0]} ${a[1]}">Share card</button></div>`).join('');
+const nums=[...host.querySelectorAll('.big')];
+if(!RM&&'IntersectionObserver' in window){nums.forEach(n=>n.textContent='0');
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();nums.forEach((el,k)=>{const end=+el.dataset.n;let st=null;
+    const step=()=>{const now=performance.now();if(st===null)st=now+k*120;const q=Math.max(0,Math.min(1,(now-st)/1500));el.textContent=Math.round(end*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+    setTimeout(()=>el.textContent=el.dataset.n,2400)})},{threshold:.4});io.observe(host)}
+const card=async(n,label)=>{try{await document.fonts.load('600 300px "Cormorant Garamond"');await document.fonts.load('700 40px Manrope')}catch(e){}
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  const g=x.createRadialGradient(540,560,40,540,640,950);g.addColorStop(0,'#1c3a8f');g.addColorStop(.55,'#0e1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<160;i++){x.globalAlpha=.25+rnd()*.6;x.fillStyle=rnd()<.15?GOLD:'#dfe5ee';x.beginPath();x.arc(rnd()*1080,rnd()*1350,rnd()*1.8+.4,0,6.283);x.fill()}x.globalAlpha=1;
+  x.strokeStyle='#e3c88f99';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(44,44,992,1262,30):x.rect(44,44,992,1262);x.stroke();
+  x.textAlign='center';x.fillStyle='#c9d1dc';x.font='700 30px Manrope, sans-serif';if('letterSpacing' in x)x.letterSpacing='8px';x.fillText('DACAMERAGIRL · 2026 WRAPPED',540,160);if('letterSpacing' in x)x.letterSpacing='0px';
+  const gg=x.createLinearGradient(0,420,0,720);gg.addColorStop(0,'#fff3d6');gg.addColorStop(.45,'#e3c88f');gg.addColorStop(.7,'#b8934f');gg.addColorStop(1,'#f3dfae');
+  x.fillStyle=gg;x.font=`600 ${n.length>2?300:340}px "Cormorant Garamond", Georgia, serif`;x.shadowColor='#e3c88f66';x.shadowBlur=40;x.fillText(n,540,700);x.shadowBlur=0;
+  x.fillStyle='#e3c88f';x.fillRect(470,770,140,3);
+  x.fillStyle='#f3f5f9';x.font='600 50px Manrope, sans-serif';const words=label.split(' ');let line='',y=870;const lines=[];words.forEach(w=>{const t=line?line+' '+w:w;if(x.measureText(t).width>860){lines.push(line);line=w}else line=t});lines.push(line);lines.forEach(l=>{x.fillText(l,540,y);y+=66});
+  x.fillStyle='#e3c88f';x.font='italic 600 46px "Cormorant Garamond", Georgia, serif';x.fillText('I didn’t wait for the future.',540,1140);x.fillText('I started building it.',540,1192);
+  x.fillStyle='#b7c0cf';x.font='600 26px Manrope, sans-serif';x.fillText('dacameragirl.github.io/Year-In-Review-2026',540,1262);
+  return new Promise(r=>c.toBlob(r,'image/png'))};
+const toast=m=>{document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)};
+host.addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const a=A[+b.dataset.i];b.disabled=true;
+  try{const blob=await card(a[0],a[1]);const f=new File([blob],`my-2026-${a[2]}.png`,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'My 2026',text:`${a[0]} ${a[1]}. I didn’t wait for the future. I started building it.`})}catch(err){}}
+    else{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Card saved. Share it anywhere.')}}
+  finally{b.disabled=false}});
 })();
 }
 </script>
