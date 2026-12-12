@@ -406,9 +406,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <h3 class="sh big3">Models I made in Blender</h3>
 <p class="sub">Spin them yourself. Each one loads only when you tap it.</p>
 <div class="mgal" id="mgal">
-<div class="mcard" data-m="mantis_shrimp"><div class="mv"><img src="assets/m/mantis_shrimp.webp" alt="Mantis shrimp model render" loading="lazy" width="1000" height="667"></div><div class="mtx"><b>Mantis shrimp</b><span>Animated strike, 4.5 MB</span><button class="btn">Spin it in 3D</button></div></div>
-<div class="mcard" data-m="black_mamba"><div class="mv"><img src="assets/m/black_mamba.webp" alt="Black mamba model render" loading="lazy" width="1000" height="667"></div><div class="mtx"><b>Black mamba</b><span>Animated slither, 7 MB</span><button class="btn">Spin it in 3D</button></div></div>
-<div class="mcard" data-m="komodo"><div class="mv"><img src="assets/m/komodo.webp" alt="Komodo dragon model render" loading="lazy" width="1000" height="667"></div><div class="mtx"><b>Komodo dragon</b><span>Animated walk and tongue flick, 14 MB</span><button class="btn">Spin it in 3D</button></div></div>
+<div class="mcard" data-m="mantis_shrimp"><div class="mv"><img src="assets/m/mantis_shrimp.webp" alt="Mantis shrimp model render" loading="lazy" width="1000" height="667"></div><div class="mtx"><b>Mantis shrimp</b><span>Animated strike, 0.7 MB</span><button class="btn">Spin it in 3D</button></div></div>
+<div class="mcard" data-m="black_mamba"><div class="mv"><img src="assets/m/black_mamba.webp" alt="Black mamba model render" loading="lazy" width="1000" height="667"></div><div class="mtx"><b>Black mamba</b><span>Animated slither, 1 MB</span><button class="btn">Spin it in 3D</button></div></div>
+<div class="mcard" data-m="komodo"><div class="mv"><img src="assets/m/komodo.webp" alt="Komodo dragon model render" loading="lazy" width="1000" height="667"></div><div class="mtx"><b>Komodo dragon</b><span>Animated walk and tongue flick, 2 MB</span><button class="btn">Spin it in 3D</button></div></div>
 <a class="mcard gor" href="#primal"><div class="mv"><img src="assets/pk/v9_three_quarter.webp" alt="Hero gorilla render" loading="lazy"></div><div class="mtx"><b>Silverback gorilla</b><span>386k vertices and 420,000 fur strands, too heavy for a web page</span><span class="btn">See Primal Kingdom</span></div></a>
 </div>
 <h3 class="sh big3">Engines, frameworks and tools</h3>
@@ -716,7 +716,7 @@ document.querySelectorAll('.pkmain,.pkc').forEach(b=>b.addEventListener('click',
 
 /* 3D model gallery: load model-viewer only on first tap, one model live at a time */
 (()=>{const gal=document.getElementById('mgal');let mvReady=null,live=null;
-const loadMV=()=>mvReady||(mvReady=new Promise((res,rej)=>{const sc=document.createElement('script');sc.type='module';sc.src='https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';sc.onload=()=>customElements.whenDefined('model-viewer').then(res);sc.onerror=rej;document.head.appendChild(sc)}));
+const loadMV=()=>mvReady||(mvReady=new Promise((res,rej)=>{self.ModelViewerElement=self.ModelViewerElement||{};self.ModelViewerElement.meshoptDecoderLocation='https://cdn.jsdelivr.net/npm/meshoptimizer@0.21.0/meshopt_decoder.js';const sc=document.createElement('script');sc.type='module';sc.src='https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';sc.onload=()=>customElements.whenDefined('model-viewer').then(res);sc.onerror=rej;document.head.appendChild(sc)}));
 const reset=c=>{const v=c.querySelector('.mv'),k=c.dataset.m;v.innerHTML=`<img src="assets/m/${k}.webp" alt="" width="1000" height="667">`;c.classList.remove('on');c.querySelector('.btn').textContent='Spin it in 3D'};
 gal.addEventListener('click',async e=>{const b=e.target.closest('button.btn');if(!b)return;const c=b.closest('.mcard');
   if(c===live){reset(c);live=null;return}
