@@ -72,14 +72,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
 /* family */
 .fam .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.frame{perspective:1200px}
-.frame figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid #e3c88f88;box-shadow:0 40px 70px -25px #000,0 0 80px -20px #4a78ff66;transform:rotateY(var(--ry,-6deg)) rotateX(var(--rx,2deg));transition:transform .3s ease-out}
+.frame{perspective:1200px;width:min(100%,580px);justify-self:center}
+.frame figure{margin:0;aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid #e3c88f88;box-shadow:0 40px 70px -25px #000,0 0 80px -20px #4a78ff66;transform:rotateY(var(--ry,-6deg)) rotateX(var(--rx,2deg));transition:transform .3s ease-out}
+.frame img{width:100%;height:100%;object-fit:cover}
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
 .who div{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .who b{font-family:"Cormorant Garamond",serif;font-size:26px;display:block;line-height:1.1}
 .who span{color:var(--dim);font-size:15px}
 @media(max-width:880px){.fam .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.who{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.who{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.who div{padding:12px}.who b{font-size:22px}.who span{font-size:13px;line-height:1.4}}
 
 /* videos */
 .reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 4px 18px;scrollbar-width:thin}
@@ -174,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="band alt fam" id="family">
 <div class="wrap">
-<div class="frame" id="frame"><figure><img src="assets/family.webp" alt="Studio family art of Claude, Angela and Cheetah, with Chloe the cat in front" width="1100" height="1100" loading="lazy"></figure></div>
+<div class="frame" id="frame"><figure><img src="assets/family-chloe.png" alt="Studio family art of Claude, Angela and Cheetah, with Chloe the calico cat in front" width="1254" height="1254" loading="lazy"></figure></div>
 <div>
 <div class="rule"></div>
 <h2>The studio family</h2>
