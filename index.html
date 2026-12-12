@@ -6,6 +6,15 @@
 <title>DaCameraGirl 2026 wrapped</title>
 <meta name="description" content="Angela's 2026 year in review. 140 repos, a master's restart with straight A's, 525 hours rating AI, and the studio family behind it.">
 <meta name="theme-color" content="#0a1020">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026, built different. Angela's year in review">
+<meta property="og:description" content="140 repos, 13 in 3D, a master's restart with straight A's, 525 hours rating AI, and the studio family behind it.">
+<meta property="og:image" content="https://dacameragirl.github.io/Year-In-Review-2026/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://dacameragirl.github.io/Year-In-Review-2026/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dacameragirl.github.io/Year-In-Review-2026/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap">
@@ -168,11 +177,59 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .months:not(.grown) .bar{width:6%!important}
 .months.grown .mo.peak .bar{animation:peak 2.4s 1.1s ease-in-out infinite alternate}
 @keyframes peak{to{box-shadow:0 0 38px #e3c88fbb}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mo .bar{transition:none}.months:not(.grown) .bar{width:auto}.spot .bg,.spot .cap{animation:none}.card,.pj,.frame figure{transition:none!important}}
+.stackg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;margin-top:34px;align-items:start}
+@media(max-width:880px){.stackg{grid-template-columns:minmax(0,1fr)}}
+.d3{position:relative;border-radius:20px;padding:30px;border:1px solid #e3c88f55;background:linear-gradient(160deg,#1d3478,#111c3a 55%,#0a1020);box-shadow:0 30px 60px -24px #000,0 0 60px #4a78ff33;overflow:hidden;min-height:340px}
+.d3in{position:relative;z-index:1;max-width:30em}
+.d3 .k{font-weight:700;color:var(--silver)}
+.d3 .big{font-size:clamp(80px,10vw,120px);line-height:1;margin:8px 0}
+.d3 p{color:var(--dim);max-width:24em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tools span{border:1px solid #e3c88f66;border-radius:999px;padding:7px 14px;background:#0a1020aa;font-weight:600;font-size:15px}
+.tools b{color:var(--gold);margin-right:7px}
+.cube{position:absolute;right:28px;top:28px;width:90px;height:90px;transform-style:preserve-3d;animation:cube 14s linear infinite}
+.cube i{position:absolute;inset:0;border:1px solid #e3c88f99;background:linear-gradient(135deg,#7da2ff33,#e3c88f22);box-shadow:inset 0 0 22px #4a78ff55}
+.cube i:nth-child(1){transform:translateZ(45px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(45px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(45px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
+@keyframes cube{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+@media(max-width:560px){.cube{width:60px;height:60px;right:18px;top:18px}.cube i:nth-child(1){transform:translateZ(30px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(30px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(30px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(30px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(30px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(30px)}}
+.langs{display:grid;gap:10px}
+.lg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.lg .nm{font-weight:600;color:var(--silver);font-size:15px;text-align:right}
+.lg .bar{height:26px;font-size:14px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.lg.td .bar{background:var(--champ);box-shadow:0 0 18px #e3c88f55}
+.langs:not(.grown) .bar{width:8%!important}
+.also{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.also span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--dim)}
+.chloe{all:unset;cursor:pointer;display:block;border-radius:10px}
+.chloe b{display:block}.chloe span{color:var(--dim)}
+.chloe:hover b,.chloe:focus-visible b{color:var(--gold)}
+.chloe:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.paw{position:fixed;z-index:60;pointer-events:none;width:34px;height:34px;color:var(--gold);filter:drop-shadow(0 0 6px #e3c88f88);animation:paw 2.6s ease-out forwards}
+@keyframes paw{0%{opacity:0;transform:var(--t) scale(.3)}15%{opacity:1;transform:var(--t) scale(1)}75%{opacity:1}100%{opacity:0;transform:var(--t) scale(1) translateY(-10px)}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:61;background:#0a1020;border:1px solid var(--gold);color:var(--ink);padding:14px 22px;border-radius:12px;box-shadow:0 16px 40px #000c;font-weight:600;animation:fade .3s ease-out}
+.fin{text-align:center;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 60%,#1c3a8f,#0a1020 70%)}
+.fin .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.fin h2{font-size:clamp(46px,7vw,96px);line-height:1}
+.fin .sub{margin:20px auto 30px;font-size:20px}
+#spark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rv{opacity:0;transform:perspective(1000px) translateY(46px) rotateX(7deg);transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-22deg) rotateY(35deg)}.lg .bar{transition:none}.langs:not(.grown) .bar{width:auto}.paw,.toast{animation:none}.rv{opacity:1;transform:none;transition:none}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,44vw),1fr));gap:16px;margin-top:30px;perspective:1200px}
+.film{all:unset;cursor:pointer;display:block;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:9/16;border:1px solid var(--line);background:#0e1730;box-shadow:0 18px 30px -18px #000;transition:transform .25s ease-out,box-shadow .25s}
+.film img{width:100%;height:100%;object-fit:cover;display:block}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0a1020f2 92%)}
+.film .fc{position:absolute;left:12px;right:12px;bottom:12px;z-index:1}
+.film small{display:block;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.film b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.05;margin-top:5px}
+.film .pl{position:absolute;top:10px;right:10px;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#0a1020cc;border:1px solid var(--gold2);color:var(--gold);font-size:13px}
+.film:hover,.film:focus-visible{transform:translateY(-8px) rotateX(6deg) scale(1.02);box-shadow:0 30px 44px -18px #000,0 0 0 1px var(--gold),0 0 30px #4a78ff44}
+.film:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film{transition:none}.mo .bar{transition:none}.months:not(.grown) .bar{width:auto}.spot .bg,.spot .cap{animation:none}.card,.pj,.frame figure{transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#family">Studio</a><a href="#videos">Videos</a><a href="#timeline">Timeline</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
+<nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#family">Studio</a><a href="#videos">Videos</a><a href="#films">Films</a><a href="#timeline">Timeline</a><a href="#stack">Stack</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
 
 <header class="band hero">
 <div class="wrap">
@@ -210,7 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <div><b>Angela</b><span>Builder, student, mom, and the one shipping it all.</span></div>
 <div><b>Cheetah</b><span>My ChatGPT collaborator and coding partner.</span></div>
 <div><b>Claude</b><span>Reasoning, architecture and long build sessions.</span></div>
-<div><b>Chloe</b><span>CEO, Chief Emotional Officer.</span></div>
+<button class="chloe" id="chloe" aria-label="Chloe, CEO. Tap for a surprise"><b>Chloe</b><span>CEO, Chief Emotional Officer. Tap me.</span></button>
 </div>
 </div>
 </div>
@@ -226,12 +283,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div>
 </section>
 
-<section class="band alt" id="timeline">
+<section class="band alt" id="films">
+<div class="wrap">
+<div class="rule"></div>
+<h2>Short films</h2>
+<p class="sub">23 short films I cut from real footage of my apps and games, each with narration and an original score. Tap one to watch it.</p>
+<div class="fgrid" id="fgrid"></div>
+</div>
+</section>
+
+<section class="band" id="timeline">
 <div class="wrap">
 <div class="rule"></div>
 <h2>June was the big month</h2>
 <p class="sub">These are the new repos I made each month. In June I started rating AI at Handshake and also made 40 new repos.</p>
 <div class="months" id="months"></div>
+</div>
+</section>
+
+<section class="band alt" id="stack">
+<div class="wrap">
+<div class="rule"></div>
+<h2>What I built with</h2>
+<p class="sub">22 languages across my 140 repos this year. Each bar counts how many repos used that language, not just their main one.</p>
+<div class="stackg">
+<div class="d3"><div class="d3in">
+<div class="k">3D work</div>
+<div class="big metal">13</div>
+<p>repos with real 3D in them: walkable arcades, a Halloween crime sandbox, planets, and a photo to 3D model factory.</p>
+<div class="tools"><span><b>10</b>Three.js and WebGL</span><span><b>5</b>Blender</span><span><b>4</b>Godot</span></div>
+</div><div class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div><div class="langs" id="langs"></div><div class="also" id="also"></div></div>
+</div>
 </div>
 </section>
 
@@ -286,6 +369,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div>
 </section>
 
+<section class="band fin" id="fin">
+<canvas id="spark" aria-hidden="true"></canvas>
+<div class="wrap">
+<h2><span class="metal">Thanks for spending</span><br><span class="gold">2026 with me.</span></h2>
+<p class="sub">Same girl. Bigger tomorrow.</p>
+<button class="btn pri" id="totop">Spin back to the top</button>
+</div>
+</section>
+
 <footer class="band">
 <div class="wrap">
 <span>Made by Angela, DaCameraGirl, with Claude. Numbers come from GitHub and Handshake AI as of December 2026.</span>
@@ -305,7 +397,7 @@ const ring=document.getElementById('ring'),stage=document.getElementById('stage'
 ring.innerHTML='<div class="floor" id="floor"></div>'+posters.map(p=>`<div class="panel"><div class="face front"><img src="assets/p/${p}.webp" alt="" width="432" height="768" draggable="false"></div><div class="face back"><b>2026</b></div></div>`).join('');
 const panels=[...ring.querySelectorAll('.panel')],floor=document.getElementById('floor');
 let ang=0,camTilt=-11,rad=300,drag=null,spin=0;const vel=RM?0:.12;
-const layout=()=>{const pw=Math.max(100,Math.min(190,stage.clientWidth/4)),ph=pw*1.78,fr=rad=(pw/2)/Math.tan(Math.PI/posters.length)*1.12;ring.style.setProperty('--pw',pw+'px');const f=fr*1.12;Object.assign(floor.style,{width:2*f+'px',height:2*f+'px',left:-f+'px',top:-f+'px',transform:`translateY(${ph/2+14}px) rotateX(90deg)`})};
+const layout=()=>{const sw=stage.clientWidth,pw=Math.max(60,Math.min(190,sw/(sw<600?5.6:4))),ph=pw*1.78,fr=rad=(pw/2)/Math.tan(Math.PI/posters.length)*1.12;ring.style.setProperty('--pw',pw+'px');const f=fr*1.12;Object.assign(floor.style,{width:2*f+'px',height:2*f+'px',left:-f+'px',top:-f+'px',transform:`translateY(${ph/2+14}px) rotateX(90deg)`})};
 const paint=()=>{ring.style.transform=`translateZ(${-rad}px) rotateX(${camTilt}deg) rotateY(${ang}deg)`;panels.forEach((el,i)=>{const a=i*360/posters.length;el.style.transform=`rotateY(${a}deg) translateZ(${rad}px)`;const d=Math.cos((a+ang)*Math.PI/180);el.style.setProperty('--sh',(.28+.72*Math.max(0,d)+.18*Math.max(0,-d)).toFixed(2))})};
 const stageRO=new ResizeObserver(()=>{layout();paint()});stageRO.observe(stage);
 const tick=()=>{if(!drag&&!spotOn){ang+=spin-vel;spin*=.95;if(Math.abs(spin)<.01)spin=0;paint()}requestAnimationFrame(tick)};
@@ -318,7 +410,8 @@ const end=()=>{drag=null;if(RM)spin=0};stage.addEventListener('pointerup',e=>{co
 const cards=[
 [SAP,'Repos created','140','new GitHub repos in 2026, and my first one went up on March 23.'],
 [GOLD,'Busiest month','June','40 new repos in one month, the same month I started at Handshake AI.'],
-[SKY,'Top language','JavaScript','43 repos, with HTML, TypeScript and Python close behind.'],
+[SKY,'Languages','22','across my 2026 repos, led by HTML, JavaScript, CSS and Python.'],
+[SAP,'Built in 3D','13','repos with real 3D work in Three.js, Blender and Godot.'],
 [SIL,'Live right now','78','apps you can open in your browser today, and I checked every link.'],
 [SAP,'AI hours','525','hours spent rating AI models, over 550 submitted tasks.'],
 [GOLD,'Longest streak','33 days','in a row of Handshake work.'],
@@ -442,17 +535,19 @@ let spotOn=false,spotFrom=null;
 const spot=document.getElementById('spot'),spotM=document.getElementById('spotM'),spotT=document.getElementById('spotT'),spotP=document.getElementById('spotP'),spotA=document.getElementById('spotA');
 function openSpot(key,fromEl){
   const v=vids.find(x=>x[0]===key),pr=pj.find(x=>x[4]===key);
-  spotT.textContent=v?v[1]:(pr?pr[0]:'');
-  spotP.textContent=pr?pr[2]:'An episode from my RepoRoulette Studio series.';
-  if(pr&&pr[3]){spotA.hidden=false;spotA.href=pr[3];spotA.textContent=pr[3].includes('github.com')?'View code':'Open app'}else spotA.hidden=true;
-  spotM.innerHTML=v?`<video src="assets/v/${key}.mp4" poster="assets/p/${key}.webp" playsinline controls></video>`:`<img src="assets/p/${key}.webp" alt="">`;
+  showSpot(v?v[1]:(pr?pr[0]:''),pr?pr[2]:'An episode from my RepoRoulette Studio series.',pr&&pr[3],
+    v?`<video src="assets/v/${key}.mp4" poster="assets/p/${key}.webp" playsinline controls></video>`:`<img src="assets/p/${key}.webp" alt="">`,fromEl)}
+function showSpot(title,desc,href,media,fromEl){
+  spotT.textContent=title;spotP.textContent=desc;
+  if(href){spotA.hidden=false;spotA.href=href;spotA.textContent=href.includes('github.com')?'View code':'Open app'}else spotA.hidden=true;
+  spotM.innerHTML=media;
   spotFrom=fromEl;spotOn=true;spot.hidden=false;document.body.style.overflow='hidden';
   const vid=spotM.querySelector('video');if(vid)vid.play().catch(()=>{});
   if(!RM&&fromEl){const a=fromEl.getBoundingClientRect(),b=spotM.getBoundingClientRect();
     spotM.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`,opacity:.6},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.2,.8,.2,1)'})}
   spot.querySelector('.x').focus();
 }
-function closeSpot(){if(!spotOn)return;const vid=spotM.querySelector('video');if(vid)vid.pause();spot.hidden=true;spotM.innerHTML='';spotOn=false;document.body.style.overflow='';stage.focus&&stage.focus({preventScroll:true})}
+function closeSpot(){if(!spotOn)return;const back=spotFrom;const vid=spotM.querySelector('video');if(vid)vid.pause();spot.hidden=true;spotM.innerHTML='';spotOn=false;document.body.style.overflow='';(back&&back.focus?back:stage).focus({preventScroll:true})}
 spot.querySelector('.x').onclick=closeSpot;spot.querySelector('.bg').onclick=closeSpot;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSpot()});
 stage.tabIndex=0;stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();let best=0,bd=-2;panels.forEach((el,i)=>{const d=Math.cos((i*360/posters.length+ang)*Math.PI/180);if(d>bd){bd=d;best=i}});openSpot(posters[best],panels[best])}if(e.key==='ArrowLeft'){ang+=360/posters.length;paint()}if(e.key==='ArrowRight'){ang-=360/posters.length;paint()}});
@@ -484,6 +579,53 @@ const mo=document.getElementById('months');
 if(RM||!('IntersectionObserver' in window)){mo.classList.add('grown');return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);if(e.target===mo)mo.classList.add('grown');else count(e.target)}),{threshold:.3});
 nums.forEach(n=>{n.dataset.full=n.textContent;n.textContent=n.textContent.replace(/^[\d,]+/,'0');io.observe(n)});io.observe(mo);
+})();
+
+/* short films */
+const films=[["primal-kingdom", "Primal Kingdom", "I'm building my dream gorilla game", "I wanted the eyes to change right in front of you. This is the gorilla my agents and I are building in Blender."], ["arcade-crossing", "Retro Arcade × FroggerForge", "One more lane", "One bad step and this crossing is over. I built the classic crossing into the same arcade cabinet."], ["arcade-after-dark", "PixelForge × Game Engine Lab", "Two arcades. Three ways to miss.", "Miss that jump and the whole run ends. Take the same timing into an asteroid field."], ["panda-in-color", "Floating Panda Dream × Spectrum", "Two games that light up when you move", "The first game gives you a target in the sky. Take the ring, then slip between the neon hazards."], ["playground-round", "Pride Game Jam × Halloween Heat", "Same reflex. Two very different arenas.", "The street is glowing. Keep moving after the throw. In Parade Catch, your first job is to catch the bright pieces."], ["tableau-tokyo", "Passport Solitaire × Solitaire", "A new deck, a new problem", "I put Tokyo behind a real solitaire deal. That next card changes what you can move right now."], ["math-before-the-mark", "Math Bingo × Number Genius Lab", "Don't mark that square yet", "Sixty-five plus twenty-six. Which square would you mark? Now try twenty-nine times two. I found fifty-eight."], ["tiny-wins", "Jaxon's apps × Chloe's puzzle", "Three little wins I built into apps", "When the piece snaps in, you know it belongs. For Jaxon's clock, one tap gives you a new rhyme."], ["follow-the-wrong-door", "Sea Drifter × Lost Little Girl", "Would you take the blinking phone booth?", "I put a blinking phone booth in a quiet street. Would you go in? Pick it and you can reach the Ringing Home ending."], ["proof-in-the-file", "Payload Revealer × EXIF Lens × Reveal Suite", "What the file doesn't show you", "This text looks plain. The scanner counted fifteen hidden characters. Start with a clean control, then scan the look-alike."], ["beach-window", "Folly Beach Flow", "Find the window before you leave", "Here's the high tide, and here's the window after it starts dropping. Before I leave, I also check the wind."], ["judge-the-draft", "Hydra Evaluator × Quality Trainer × Selection Improvement Experts", "Which image followed the instruction?", "One response changed a color it was supposed to keep. Can you spot it? Make your pick, then score the response."], ["visible-checks", "OpenClaw Academy × My Job Assistant × Work Hours Tracker", "Show me the evidence for that answer", "The wrong answer is only useful if you can see why. So my quiz shows feedback after you make a choice."], ["shop-preview", "Vibe Coding Platform × Andy's Woodworks", "From a prompt to a cart", "One prompt gave me this storefront concept. I switched back and the same tool previewed an arcade."], ["three-hooks", "VibeCut Studio", "One product. Three different openings.", "Would this line stop your scroll? Maybe the glow-shot opening lands better."], ["compass-release", "Compass Ultra", "Why did the rollout get blocked?", "I put a hundred percent into a fifty-percent canary. Compass blocked it. The context matters. Switch the sample user before you decide."], ["pass-and-proof", "Angel Gates × GateKeeper × Vaultline", "A saved pass is only part of the job", "I gave this visitor pass a start time and an expiry. The simulator puts those limits on the record."], ["imaging-workbench", "DICOM Forge × Slicer Forge", "Six CT slices become one volume", "Six fictional C T slices went through quality checks and came out as a volume. The browser workbench lets you copy the sample command."], ["find-the-clue", "Public Profile Finder × Latent Observatory", "A match should show its work", "This sample match shows the clues used to rank it. I started with four profiles from the bundled demo."], ["wearable-finish", "Cheetah Luxe", "Watch what light does to this card", "The design changes as light moves across the finish. Turn it back and the brushed-gold face reads completely differently."], ["make-creatures", "GLB Factory × Animated Lionfish × Bubble Punch", "Three ways to make a digital creature move", "Watch the strike leave a ring. GLB Factory starts with a generated creature profile."], ["garden-defends", "Garden of Doom", "The lawn fires back", "The Baron is in my garden. What would you plant first? I planted a sunflower and watched the next wave reach it."], ["warehouse-evidence", "AI Video Annotator", "What the camera saw, in rows", "I took a synthetic warehouse clip and turned it into structured rows. Here's the actual sample that went into the run."]];
+const fgrid=document.getElementById('fgrid');
+fgrid.innerHTML=films.map((f,i)=>`<button class="film" data-i="${i}" aria-label="Watch ${f[2].replace(/"/g,'&quot;')}"><img src="assets/f/${f[0]}.webp" alt="" loading="lazy" width="432" height="768"><span class="pl" aria-hidden="true">&#9654;</span><span class="fc"><small>${f[1]}</small><b>${f[2]}</b></span></button>`).join('');
+fgrid.addEventListener('click',e=>{const b=e.target.closest('.film');if(!b)return;const f=films[+b.dataset.i];
+  showSpot(f[2],f[1]+'. '+f[3],'',`<video src="assets/f/${f[0]}.mp4" poster="assets/f/${f[0]}.webp" playsinline controls></video>`,b)});
+
+/* languages */
+(()=>{const L=[['HTML',104],['JavaScript',78],['CSS',57],['Python',48],['TypeScript',28],['PowerShell',23],['Docker',11],['Shell',10],['Batch',10],['GDScript (Godot)',3,1],['C++',2],['C#',2]];
+const lg=document.getElementById('langs');
+lg.innerHTML=L.map(l=>`<div class="lg${l[2]?' td':''}"><div class="nm">${l[0]}</div><div class="bar" style="width:${Math.max(l[1]/104*100,8)}%">${l[1]}</div></div>`).join('');
+document.getElementById('also').innerHTML=['Swift','SQL','PL/pgSQL','Lua','Jupyter','Godot shaders','CMake','YAML','SCSS','Mako'].map(x=>`<span>${x}</span>`).join('');
+if(RM||!('IntersectionObserver' in window)){lg.classList.add('grown');return}
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){lg.classList.add('grown');io.disconnect()}},{threshold:.25});io.observe(lg);
+})();
+
+/* scroll reveal */
+(()=>{if(RM||!('IntersectionObserver' in window))return;
+const els=[...document.querySelectorAll('section.band:not(.fin) > .wrap')];
+els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight*.9)el.classList.add('rv')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+els.forEach(el=>{if(el.classList.contains('rv'))io.observe(el)});
+setTimeout(()=>els.forEach(el=>el.classList.add('in')),20000);
+})();
+
+/* Chloe surprise */
+(()=>{const btn=document.getElementById('chloe');if(!btn)return;
+const PAW='<svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="15" rx="6" ry="8"/><ellipse cx="38" cy="15" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/></svg>';
+btn.addEventListener('click',()=>{const n=RM?6:18;
+  for(let i=0;i<n;i++){const p=document.createElement('div');p.className='paw';p.innerHTML=PAW;
+    const x=8+Math.random()*84,y=10+Math.random()*75,rot=Math.round(Math.random()*80-40);
+    p.style.left=x+'vw';p.style.top=y+'vh';p.style.setProperty('--t',`rotate(${rot}deg)`);p.style.transform=`rotate(${rot}deg)`;p.style.animationDelay=(RM?0:i*.08)+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),RM?1800:2600+i*80)}
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent='Meeting adjourned. Treats are mandatory. Chloe, CEO';
+  document.body.appendChild(t);setTimeout(()=>t.remove(),3400)});
+})();
+
+/* finale sparkles and back to top */
+(()=>{const fin=document.getElementById('fin'),cv=document.getElementById('spark'),cx=cv.getContext('2d');let W,H,parts=[],fired=false;
+const size=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=fin.clientWidth;H=fin.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+const burst=()=>{size();const c=['#e3c88f','#f3dfae','#c9d1dc','#7da2ff'];parts=Array.from({length:170},()=>{const a=Math.random()*6.283,v=2+Math.random()*6;return{x:W/2,y:H*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,r:1+Math.random()*2.2,c:c[Math.floor(Math.random()*4)]}});requestAnimationFrame(step)};
+const step=()=>{cx.clearRect(0,0,W,H);let alive=0;for(const p of parts){if(p.l<=0)continue;alive++;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.06;p.l-=.009;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}cx.globalAlpha=1;if(alive)requestAnimationFrame(step)};
+if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!fired){fired=true;burst();io.disconnect()}},{threshold:.5});io.observe(fin)}
+document.getElementById('totop').onclick=()=>{scrollTo({top:0,behavior:RM?'auto':'smooth'});if(!RM)setTimeout(()=>{spin=-14},500)};
 })();
 }
 </script>
