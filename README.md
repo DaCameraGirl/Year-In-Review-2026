@@ -1,6 +1,6 @@
 # DaCameraGirl 2026 Wrapped
 
-My 2026 year in review, built as a Spotify Wrapped style web page.
+My 2026 year in review, built as a Spotify Wrapped style web page, styled to match my RetroArcade Grand site (midnight blue, chrome, violet and ice blue, with 3D tilting cards).
 
 **Live site:** https://dacameragirl.github.io/Year-In-Review-2026/
 
