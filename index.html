@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DaCameraGirl 2026 wrapped</title>
+<meta name="claude:search" content="A personal 2026 year in review in the style of a music streaming wrap up, with bold color cards, big numbers and a swipeable deck of yearly stats. It covers 140 software projects built in one year, a month by month timeline, a return to graduate school, and AI rating work. Visitors swipe through stat cards, read a timeline and filter a project gallery with live links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0b0d;--ink:#fff6fa;--pink:#ff2d87;--orange:#ff7a1a;--sky:#3fa9ff;--yellow:#ffd84a;--soft:#ffd3e6;--dim:#c9b8c1;--line:#2a2228}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Archivo Black","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:18px;flex:none}
+nav .scroll{display:flex;gap:18px;margin-left:auto}
+nav .scroll a{text-decoration:none;color:var(--dim);font-weight:600;padding:10px 0}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink)}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll a{flex:none}
+
+/* hero */
+.hero{background:var(--pink);color:#1a0610}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,8vw,104px);letter-spacing:-.01em}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin-top:22px;font-weight:600}
+.hero .who{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:#1a0610;color:var(--soft);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:460px;margin:0 auto}}
+
+/* deck */
+.deckhead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.deckhead p{color:var(--dim);margin-top:10px}
+.btns{display:flex;gap:10px}
+button{font:inherit;cursor:pointer}
+.btns button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:22px;font-weight:700}
+.btns button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 2px 12px;scrollbar-width:thin}
+.card{flex:0 0 min(320px,82vw);scroll-snap-align:start;border-radius:22px;padding:26px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;color:#160810;position:relative;overflow:hidden}
+.card .k{font-weight:700;font-size:16px}
+.card .big{font-size:clamp(54px,7vw,76px);margin:14px 0 8px;overflow-wrap:anywhere}
+.card .big.s{font-size:clamp(38px,5vw,52px)}
+.card p{font-size:16px;font-weight:600}
+.card small{display:block;margin-top:12px;font-size:13px;opacity:.75}
+.card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.22)}
+
+/* timeline */
+.months{display:grid;gap:10px;margin-top:30px}
+.mo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.mo .m{font-weight:700;color:var(--dim);padding-top:4px}
+.bar{height:30px;border-radius:8px;background:var(--pink);display:flex;align-items:center;padding:0 10px;font-weight:700;color:#160810;min-width:36px}
+.mo.peak .bar{background:var(--yellow)}
+.mo .n{color:var(--dim);font-size:15px;margin-top:6px}
+.mo .n b{color:var(--ink)}
+
+/* school */
+.school{background:var(--sky);color:#06182b}
+.school .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.school p.lede{font-size:18px;margin-top:16px;font-weight:600;max-width:32em}
+.grades{display:grid;gap:14px}
+.grade{background:#06182b;color:#e6f3ff;border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.grade .big{font-size:56px;color:var(--yellow);grid-row:span 2}
+.grade b{font-size:18px}
+.grade span{color:#a9c7e6;font-size:15px}
+@media(max-width:820px){.school .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* hai */
+.hai{background:var(--orange);color:#1f0a00}
+.hai .wrap{display:grid;gap:28px}
+.hai .lede{font-size:18px;font-weight:600;max-width:36em;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.fig{background:#1f0a00;color:#ffe9dc;border-radius:18px;padding:20px}
+.fig .big{font-size:clamp(34px,4vw,46px);color:var(--yellow);overflow-wrap:anywhere}
+.fig span{display:block;margin-top:6px;font-weight:600;color:#f4c9b0}
+
+/* projects */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+.chip{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#160810}
+#q{font:inherit;font-size:16px;background:#1b1519;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;flex:1 1 220px;max-width:340px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:22px}
+.pj{background:#1b1519;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--c)}
+.pj h3{font-size:20px}
+.pj p{color:var(--dim);font-size:15px;flex:1}
+.pj .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.pj .meta span{color:var(--c)}
+.pj a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.pj em{font-style:normal;color:var(--dim)}
+#count{color:var(--dim);margin-top:14px;font-size:15px}
+
+/* next */
+.next{background:var(--yellow);color:#1c1600}
+.next ul{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.next li{background:#1c1600;color:#fff4c2;border-radius:18px;padding:20px}
+.next li b{display:block;font-size:18px;margin-bottom:4px;color:#fff}
+footer{color:var(--dim);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:no-preference){.pj,.card{transition:transform .2s}.pj:hover,.card:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#timeline">Timeline</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>2026, built different.</h1>
+<p class="lede">I'm Angela, the software developer behind DaCameraGirl. This year I created 140 GitHub repos, went back to school for my master's and got straight A's, and spent 525 hours rating AI models. Here's how it went.</p>
+<div class="who"><span class="pill">140 repos</span><span class="pill">Agentic AI Engineering master's</span><span class="pill">9 AI projects</span></div>
+</div>
+<svg viewBox="0 0 520 440" role="img" aria-label="A retro camera with 2026 on its lens, a film strip of project names rolling out of it">
+<defs>
+<linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3340"/><stop offset="1" stop-color="#0b080c"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa9ff"/><stop offset="1" stop-color="#1a2b6b"/></linearGradient>
+</defs>
+<ellipse cx="250" cy="408" rx="200" ry="18" fill="#c4155f"/>
+<!-- film strip -->
+<g transform="rotate(-8 400 120)">
+<rect x="300" y="40" width="230" height="78" rx="6" fill="#160810"/>
+<g fill="#ff2d87">
+<rect x="310" y="46" width="12" height="8" rx="2"/><rect x="340" y="46" width="12" height="8" rx="2"/><rect x="370" y="46" width="12" height="8" rx="2"/><rect x="400" y="46" width="12" height="8" rx="2"/><rect x="430" y="46" width="12" height="8" rx="2"/><rect x="460" y="46" width="12" height="8" rx="2"/><rect x="490" y="46" width="12" height="8" rx="2"/>
+<rect x="310" y="104" width="12" height="8" rx="2"/><rect x="340" y="104" width="12" height="8" rx="2"/><rect x="370" y="104" width="12" height="8" rx="2"/><rect x="400" y="104" width="12" height="8" rx="2"/><rect x="430" y="104" width="12" height="8" rx="2"/><rect x="460" y="104" width="12" height="8" rx="2"/><rect x="490" y="104" width="12" height="8" rx="2"/>
+</g>
+<rect x="310" y="60" width="64" height="38" rx="4" fill="#ffd84a"/><rect x="380" y="60" width="64" height="38" rx="4" fill="#3fa9ff"/><rect x="450" y="60" width="64" height="38" rx="4" fill="#ff7a1a"/>
+<g font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#160810" text-anchor="middle">
+<text x="342" y="83">Spades</text><text x="412" y="83">Cheetah</text><text x="482" y="83">Arcade</text>
+</g>
+</g>
+<!-- camera body -->
+<rect x="70" y="120" width="360" height="260" rx="34" fill="#160810"/>
+<rect x="70" y="120" width="360" height="40" rx="20" fill="#2c1a24"/>
+<rect x="70" y="300" width="360" height="80" rx="34" fill="#0b0408"/>
+<rect x="100" y="92" width="96" height="40" rx="10" fill="#160810"/>
+<rect x="320" y="96" width="70" height="30" rx="8" fill="#ffd84a"/>
+<rect x="326" y="101" width="58" height="8" rx="4" fill="#fff6c8"/>
+<circle cx="372" cy="186" r="16" fill="#ff2d87"/>
+<circle cx="367" cy="181" r="5" fill="#ffd3e6"/>
+<!-- lens -->
+<circle cx="250" cy="262" r="104" fill="#ff2d87"/>
+<circle cx="250" cy="262" r="90" fill="url(#lens)"/>
+<circle cx="250" cy="262" r="66" fill="url(#glass)"/>
+<path d="M205 230a62 62 0 0 1 60-32" stroke="#bfe2ff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
+<text x="250" y="278" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="44" fill="#fff6fa">2026</text>
+<rect x="104" y="196" width="34" height="56" rx="8" fill="#2c1a24"/>
+</svg>
+</div>
+</header>
+
+<section class="band" id="wrapped">
+<div class="wrap">
+<div class="deckhead">
+<div><h2>My 2026, wrapped</h2><p>Swipe through, or use the arrows.</p></div>
+<div class="btns"><button id="prev" aria-label="Previous card">&#8592;</button><button id="nextb" aria-label="Next card">&#8594;</button></div>
+</div>
+<div class="deck" id="deck" tabindex="0" aria-label="Year in numbers"></div>
+</div>
+</section>
+
+<section class="band" id="timeline" style="border-top:1px solid var(--line)">
+<div class="wrap">
+<h2>June was the big month</h2>
+<p style="color:var(--dim);margin-top:12px;max-width:40em">These are the new repos I made each month. In June I started rating AI at Handshake and also made 40 new repos.</p>
+<div class="months" id="months"></div>
+</div>
+</section>
+
+<section class="band school" id="school">
+<div class="wrap">
+<div>
+<h2>Back in school, and a perfect first term</h2>
+<p class="lede">After a break, this fall I started over in Strayer University's master's program in Agentic AI Engineering. My first term ended with two A's, while I kept working and building the whole time.</p>
+<p style="margin-top:16px;font-weight:600">I already have a BS in Computer Science from Strayer (2024) with a 3.9 GPA.</p>
+</div>
+<div class="grades">
+<div class="grade"><span class="big">A</span><b>Project Management</b><span>100% · 1,000 of 1,000 points</span></div>
+<div class="grade"><span class="big">A</span><b>Theories of Security Management</b><span>101.31% · bonus points included</span></div>
+</div>
+</div>
+</section>
+
+<section class="band hai" id="work">
+<div class="wrap">
+<div>
+<h2>Rating AI models with Handshake AI</h2>
+<p class="lede">I started in early June. I compare AI model responses side by side and write up the reasons behind every rating. My Handshake recap called me "The Anchor," which only 0.9% of Fellows got.</p>
+</div>
+<div class="figs" id="figs"></div>
+</div>
+</section>
+
+<section class="band" id="projects">
+<div class="wrap">
+<h2>Projects I built</h2>
+<p style="color:var(--dim);margin-top:12px;max-width:42em">A selection from the 140. Links open live apps. Projects marked private aren't public, but they're real and running.</p>
+<div class="tools" role="toolbar" aria-label="Filter projects">
+<div id="chips" style="display:contents"></div>
+<input id="q" type="search" placeholder="Search projects" aria-label="Search projects">
+</div>
+<p id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="band next" id="next">
+<div class="wrap">
+<h2>Going into 2027</h2>
+<ul>
+<li><b>RetroArcade 3D</b>A walkable 3D arcade that you can already try as a preview.</li>
+<li><b>Music Mash Lab, made at home</b>Making songs with free open source music models on my own computers.</li>
+<li><b>Chase's Haunt After Dark</b>The After Dark edition of my Halloween crime sandbox.</li>
+<li><b>Year two of the master's</b>More agentic AI, built while I'm learning it.</li>
+</ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<span>Made by Angela, DaCameraGirl, with Claude. Numbers come from GitHub and Handshake AI as of December 2026.</span>
+<span><a href="https://github.com/DaCameraGirl">GitHub</a> · <a href="https://dacameragirl.github.io/links/">All my live links</a></span>
+</div>
+</footer>
+
+<script>
+{
+const P='#ff2d87',O='#ff7a1a',S='#3fa9ff',Y='#ffd84a',W='#fff6fa';
+const cards=[
+[P,'Repos created','140','new GitHub repos in 2026, and my first one went up on March 23.'],
+[Y,'Busiest month','June','40 new repos in one month, the same month I started at Handshake AI.'],
+[S,'Top language','JavaScript','43 repos, with HTML, TypeScript and Python close behind.'],
+[O,'Live right now','78','apps you can open in your browser today, and I checked every link.'],
+[W,'AI hours','525','hours spent rating AI models, over 550 submitted tasks.'],
+[P,'Longest streak','33 days','in a row of Handshake work.'],
+[Y,'My archetype','The Anchor','an archetype only 0.9% of Fellows received.',true],
+[S,'First term back','2 A’s','in my Agentic AI Engineering master’s at Strayer.']
+];
+const deck=document.getElementById('deck');
+deck.innerHTML=cards.map(c=>`<div class="card" style="background:${c[0]}"><div class="k">${c[1]}</div><div><div class="big${c[4]||c[2].length>7?' s':''}">${c[2]}</div><p>${c[3]}</p></div></div>`).join('');
+const step=d=>{const w=deck.querySelector('.card').offsetWidth+16;deck.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('nextb').onclick=()=>step(1);
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const months=[
+['Mar',4,'Pre-Flight Checklist, Compass Ultra Pro'],
+['Apr',5,'AI Video Annotator, Public Profile Finder'],
+['May',31,'Compass Ultra, Sea Drifter, RoseOps Studio, GateKeeper, Jaxon’s Potty Time'],
+['Jun',40,'<b>Started at Handshake AI.</b> Angel Gates, Slicer Forge, Haunt City, Spectrum, VibeCut Studio'],
+['Jul',18,'GLB Factory, DeckFlowWeb, Worldcraft, EXIF Lens'],
+['Aug',17,'RetroArcade, PredictaOps Pro, Music Mash Lab'],
+['Sep',8,'Spades Online, CheetahLab'],
+['Oct',2,'<b>Started my master’s.</b> Stock analysis platform'],
+['Nov',11,'CheetahCloud, RepoRoulette Studio, Cheetah Chat, Primal Kingdom, Summon Dock'],
+['Dec',4,'Marisela’s Market, SharkToothFinder']
+];
+document.getElementById('months').innerHTML=months.map(m=>`<div class="mo${m[1]===40?' peak':''}"><div class="m">${m[0]}</div><div><div class="bar" style="width:${Math.max(m[1]/40*100,6)}%">${m[1]}</div><div class="n">${m[2]}</div></div></div>`).join('');
+
+const figs=[['550','tasks submitted'],['525','hours worked'],['9','projects'],['33','day longest streak']];
+document.getElementById('figs').innerHTML=figs.map(f=>`<div class="fig"><div class="big">${f[0]}</div><span>${f[1]}</span></div>`).join('');
+
+const G='https://dacameragirl.github.io/',H='https://github.com/DaCameraGirl/';
+const cat={games:['Games',P],ai:['AI and agents',S],real:['Real world',O],create:['Creative tools',Y],family:['Family',W]};
+const pj=[
+['RetroArcade','games','Arcade themed solitaire collection with Klondike, Tri-Peaks, FreeCell and more.',G+'RetroArcade/'],
+['RetroArcade 3D','games','Walk around a 3D arcade. This is an early preview build.',H+'RetroArcade-3D-Preview'],
+['Spades Online','games','Play spades with friends anywhere, with accounts and ratings.','https://spades-online.onrender.com'],
+['Chase’s Halloween Heat','games','Third person 3D Halloween crime sandbox built in Godot 4.3.',G+'Chases_Parody_GTA_Haunt/'],
+['Primal Kingdom','games','Cinematic third person gorilla action adventure, made in Blender.',''],
+['Spectrum','games','Bring color back to a gray world. My Pride game jam entry.',G+'Spectrum/'],
+['Sea Drifter','family','A choose your own adventure mermaid story game made for Jaxon.',G+'sea-drifter/'],
+['Sporelight','games','A relaxing glow in the dark grow toy. Plant things, watch them bloom, and bonk the mushrooms.',G+'Sporelight/'],
+['Quantum Command 52','real','Local first IBM Qiskit quantum lab with resource ledgers attached.',G+'quantum-command-52/'],
+['Texas Hold’em Arcade','games','Retro arcade poker against three bots.',G+'texas-holdem-arcade/'],
+['Passport Solitaire','games','Travel Klondike with 55 destinations and passport stamps.',G+'passport-solitaire-world-tour/'],
+['CrabbyPuzzle','games','Ocean puzzle game with mermaids, oysters and crabs.',G+'CrabbyPuzzle/'],
+['CheetahLab','ai','A private AI coding and chat workstation that I control.',''],
+['CheetahCloud','ai','My self-hosted command center for apps and agents.',''],
+['Cheetah Chat','ai','Companion chat app with a job runner, voice and a mobile UI.',''],
+['RepoRoulette Studio','ai','Private creator platform and public showcase for my verified apps.',''],
+['Cheetah AI Red Team Lab','ai','AI security evaluation research for authorized testing.',''],
+['Summon Dock','ai','A bedside AI voice companion that saves ideas as I have them.',''],
+['GateKeeper','ai','Autonomous AI DevOps agent that decides if a release is ready.',G+'gatekeeper/'],
+['RoseOps Studio','ai','Workflow automation builder with a feminine DevOps twist.',G+'RoseOps-Studio/'],
+['OpenClaw Academy','ai','Study app, quiz trainer and rubric doctor for LLM evaluation.',G+'OpenClaw-Academy/'],
+['Hydra Evaluator','ai','Browser tool for evaluating image edit models.',H+'hydra-evaluator-app'],
+['Latent Observatory','ai','Walk through the geometry of a neural network’s embedding space.',G+'latent-observatory/'],
+['Payload Revealer','ai','Catches invisible Unicode instructions hidden in copied text.',G+'payload-revealer/'],
+['AI Eval Job Radar','ai','Self-updating tracker of AI evaluation and annotation platforms.',G+'ai-eval-job-radar/'],
+['PredictaOps Pro','real','Predictive maintenance that reads machine sensor data to catch breakdowns early.',H+'PredictaOps-Pro-Showcase'],
+['Compass Ultra','real','Developer HUD for feature gates and config overrides.','https://www.compassultra.com'],
+['Angel Gates','real','Gate access and incident evidence add on for existing gate systems.',G+'angel-gates/proposal.html'],
+['Slicer Forge','real','3D Slicer extension to ingest, de-identify and QC DICOM medical images.',G+'slicer-forge/'],
+['DICOM Forge','real','Medical imaging pipeline for ingest, de-identification, QC and conversion.',G+'dicom-forge/'],
+['AI Video Annotator','real','Warehouse video analysis that runs in the browser with no cloud.',G+'AI-Video-Annotator/'],
+['Vaultline','real','Governance for AI training media, covering provenance, QC and compliance.',G+'Vaultline/'],
+['SharkToothFinder','real','Mobile computer vision app for finding shark tooth fossils on the beach.',H+'SharkToothFinder'],
+['Marisela’s Market','real','Family meal planning, pantry aware grocery lists and price comparison.',G+'MariselasMarket/'],
+['Folly Beach Flow','real','Live crowd meter and traffic tracker for Folly Beach.',G+'Folly-Beach-Flow/'],
+['Andy’s Woodworks','real','Shop site for handcrafted wood pieces.',G+'andys-woodworks/'],
+['Shawn’s Pressure Washing','real','Website for a local pressure washing business.',G+'shawns-pressure-washing/'],
+['Music Mash Lab','create','AI song workshop with remixes, cover art and a gallery.','https://music-mash-lab.onrender.com'],
+['GLB Factory','create','Turn your images into 3D GLB models.',G+'GLB_FACTORY/'],
+['Photo to GLB','create','Turns a photo into a stylized 3D avatar automatically.',G+'photo-to-glb-auto/'],
+['VibeCut Studio','create','AI media studio for video editing and music sequencing.',G+'vibecut-studio/'],
+['DeckFlowWeb','create','Browser DJ mixer with tempo control, loops and cue points.',G+'DeckFlowWeb/'],
+['Worldcraft','create','Turns a one line idea into a full game design document.',G+'Worldcraft/'],
+['Solar Planets','create','Cinematic 3D solar system in the browser.',G+'solar-planets/'],
+['EXIF Lens','create','Private, local only photo metadata viewer for photographers.',G+'exif-lens/'],
+['Jaxon’s Rhyming Clock','family','A retro arcade clock that helps Jaxon learn numbers and tell time.',H+'Jaxons-Rhyming-Clock'],
+['Jaxon’s Potty Time','family','A space themed potty training game for Jaxon.',G+'Jaxons_Potty_Time/'],
+['Jaxon’s Number Genius Lab','family','A Minecraft blue number arcade made for Jaxon.',G+'Jaxons-Number-Genius-Lab/'],
+['Chloe on a Pedestal','family','A tribute to Chloe, my cat.',G+'Chloe_On_A_Pedastal/'],
+['Whoop Quest','family','Turns my WHOOP fitness stats into a goal game.',G+'whoop-quest/']
+];
+let f='all',q='';
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),count=document.getElementById('count');
+chips.innerHTML=[['all','All']].concat(Object.entries(cat).map(([k,v])=>[k,v[0]])).map(c=>`<button class="chip" data-f="${c[0]}" aria-pressed="${c[0]==='all'}">${c[1]}</button>`).join('');
+const draw=()=>{
+const list=pj.filter(p=>(f==='all'||p[1]===f)&&(p[0]+' '+p[2]).toLowerCase().includes(q));
+grid.innerHTML=list.map(p=>`<article class="pj" style="--c:${cat[p[1]][1]}"><h3>${p[0]}</h3><p>${p[2]}</p><div class="meta"><span>${cat[p[1]][0]}</span>${p[3]?`<a href="${p[3]}" target="_blank" rel="noopener">${p[3].includes('github.com')?'View code':'Open app'}</a>`:'<em>Private</em>'}</div></article>`).join('');
+count.textContent=list.length+' of '+pj.length+' projects shown';
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.f;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw()});
+draw();
+}
+</script>
+</body>
+</html>
