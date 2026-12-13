@@ -1,0 +1,171 @@
+"""Visual collision checks for the Year in Review page.
+
+Looks for real presentation bugs that overflow checks miss: text drawn on top of
+other text, controls stacked on controls or text, section headings hidden under
+the sticky nav after a jump, and video player titles, controls or close buttons
+colliding. Runs at desktop, tablet, phone, phone landscape and 200% zoom, and
+saves a screenshot of anything it flags.
+
+Usage: python tests/visual_check.py [--base URL] [--shots DIR]
+"""
+import argparse
+import os
+import sys
+import time
+
+from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, os.path.dirname(__file__))
+from browser_test import serve  # noqa: E402
+
+VIEWS = [
+    ("desktop", {"viewport": {"width": 1440, "height": 900}}),
+    ("tablet", {"viewport": {"width": 820, "height": 1180}, "has_touch": True, "is_mobile": True, "device_scale_factor": 2}),
+    ("phone", "iPhone 13"),
+    ("landscape", "iPhone 13 landscape"),
+    ("tablet-landscape", {"viewport": {"width": 1180, "height": 820}, "has_touch": True, "is_mobile": True, "device_scale_factor": 2}),
+    ("zoom125", {"viewport": {"width": 1152, "height": 720}, "device_scale_factor": 1.25}),
+    ("zoom200", {"viewport": {"width": 720, "height": 450}, "device_scale_factor": 2}),
+]
+
+# Finds visible elements that draw their own text, plus controls, in the current viewport,
+# and reports pairs whose boxes overlap by more than a few pixels.
+COLLIDE_JS = r"""
+() => {
+  const vis = el => { if (el.checkVisibility && !el.checkVisibility({contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true})) return false;
+    const s = getComputedStyle(el); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity < .2) return false;
+    for (let p = el; p; p = p.parentElement) { const ps = getComputedStyle(p); if (+ps.opacity < .2 || ps.visibility === 'hidden') return false } return true };
+  const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
+  const skip = el => el.closest('#intro,.ring,canvas,svg,.paw,.toast,[aria-hidden="true"],.skytip,.snd,.sndv,nav .scroll');
+  const items = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (skip(el)) continue;
+    const ctl = el.matches('button,a.btn,.chip,input');
+    if (!ctl && !ownText(el)) continue;
+    if (!vis(el)) continue;
+    // measure the text itself, not the block, so wide blocks with short lines don't false-alarm
+    let r;
+    if (ctl) r = el.getBoundingClientRect();
+    else { const rg = document.createRange(); rg.selectNodeContents(el); const rs = [...rg.getClientRects()].filter(x => x.width > 2 && x.height > 2);
+      if (!rs.length) continue; r = rs.reduce((a, b) => ({left: Math.min(a.left, b.left), top: Math.min(a.top, b.top), right: Math.max(a.right, b.right), bottom: Math.max(a.bottom, b.bottom)})) }
+    // trim to any ancestor that clips its overflow, since clipped text is never drawn
+    r = {left: r.left, top: r.top, right: r.right, bottom: r.bottom};
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const ps = getComputedStyle(p); if (ps.overflowX === 'visible' && ps.overflowY === 'visible') continue;
+      const c = p.getBoundingClientRect(); r.left = Math.max(r.left, c.left); r.top = Math.max(r.top, c.top); r.right = Math.min(r.right, c.right); r.bottom = Math.min(r.bottom, c.bottom) }
+    if (r.right - r.left < 3 || r.bottom - r.top < 3) continue;
+    if (r.bottom < 70 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+    items.push({el, r, ctl, fs: parseFloat(getComputedStyle(el).fontSize) || 16});
+  }
+  const out = [];
+  const name = el => (el.id ? '#' + el.id : el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '')) + ' "' + (el.textContent || el.value || '').trim().slice(0, 28) + '"';
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const a = items[i], b = items[j];
+    if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+    const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+    // big display type reserves empty space above its letters; touching that space is not a collision
+    const slack = a.ctl || b.ctl ? 4 : Math.max(4, .22 * Math.max(a.fs, b.fs));
+    if (w > 4 && h > slack) out.push(name(a.el) + '  x  ' + name(b.el) + `  (${Math.round(w)}x${Math.round(h)})`);
+  }
+  return out;
+}
+"""
+
+SPOT_JS = r"""
+() => {
+  const R = s => { const e = document.querySelector(s); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return r.width ? r : null };
+  const m = R('#spotM'), x = R('#spot .x'), t = R('#spotT'), p = R('#spotP'), a = R('#spotA');
+  const hit = (a, b) => a && b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+  const inside = r => !r || (r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1);
+  const bad = [];
+  if (hit(x, m)) bad.push('close button covers the video');
+  if (hit(x, t) || hit(x, p)) bad.push('close button covers the caption');
+  if (hit(t, m) || hit(p, m)) bad.push('caption overlaps the video');
+  if (hit(a, m)) bad.push('link button overlaps the video');
+  for (const [k, r] of [['video', m], ['close button', x], ['title', t], ['description', p]]) if (!inside(r)) bad.push(k + ' is off screen');
+  const v = document.querySelector('#spotM video');
+  if (v && v.videoWidth) { const fit = getComputedStyle(v).objectFit, vr = v.videoWidth / v.videoHeight, br = m.width / m.height;
+    if (fit === 'cover' && Math.abs(vr - br) / vr > .03) bad.push(`video cropped (${vr.toFixed(2)} in a ${br.toFixed(2)} box)`) }
+  return bad;
+}
+"""
+
+
+def device(p, spec):
+    return p.devices[spec] if isinstance(spec, str) else spec
+
+
+def run(base, shots):
+    os.makedirs(shots, exist_ok=True)
+    problems = 0
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="msedge")
+        for vname, spec in VIEWS:
+            ctx = browser.new_context(**device(p, spec))
+            page = ctx.new_page()
+            page.goto(base + "?skipintro", wait_until="load")
+            page.evaluate("document.documentElement.style.scrollBehavior='auto'")
+            found = []
+            # 1. walk the page and look for collisions once each screen settles
+            height = page.evaluate("document.documentElement.scrollHeight")
+            vh = page.evaluate("innerHeight")
+            y, n = 0, 0
+            while y < height:
+                page.evaluate(f"scrollTo(0,{y})")
+                time.sleep(1.0)
+                hits = page.evaluate(COLLIDE_JS)
+                if hits:
+                    page.screenshot(path=f"{shots}/{vname}-{n:02d}.png")
+                    found += [f"at y={y}: {h}" for h in hits]
+                y += int(vh * .8)
+                n += 1
+            # 2. every nav jump lands with its heading clear of the sticky nav
+            links = page.eval_on_selector_all("nav .scroll a", "a => a.map(x => x.getAttribute('href'))")
+            for href in links:
+                page.evaluate(f"document.querySelector('{href}').scrollIntoView()")
+                page.evaluate(f"history.replaceState(null,'','{href}')")
+                page.evaluate(f"(()=>{{const t=document.querySelector('{href}');window.scrollTo(0,t.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop||0))}})()")
+                time.sleep(0.3)
+                clear = page.evaluate(f"""(()=>{{const nb=document.querySelector('nav').getBoundingClientRect().bottom;
+                    const h=document.querySelector('{href} h2, {href} h1');if(!h)return true;return h.getBoundingClientRect().top>=nb-1}})()""")
+                if not clear:
+                    found.append(f"nav covers the heading of {href}")
+            # 3. the video player: Primal clips, a portrait film and an episode
+            page.evaluate("document.documentElement.style.overflow=''")
+            for sel in [".pkmain", ".pkc[data-v='sanctuary']", ".film", "#reel .vid button"]:
+                page.locator(sel).first.scroll_into_view_if_needed()
+                time.sleep(0.4)
+                if sel.startswith("#reel"):
+                    continue  # episodes play inline, not in the player
+                page.locator(sel).first.click()
+                page.wait_for_selector("#spot", state="visible")
+                time.sleep(1.6)
+                for b in page.evaluate(SPOT_JS):
+                    found.append(f"player {sel}: {b}")
+                    page.screenshot(path=f"{shots}/{vname}-player-{sel.strip('.#[]=').replace(chr(39), '')[:12]}.png")
+                page.keyboard.press("Escape")
+                time.sleep(0.4)
+            print(f"{vname}: {len(found)} issue(s)")
+            for f in found:
+                print("   ", f)
+            problems += len(found)
+            ctx.close()
+        browser.close()
+    print(f"\n{problems} visual issue(s) found")
+    return problems
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base")
+    ap.add_argument("--shots", default=os.path.join(os.environ.get("TEMP", "."), "yr26-visual"))
+    a = ap.parse_args()
+    srv = None
+    base = a.base
+    if not base:
+        srv, base = serve()
+    try:
+        sys.exit(1 if run(base, a.shots) else 0)
+    finally:
+        if srv:
+            srv.shutdown()

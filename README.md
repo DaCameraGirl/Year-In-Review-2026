@@ -41,12 +41,15 @@ Open `index.html` in a browser.
 
 `tests/browser_test.py` drives the page in Microsoft Edge through Playwright, mostly as an emulated iPhone with real touch input. It checks the intro and Skip, carousel arrows and touch swipes, video playback for episodes, films and Primal clips, touch rotation of a 3D creature, the GitHub sky, the journey, the sound button, the finale counters, share card downloads, keyboard control of the carousel, reduced motion, sideways scrolling on phones, and console errors.
 
+`tests/visual_check.py` looks for presentation bugs that an overflow check misses. It walks the whole page at desktop, tablet, tablet landscape, phone, phone landscape, 125% zoom and 200% zoom, and flags text drawn on top of other text or controls, headings hidden under the sticky menu after a jump, and video player titles, controls or close buttons colliding with the video or falling off screen. It saves a screenshot of anything it flags.
+
 The page also passes an axe-core accessibility audit (WCAG 2 A and AA plus best practices) with zero violations as of 2026-12-13.
 
 ```
 pip install playwright
 python tests/browser_test.py                  # tests this folder on a local server
 python tests/browser_test.py --base https://dacameragirl.github.io/Year-In-Review-2026/
+python tests/visual_check.py                  # the same choice of local or --base
 ```
 
 Made with Claude.
