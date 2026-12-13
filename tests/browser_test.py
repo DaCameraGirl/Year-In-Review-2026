@@ -91,7 +91,7 @@ def run(base):
         page = ctx.new_page()
         page.on("console", lambda m: m.type == "error" and not m.text.startswith(IGNORED_CONSOLE) and errors.append(m.text))
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(base, wait_until="load")
+        page.goto(base, wait_until="domcontentloaded")
         check("intro shows on first visit", page.locator("#intro").is_visible())
         page.locator("#iskip").tap()
         page.wait_for_selector("#intro", state="detached", timeout=4000)
@@ -138,7 +138,7 @@ def run(base):
         ok, st = video_playing(page, "#reel .vid video")
         check("episode plays on tap", ok, str(st))
         page.locator("#reel .vid button").first.tap()
-        check("episode count", page.locator("#reel .vid").count() == 14, str(page.locator("#reel .vid").count()))
+        check("episode count", page.locator("#reel .vid").count() == 20, str(page.locator("#reel .vid").count()))
 
         # 4. short film and Primal Kingdom clip
         page.locator(".film").first.scroll_into_view_if_needed()
@@ -180,18 +180,32 @@ def run(base):
         check("tapping away closes the star card", page.locator("#skytip").is_hidden())
         page.focus("#skycv"); page.keyboard.press("ArrowRight")
         time.sleep(0.3)
-        bb = page.locator("#skyc").bounding_box()
         sx, sy = page.eval_on_selector("#skytip", "t => [+t.dataset.x, +t.dataset.y]")
         page.keyboard.press("Escape")
+        page.evaluate(f"document.documentElement.style.scrollBehavior='auto';"
+                      f"scrollBy(0, document.getElementById('skyc').getBoundingClientRect().top + {sy} - innerHeight / 2)")
+        time.sleep(0.3)
+        bb = page.locator("#skyc").bounding_box()
         page.touchscreen.tap(bb["x"] + sx, bb["y"] + sy)
         check("tapping a star opens its card", page.locator("#skytip").is_visible())
         count = page.evaluate("document.querySelectorAll('#skylist li').length")
         check("sky lists named repos", count > 80, f"{count} named")
+        page.locator("#cons button", has_text="The Arcade").tap()
+        time.sleep(1.4)
+        check("constellation lights up with its story", "Solitaire came first" in page.inner_text("#conscap")
+              and page.get_attribute("#cons button[data-c='0']", "aria-pressed") == "true")
 
         # 7. journey and sound
         page.locator("#jr li").last.scroll_into_view_if_needed()
         time.sleep(0.8)
         check("journey lights up as you scroll", page.locator("#jr li.lit").count() >= 8, str(page.locator("#jr li.lit").count()))
+        check("the Beast milestone is dated Dec 9", "Unleashing the Beast: Building the Next Chapter" in page.inner_text("#jr li.beast")
+              and page.text_content("#jr li.beast time") == "Dec 9")
+        page.locator(".jt[data-f='primal-kingdom']").scroll_into_view_if_needed()
+        page.locator(".jt[data-f='primal-kingdom']").tap()
+        ok, st = video_playing(page, "#spotM video")
+        check("journey frame plays its film", ok, str(st))
+        close_spot(page)
         page.locator("#snd").tap()
         check("sound turns on with a tap", page.get_attribute("#snd", "aria-pressed") == "true")
         time.sleep(1)
@@ -203,6 +217,15 @@ def run(base):
         time.sleep(2.8)
         nums = page.eval_on_selector_all("#ach .big", "e => e.map(x => x.textContent)")
         check("finale counters finish on real numbers", nums == ["140", "24", "14", "2", "525"], str(nums))
+        page.locator("#odo").scroll_into_view_if_needed()
+        time.sleep(2.4)
+        dy = page.eval_on_selector("#odo .dg i", "e => getComputedStyle(e).transform")
+        check("2026 rolls over to 2027", "odo" and page.locator("#odo.go").count() == 1 and dy != "none", dy)
+        page.locator("#credits").scroll_into_view_if_needed()
+        y0 = page.eval_on_selector("#credits .roll", "e => e.getBoundingClientRect().top")
+        time.sleep(1.5)
+        y1 = page.eval_on_selector("#credits .roll", "e => e.getBoundingClientRect().top")
+        check("end credits roll", y1 < y0 - 5, f"{y0:.0f} -> {y1:.0f}")
         ctx.close()
 
         # 9. desktop: share card download, intro off with reduced motion
@@ -218,6 +241,14 @@ def run(base):
         size = os.path.getsize(path)
         check("share card downloads as an image", dl.value.suggested_filename.endswith(".png") and size > 50000,
               f"{dl.value.suggested_filename} {size // 1024} KB")
+
+        # family spotlight on hover, project list size
+        page.locator("#frame").scroll_into_view_if_needed()
+        page.hover(".who [data-fx='71']")
+        time.sleep(0.9)
+        check("hovering a name spotlights them", page.locator("#lens.on").count() == 1 and page.inner_text("#lens b") == "Cheetah")
+        n = page.evaluate("document.querySelectorAll('#grid .pj').length")
+        check("projects grid shows all projects", n == 71, f"{n} projects")
 
         # 10. keyboard: Enter on the Next button moves on, arrow keys spin the ring
         page.evaluate("document.documentElement.style.scrollBehavior='auto'; scrollTo(0, 0)")

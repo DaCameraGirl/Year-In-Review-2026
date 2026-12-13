@@ -6,28 +6,28 @@ My 2026 year in review as an interactive, cinematic web page, with its own look 
 
 ## What's on it
 
-- An opening title sequence with a gold light sweep. It plays once per visit, has a Skip button (Esc or Enter also skip), and never plays for people who turn on reduced motion
+- An opening title sequence: "DaCameraGirl Software Studios presents", then the year's 140 repos fly in as points of light and gather into a ring before the title lands. It plays once per visit, has a Skip button (Esc or Enter also skip), and never plays for people who turn on reduced motion
 - A 3D poster ring you can drag, tilt and flick, with moving light on the posters, a "Now showing" bar, arrows to step through projects, and a Watch button
 - Swipeable stat cards for the year that count up as they come into view
-- The studio family portrait, revealed with a gold light sweep, plus Angela, Cheetah, Claude, Dex and Chloe
-- 14 RepoRoulette Studio episodes, the ones marked published in my studio
+- The studio family portrait, revealed with a gold light sweep. A spotlight then finds Claude, Angela, Cheetah, Dex (in the laptop) and Chloe in turn, and pointing at or tapping a name lights that person up
+- 20 RepoRoulette Studio episodes, original footage cut from my own apps and games
 - 24 short films cut from real footage of my apps and games (Table Rules and Sporelight stay on hold)
 - Primal Kingdom: my silverback gorilla built in Blender 5.1 and playable in Unreal Engine 5.8, with the cinematic, gameplay clips and renders
-- The road through 2026: a gold line that follows your scroll, from my first repo in March to unboxing the Beast, my new development computer, on December 12
+- The road through 2026: a gold line that follows your scroll, from my first repo in March to "Unleashing the Beast: Building the Next Chapter" on December 9, when I bought a dedicated gaming and AI development desktop. Tap a frame on the line to watch that moment
 - A month by month timeline of every repo I created in 2026
-- My GitHub sky: all 140 repos from 2026 as stars, grouped by month and colored by language. Tap a star to see it. Private repos stay unnamed
+- My GitHub sky: all 140 repos from 2026 as stars, grouped by month and colored by language. Tap a star to see it. Named constellations link projects that grew from each other, like The Arcade and For Jaxon. Private repos stay unnamed
 - What I built with: 21 programming languages, my 3D work, a gallery of my Blender creature models you can spin in 3D, and the engines, frameworks and tools I use
 - How I build with an AI crew
 - My return to school and my Handshake AI rating work
-- 51 featured projects you can filter and search, each with a live link, or an Under Construction banner if it has none yet
-- A 2027 finale: "I didn't wait for the future. I started building it." with achievement counters and shareable achievement cards (shares through the phone's share sheet, or downloads as a PNG)
+- 71 featured projects you can filter and search, each with a live link, or an Under Construction banner if it has none yet
+- A 2027 finale: 2026 rolls over to 2027 under champagne fireworks, then "I didn't wait for the future. I started building it.", achievement counters, shareable achievement cards (shares through the phone's share sheet, or downloads as a PNG) and rolling end credits
 - An optional original soundtrack, off by default, with a sound button in the corner. It's generated live in the browser, so there's no audio file to download, and it quiets itself while a video plays
 
 ## How it's built
 
 Plain HTML, CSS and JavaScript in `index.html`, no build step and no paid assets. Images and videos live in `assets/` (`v/` episodes, `f/` short films, `p/` posters, `pk/` Primal Kingdom clips and renders, `m/` 3D models, all shrunk for the web). 3D models load through Google's model-viewer only when someone taps one, and only one runs at a time. On phones the star skies stay still and the ring pauses when it's off screen. `assets/og.jpg` is the preview image shown when the link is shared. The project list, timeline, sky and cards all render from small arrays in the script, so adding a project means adding one line to the `pj` array. Add `?skipintro` to the address to skip the opening titles.
 
-Numbers come from my GitHub account, my RepoRoulette Studio records and my Handshake AI recap as of December 2026. Every live link was checked on 2026-12-12.
+Numbers come from my GitHub account, my RepoRoulette Studio records and my Handshake AI recap as of December 2026. Every live link was checked on 2026-12-13.
 
 ## Run it locally
 

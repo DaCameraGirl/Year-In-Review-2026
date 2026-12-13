@@ -378,12 +378,74 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 .fin .big2{font-size:clamp(40px,6.4vw,92px);line-height:1.02}
 @media(max-width:700px){.snd{left:12px;bottom:12px;width:48px;height:48px;padding:0;justify-content:center;gap:0}.snd #sndl,.snd .eq{display:none}.snd i{font-size:20px}.now{gap:6px;padding:6px}.now .nb{width:40px;height:40px}.now .btn{padding:8px 12px}.now b{font-size:19px;max-width:38vw}}
 @media(prefers-reduced-motion:reduce){.isweep,.ilines,.ilines p,.ititle,.ititle i{animation:none}.js .frame figure{clip-path:none;opacity:1;transition:none}.frame.lit figure::after{animation:none}.js .jr li{opacity:1;transform:none}.snd .eq b{animation:none!important}section.band::before{display:none}}
+
+/* round 3: opening, family spotlight, journey, sky, finale */
+#icv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ipres{position:absolute;top:13vh;left:0;right:0;font-weight:700;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);opacity:0;animation:ipres 4.2s .15s ease forwards;padding:0 20px}
+@keyframes ipres{0%{opacity:0;letter-spacing:.7em}20%{opacity:.95;letter-spacing:.42em}85%{opacity:.95}100%{opacity:0}}
+.icount{display:block;margin-top:18px;font-weight:700;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--silver);opacity:0;animation:iin .9s 5.5s ease forwards;transform:translateY(10px)}
+@property --fx{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --fy{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --fr{syntax:'<percentage>';inherits:true;initial-value:30%}
+.lens{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:1;background:radial-gradient(circle at var(--fx) var(--fy),transparent var(--fr),#05080fd9 calc(var(--fr) + 9%));transition:opacity .6s ease,--fx .8s cubic-bezier(.6,0,.2,1),--fy .8s cubic-bezier(.6,0,.2,1),--fr .8s cubic-bezier(.6,0,.2,1)}
+.lens.on{opacity:1}
+.lens b{position:absolute;left:var(--fx);top:calc(var(--fy) + var(--fr) - 2%);transform:translate(-50%,0);font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3vw,32px);color:var(--gold);text-shadow:0 2px 14px #000;white-space:nowrap}
+.who [data-fx]{cursor:pointer;transition:border-color .4s,box-shadow .4s,transform .4s}
+.who [data-fx].on{border-color:var(--gold)!important;box-shadow:0 0 0 1px #e3c88f66,0 14px 30px -12px #e3c88f55;transform:translateY(-2px)}
+.who div[data-fx]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.fam .hintf{font-size:13px;color:var(--dim);margin-top:12px}
+.jr li.th{padding-right:120px;min-height:190px}
+.jt{position:absolute;right:0;top:0;width:96px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid #e3c88f66;padding:0;background:#0a1020;cursor:pointer;box-shadow:0 18px 30px -14px #000;transform:rotate(3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.jt img{width:100%;height:100%;object-fit:cover;display:block}
+.jt::after{content:"\25B6";position:absolute;inset:auto 0 8px 0;text-align:center;color:#fff;font-size:14px;text-shadow:0 0 8px #000}
+.jr li.lit .jt{transform:rotate(0) scale(1.04);box-shadow:0 18px 40px -12px #e3c88f66}
+.jt:hover,.jt:focus-visible{transform:scale(1.08)!important}
+.jt.wide{aspect-ratio:16/10;width:150px}
+.jr li.th:has(.jt.wide){padding-right:170px;min-height:120px}
+@media(max-width:560px){.jr li.th{padding-right:84px;min-height:150px}.jt{width:70px}.jt.wide{width:96px}.jr li.th:has(.jt.wide){padding-right:110px;min-height:90px}}
+.rig{display:flex;align-items:center;gap:22px;margin-top:22px}
+.rig svg{width:120px;height:auto;flex:none;filter:drop-shadow(0 0 0 #e3c88f00);transition:filter 1.2s ease}
+.rig .fan{transform-box:fill-box;transform-origin:center}
+.rig .led{fill:#3a4560;transition:fill .6s}
+.rig small{font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--dim);transition:color .8s}
+.jr li.beast.lit .rig svg{filter:drop-shadow(0 0 22px #e3c88f88)}
+.jr li.beast.lit .rig .led{fill:var(--gold)}
+.jr li.beast.lit .rig small{color:var(--gold)}
+.jr li.beast.lit .rig .fan{animation:fan 1.1s linear infinite}
+.jr li.beast.lit .rig .fan2{animation-duration:1.4s}
+.rig .glass{fill:#4a78ff00;transition:fill 1.4s}
+.jr li.beast.lit .rig .glass{fill:#4a78ff22}
+@keyframes fan{to{transform:rotate(360deg)}}
+.cons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;align-items:center}
+.cons>span{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+.cons button{font:inherit;font-size:14px;color:var(--silver);background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;transition:border-color .3s,color .3s}
+.cons button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+@media(max-width:700px){.cons{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.cons::-webkit-scrollbar{display:none}.cons button{flex:none}.cons>span{flex:none}}
+.conscap{min-height:1.5em;color:var(--dim);font-size:15px;margin:6px 0 10px}
+.conscap b{color:var(--gold);font-weight:700}
+.odo{display:flex;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(96px,17vw,220px);line-height:1;color:var(--silver);margin-bottom:10px;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;transition:filter 1.2s}
+.odo>span{display:block;height:1em}
+.odo .dg{overflow:hidden}
+.odo .dg i{display:block;font-style:normal;height:1em;transition:transform 1.5s cubic-bezier(.75,0,.2,1)}
+.odo .dg i+i{color:var(--gold)}
+.odo.go .dg i{transform:translateY(-100%)}
+.odo.go{filter:drop-shadow(0 0 28px #e3c88f55)}
+.credits{position:relative;height:330px;width:min(100%,540px);margin:6px auto 34px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.credits .roll{animation:roll 30s linear infinite;animation-play-state:paused}
+.credits.in .roll{animation-play-state:running}
+.credits.in:hover .roll,.credits.in:focus-within .roll{animation-play-state:paused}
+@keyframes roll{from{transform:translateY(330px)}to{transform:translateY(-100%)}}
+.credits h4{font-family:Manrope,sans-serif;font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:30px 0 8px}
+.credits p{margin:4px 0;font-size:18px;color:var(--silver)}
+.credits p b{font-family:"Cormorant Garamond",serif;font-size:26px;color:#fff;margin-right:8px}
+.credits .cs{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.ipres,.icount{animation:none;opacity:1}.lens,.lens b{transition:none}.credits{height:auto;-webkit-mask-image:none;mask-image:none}.credits .roll{animation:none}.odo .dg i{transition:none}.jr li.beast.lit .rig .fan{animation:none}.jt{transform:none}}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" role="dialog" aria-label="Opening titles"><div class="isweep"></div>
+<div class="intro" id="intro" role="dialog" aria-label="Opening titles"><canvas id="icv" aria-hidden="true"></canvas><div class="isweep"></div><p class="ipres">DaCameraGirl Software Studios presents</p>
 <div class="ibox"><div class="ilines"><p>One woman.</p><p>A team of AI collaborators.</p><p>One extraordinary year.</p></div>
-<p class="ititle"><span class="metal">2026</span><span class="gold">Built different.</span><i></i></p></div>
+<p class="ititle"><span class="metal">2026</span><span class="gold">Built different.</span><i></i><small class="icount">140 repos. 24 films. One year.</small></p></div>
 <button class="btn iskip" id="iskip">Skip intro</button></div>
 <button class="snd" id="snd" aria-pressed="false" aria-label="Soundtrack is off. Turn on my original soundtrack"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><i aria-hidden="true">&#9834;</i><span id="sndl">Sound off</span></button>
 <nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#family">Studio</a><a href="#videos">Videos</a><a href="#films">Films</a><a href="#primal">Primal Kingdom</a><a href="#journey">Journey</a><a href="#timeline">Timeline</a><a href="#sky">Sky</a><a href="#stack">Stack</a><a href="#ai">AI crew</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
@@ -416,18 +478,19 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 
 <section class="band alt fam" id="family">
 <div class="wrap">
-<div class="frame" id="frame"><figure><img src="assets/family.webp?v=original-portrait" alt="Studio family art of Claude, Angela and Cheetah, with Chloe the calico cat in front" width="1254" height="1254" loading="lazy"></figure></div>
+<div class="frame" id="frame"><figure><img src="assets/family.webp?v=original-portrait" alt="Studio family art of Claude, Angela and Cheetah, with Chloe the calico cat in front" width="1254" height="1254" loading="lazy"><div class="lens" id="lens" aria-hidden="true"><b></b></div></figure></div>
 <div>
 <div class="rule"></div>
 <h2>The studio family</h2>
 <p class="sub">DaCameraGirl isn't just me. I built this year with a crew of AI collaborators, plus one cat who supervises.</p>
 <div class="who">
-<div><b>Angela</b><span>Builder, student, mom, and the one shipping it all.</span></div>
-<div><b>Cheetah</b><span>My ChatGPT collaborator and coding partner.</span></div>
-<div><b>Claude</b><span>Reasoning, architecture and long build sessions.</span></div>
-<div><b>Dex</b><span>My Codex coding agent, working right in my repos.</span></div>
-<button class="chloe" id="chloe" aria-label="Chloe, CEO. Tap for a surprise"><b>Chloe</b><span>CEO, Chief Emotional Officer. Tap me.</span></button>
+<div tabindex="0" data-fx="49" data-fy="44" data-fr="17"><b>Angela</b><span>Builder, student, mom, and the one shipping it all.</span></div>
+<div tabindex="0" data-fx="71" data-fy="29" data-fr="21"><b>Cheetah</b><span>My ChatGPT collaborator and coding partner.</span></div>
+<div tabindex="0" data-fx="31" data-fy="25" data-fr="21"><b>Claude</b><span>Reasoning, architecture and long build sessions.</span></div>
+<div tabindex="0" data-fx="62" data-fy="74" data-fr="15"><b>Dex</b><span>My Codex coding agent, working right in my repos.</span></div>
+<button class="chloe" id="chloe" data-fx="38" data-fy="67" data-fr="14" aria-label="Chloe, CEO. Tap for a surprise"><b>Chloe</b><span>CEO, Chief Emotional Officer. Tap me.</span></button>
 </div>
+<p class="hintf">Point at a name to find them in the portrait. Dex lives in the laptop.</p>
 </div>
 </div>
 </section>
@@ -491,18 +554,20 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <div class="wrap">
 <div class="rule"></div>
 <h2>The road through 2026</h2>
-<p class="sub">Follow the gold line, from my first repo of the year to the computer I unboxed today.</p>
+<p class="sub">Follow the gold line, from my first repo of the year to the day I unleashed the Beast. Tap a frame to watch that moment.</p>
 <ol class="jr" id="jr">
 <li><time>Mar 23</time><h3>The first repo</h3><p>Pre-Flight Checklist went up and started the count.</p></li>
-<li><time>May</time><h3>31 repos in one month</h3><p>Compass Ultra, Sea Drifter, GateKeeper, RoseOps Studio and more.</p></li>
-<li class="key"><time>June</time><h3>Handshake AI, and my biggest month</h3><p>I started rating AI models at Handshake AI and still made 40 new repos. My recap later called me The Anchor, a title only 0.9% of Fellows got.</p></li>
-<li><time>August</time><h3>RetroArcade and PredictaOps Pro</h3><p>My arcade went up, and so did a predictive maintenance platform.</p></li>
-<li class="key"><time>October</time><h3>Back to school</h3><p>I started my master's in Agentic AI Engineering at Strayer University, and Signal Harbor began.</p></li>
+<li class="th"><time>May</time><h3>31 repos in one month</h3><p>Compass Ultra, Sea Drifter, GateKeeper, RoseOps Studio and more.</p><button class="jt" data-k="sea-drifter" aria-label="Watch the Sea Drifter episode"><img src="assets/p/sea-drifter.webp" alt="" loading="lazy"></button></li>
+<li class="key th"><time>June</time><h3>Handshake AI, and my biggest month</h3><p>I started rating AI models at Handshake AI and still made 40 new repos. My recap later called me The Anchor, a title only 0.9% of Fellows got.</p><button class="jt" data-k="spectrum" aria-label="Watch the Spectrum episode, my Pride game jam entry"><img src="assets/p/spectrum.webp" alt="" loading="lazy"></button></li>
+<li class="th"><time>July</time><h3>Into the third dimension</h3><p>GLB Factory started turning my images into 3D models, alongside DeckFlowWeb, Worldcraft and EXIF Lens.</p><button class="jt" data-k="glb-factory" aria-label="Watch the GLB Factory episode"><img src="assets/p/glb-factory.webp" alt="" loading="lazy"></button></li>
+<li class="th"><time>August</time><h3>RetroArcade and PredictaOps Pro</h3><p>My arcade went up, and so did a predictive maintenance platform.</p><button class="jt" data-k="retroarcade" aria-label="Watch the RetroArcade episode"><img src="assets/p/retroarcade.webp" alt="" loading="lazy"></button></li>
+<li><time>September</time><h3>Play with your people</h3><p>Spades Online went live with accounts and ratings, and CheetahLab became my private AI workstation.</p></li>
+<li class="key th"><time>October</time><h3>Back to school</h3><p>I started my master's in Agentic AI Engineering at Strayer University, and Signal Harbor began.</p><button class="jt" data-f="signal-harbor" aria-label="Watch the Signal Harbor film"><img src="assets/f/signal-harbor.webp" alt="" loading="lazy"></button></li>
 <li><time>November</time><h3>The studio era</h3><p>RepoRoulette Studio, CheetahCloud, Cheetah Chat and Primal Kingdom.</p></li>
 <li><time>Fall term</time><h3>Two A's</h3><p>My first master's term ended with an A in both classes.</p></li>
-<li><time>Dec 7</time><h3>First film goes live</h3><p>My Primal Kingdom short was the first RepoRoulette Studio film published on TikTok.</p></li>
-<li><time>Dec 8</time><h3>A playable Unreal build</h3><p>Primal Kingdom became a packaged Windows build with six islands.</p></li>
-<li class="key beast"><time>Dec 12</time><h3>Unboxing the Beast</h3><p>My new development computer arrived today. The next chapter gets built on it.</p></li>
+<li class="th"><time>Dec 7</time><h3>First film goes live</h3><p>My Primal Kingdom short was the first RepoRoulette Studio film published on TikTok.</p><button class="jt" data-f="primal-kingdom" aria-label="Watch the Primal Kingdom film"><img src="assets/f/primal-kingdom.webp" alt="" loading="lazy"></button></li>
+<li class="th"><time>Dec 8</time><h3>A playable Unreal build</h3><p>Primal Kingdom became a packaged Windows build with six islands.</p><button class="jt wide" data-pk="guardian" aria-label="Watch Primal Kingdom gameplay"><img src="assets/pk/guardian.webp" alt="" loading="lazy"></button></li>
+<li class="key beast"><time>Dec 9</time><h3>Unleashing the Beast: Building the Next Chapter</h3><p>I bought a dedicated gaming and AI development desktop. Everything above was built on limited hardware. Now the machine finally matches the work, and the next chapter gets built on it.</p><div class="rig" aria-hidden="true"><svg viewBox="0 0 120 170"><rect x="8" y="6" width="104" height="158" rx="10" fill="#0c1428" stroke="#c9d1dc" stroke-width="2"/><rect class="glass" x="18" y="16" width="84" height="138" rx="6" stroke="#c9d1dc55" stroke-width="1.5"/><g class="fan"><circle cx="60" cy="48" r="22" fill="none" stroke="#e3c88f" stroke-width="2"/><path d="M60 48 L60 30 M60 48 L76 56 M60 48 L44 56" stroke="#e3c88f" stroke-width="5" stroke-linecap="round"/></g><g class="fan fan2"><circle cx="60" cy="104" r="22" fill="none" stroke="#7da2ff" stroke-width="2"/><path d="M60 104 L60 86 M60 104 L76 112 M60 104 L44 112" stroke="#7da2ff" stroke-width="5" stroke-linecap="round"/></g><rect x="40" y="140" width="40" height="4" rx="2" fill="#c9d1dc55"/><circle class="led" cx="100" cy="150" r="3.5"/></svg><small>Power on</small></div></li>
 </ol>
 </div>
 </section>
@@ -522,6 +587,7 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <h2>My GitHub sky</h2>
 <p class="sub">Every star is one of the 140 repos I made in 2026, grouped by the month it was born and colored by its main language. Tap a star to see what it is. Private repos stay as quiet, unnamed stars.</p>
 <div class="skyleg" id="skyleg"></div>
+<div class="cons" id="cons" role="group" aria-label="Constellations"><span>Constellations</span></div><p class="conscap" id="conscap" aria-live="polite">Faint gold lines link projects that grew from each other. Pick one to light it up.</p>
 <div class="skyc" id="skyc"><canvas id="skycv" tabindex="0" role="img" aria-label="Constellation of my 140 repos from 2026, grouped by month. Use the arrow keys to move between stars."></canvas><div class="skytip" id="skytip" hidden></div></div>
 <details class="skylist"><summary>See the named repos as a list</summary><ul id="skylist"></ul></details>
 </div>
@@ -623,7 +689,7 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <li><b>RetroArcade 3D</b>A walkable 3D arcade that you can already try as a preview.</li>
 <li><b>Music Mash Lab, made at home</b>Making songs with free open source music models on my own computers.</li>
 <li><b>Chase's Haunt After Dark</b>The After Dark edition of my Halloween crime sandbox.</li>
-<li><b>The Beast</b>My new development computer, unboxed December 12. Everything next gets built on it.</li>
+<li><b>Built on the Beast</b>My dedicated gaming and AI development desktop, bought December 9. Everything next gets built on it.</li>
 <li><b>Year two of the master's</b>More agentic AI, built while I'm learning it.</li>
 </ul>
 </div>
@@ -632,9 +698,18 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <section class="band fin" id="fin">
 <canvas id="spark" aria-hidden="true"></canvas>
 <div class="wrap">
+<div class="odo" id="odo" role="img" aria-label="2026 rolls over to 2027"><span>2</span><span>0</span><span>2</span><span class="dg"><i>6</i><i>7</i></span></div>
 <h2 class="big2"><span class="metal">I didn't wait for the future.</span><br><span class="gold">I started building it.</span></h2>
 <div class="ach" id="ach"></div>
 <p class="sub">Thanks for spending 2026 with me. Same girl. Bigger tomorrow.</p>
+<div class="credits" id="credits"><div class="roll">
+<p class="cs">DaCameraGirl Software Studios</p><p>presents</p><p class="cs">2026, Built Different</p>
+<h4>Starring</h4><p><b>Angela</b>builder, student, mom, change maker</p><p><b>Cheetah</b>guide, create, teach, empower</p><p><b>Claude</b>logic, systems, strategy, build</p><p><b>Dex</b>my Codex agent, right in the repos</p><p><b>Chloe</b>Chief Emotional Officer</p>
+<h4>Filmed on location in</h4><p>140 GitHub repos</p>
+<h4>Featuring</h4><p>24 short films, 20 RepoRoulette episodes</p><p>and 14 repos built in real 3D</p>
+<h4>Original score</h4><p>Generated live in your browser</p>
+<h4>Coming in 2027</h4><p>Built on the Beast</p>
+</div></div>
 <button class="btn pri" id="totop">Spin back to the top</button>
 </div>
 </section>
@@ -698,7 +773,7 @@ document.getElementById('nextb').onclick=()=>sd(1);
 deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();sd(1)}if(e.key==='ArrowLeft'){e.preventDefault();sd(-1)}});
 
 /* videos */
-const vids=[['retroarcade','RetroArcade'],['angel-gates','Angel Gates'],['vibecut','VibeCut Studio'],['glb-factory','GLB Factory'],['compass-ultra','Compass Ultra'],['halloween-heat','Chase’s Halloween Heat'],['chloe','Chloe on a Pedestal'],['pixelforge','PixelForge'],['number-genius','Jaxon’s Number Genius Lab'],['pride-jam','Pride Game Jam 2026'],['lostlittlegirl','LostLittleGirl'],['exif-lens','EXIF Lens'],['sea-drifter','Sea Drifter'],['rhyming-clock','Jaxon’s Rhyming Clock']];
+const vids=[['retroarcade','RetroArcade'],['angel-gates','Angel Gates'],['vibecut','VibeCut Studio'],['glb-factory','GLB Factory'],['compass-ultra','Compass Ultra'],['halloween-heat','Chase’s Halloween Heat'],['chloe','Chloe on a Pedestal'],['pixelforge','PixelForge'],['number-genius','Jaxon’s Number Genius Lab'],['pride-jam','Pride Game Jam 2026'],['lostlittlegirl','LostLittleGirl'],['exif-lens','EXIF Lens'],['sea-drifter','Sea Drifter'],['rhyming-clock','Jaxon’s Rhyming Clock'],['floating-panda','Floating Panda Dream'],['math-bingo','Math Bingo'],['solitaire','Solitaire'],['spectrum','Spectrum'],['game-engine-lab','Game Engine Lab'],['latent','Latent Observatory']];
 const reel=document.getElementById('reel');
 reel.innerHTML=vids.map(v=>`<div class="vid"><video src="assets/v/${v[0]}.mp4" poster="assets/p/${v[0]}.webp" preload="none" playsinline></video><button aria-label="Play the ${v[1]} episode"><i>&#9654;</i><b>${v[1]}</b></button></div>`).join('');
 reel.addEventListener('click',e=>{const b=e.target.closest('.vid button');if(!b)return;const box=b.parentElement,v=box.querySelector('video');
@@ -780,7 +855,27 @@ const pj=[
 ['Jaxon’s Potty Time','family','A space themed potty training game for Jaxon.',G+'Jaxons_Potty_Time/'],
 ['Jaxon’s Number Genius Lab','family','A Minecraft blue number arcade made for Jaxon.',G+'Jaxons-Number-Genius-Lab/'],
 ['Chloe on a Pedestal','family','A tribute to Chloe, my cat.',G+'Chloe_On_A_Pedastal/','chloe'],
-['Whoop Quest','family','Turns my WHOOP fitness stats into a goal game.',G+'whoop-quest/']
+['Whoop Quest','family','Turns my WHOOP fitness stats into a goal game.',G+'whoop-quest/'],
+['PixelForge','games','A multi engine game lab with five browser arcade games and engine demos in Pygame, Love2D, Defold and MonoGame.',G+'pixelforge/','pixelforge'],
+['Prism Playgrounds','games','A family friendly Pride arcade hub of short mini games. My Pride Game Jam 2026 collection.',G+'pride-game-jam-2026/','pride-jam'],
+['Floating Panda Dream','games','Guide a floating panda through a dream lane, collect charms and chain lantern rings before time runs out.',G+'floating-panda-dream/','floating-panda'],
+['Game Engine Lab','games','Four engine inspired browser games, plus source demos for Godot, Panda3D, Solar2D and Stride.',G+'game-engine-lab/','game-engine-lab'],
+['Solitaire','games','Classic Klondike with real drag and drop, deck styles, table colors and challenge missions.',G+'Solitaire/','solitaire'],
+['Lost Little Girl Paths','family','A branching midnight story game about finding the safest way home, with seven routes and 21 endings.',G+'LostLittleGirl/','lostlittlegirl'],
+['Math Bingo','family','Math meets bingo. Solve a clue, find the number on your board, and call BINGO.',G+'math-bingo/','math-bingo'],
+['Numbers R’ Everywhere','family','A blocky blue number playground for Jaxon with a talking calculator and seven number games.',G+'Jaxons-Numbers-Games/'],
+['Compass Ultra AI DevOps','ai','A release readiness chatbot plus daily Playwright checks against the live Compass Ultra demo.',G+'Compass-Ultra-AI-Dev-Ops/'],
+['Reveal Suite','ai','Two hidden instruction detectors in one pass, including a browser check for text the page never shows.',G+'reveal-suite/'],
+['Vibe Coding Platform','ai','Type a prompt and an AI agent builds a full stack app in a sandbox with a live preview.','https://vibe-coding-platform-seven-murex-42.vercel.app'],
+['Agent Platform','ai','Starter for enterprise Slack agents with document answers, Jira drafts that wait for your OK, and governance logs.',H+'agent-platform'],
+['Compass Ultra Web Intel','real','Turns a company name into a research run with Tavily, Snowflake, dbt and a Streamlit dashboard.',H+'Compass-Ultra-Web-Intel'],
+['Lighthouse','real','Startup directory submission and distribution platform.','https://lighthouse-8b66.onrender.com'],
+['Voltline','real','A scaffold for circuit simulation in the browser, with Ngspice running in WebAssembly and shareable links.',H+'voltline'],
+['Morgans Mobile Mechanics','real','Landing page for a mobile mechanic business.',G+'mobile-mechanics/'],
+['License Zapper','create','One command stamps a LICENSE into every repo that lacks one.',G+'license-zapper/'],
+['Circuit Notebook','create','An open source design workspace and electronics lab notebook for KiCad, GIMP, Inkscape, Krita and Blender.',G+'libre-design-workspace/'],
+['The Atelier','create','An AI creative partner in one browser file, with no backend and no API keys.',G+'The-Atelier/'],
+['DaCameraGirl Showcase','create','My studio’s searchable catalog of games, music tools and creative projects.','https://dacameragirl-showcase.vercel.app']
 ];
 let f='all',q='';
 const chips=document.getElementById('chips'),grid=document.getElementById('grid'),count=document.getElementById('count');
@@ -913,9 +1008,20 @@ btn.addEventListener('click',()=>{const n=RM?6:18;
 /* finale sparkles and back to top */
 (()=>{const fin=document.getElementById('fin'),cv=document.getElementById('spark'),cx=cv.getContext('2d');let W,H,parts=[],fired=false;
 const size=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=fin.clientWidth;H=fin.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
-const burst=()=>{size();const c=['#e3c88f','#f3dfae','#c9d1dc','#7da2ff'];parts=Array.from({length:170},()=>{const a=Math.random()*6.283,v=2+Math.random()*6;return{x:W/2,y:H*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,r:1+Math.random()*2.2,c:c[Math.floor(Math.random()*4)]}});requestAnimationFrame(step)};
+const burstOld=()=>{size();const c=['#e3c88f','#f3dfae','#c9d1dc','#7da2ff'];parts=Array.from({length:170},()=>{const a=Math.random()*6.283,v=2+Math.random()*6;return{x:W/2,y:H*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,r:1+Math.random()*2.2,c:c[Math.floor(Math.random()*4)]}});requestAnimationFrame(step)};
 const step=()=>{cx.clearRect(0,0,W,H);let alive=0;for(const p of parts){if(p.l<=0)continue;alive++;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.06;p.l-=.009;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}cx.globalAlpha=1;if(alive)requestAnimationFrame(step)};
-if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!fired){fired=true;burst();io.disconnect()}},{threshold:.5});io.observe(fin)}
+const odo=document.getElementById('odo'),cr=document.getElementById('credits');
+const C4=['#e3c88f','#f3dfae','#c9d1dc','#7da2ff','#fff3d6'];let alive=false;
+const pop=(x,y,n)=>{const c=C4[Math.floor(Math.random()*5)],c2=C4[Math.floor(Math.random()*5)];for(let i=0;i<n;i++){const a=Math.random()*6.283,v=1.5+Math.random()*5.5;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.2,l:1,d:.007+Math.random()*.008,r:.9+Math.random()*1.9,c:Math.random()<.5?c:c2,tw:Math.random()<.3})}if(!alive){alive=true;requestAnimationFrame(fly)}};
+const fly=()=>{cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.22)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';let n=0;
+  for(const p of parts){if(p.l<=0)continue;n++;p.x+=p.vx;p.y+=p.vy;p.vx*=.982;p.vy=p.vy*.982+.045;p.l-=p.d;cx.globalAlpha=Math.max(0,p.l)*(p.tw?.5+.5*Math.random():1);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+  cx.globalAlpha=1;if(n)requestAnimationFrame(fly);else{alive=false;parts=[];cx.clearRect(0,0,W,H)}};
+const show=()=>{size();const fr=fin.getBoundingClientRect(),o=odo.getBoundingClientRect(),oy=o.top-fr.top+o.height/2;
+  setTimeout(()=>odo.classList.add('go'),350);
+  [[.5,oy,190,1500],[.22,oy-60,120,1950],[.78,oy-80,120,2250],[.36,oy+40,100,2700],[.64,oy+10,110,3050],[.5,oy-120,160,3600]].forEach(([fx,fy,n,t])=>setTimeout(()=>pop(W*fx,Math.max(40,fy),W<600?Math.round(n*.6):n),t))};
+if(cr){if(RM||!('IntersectionObserver' in window))cr.classList.add('in');else{const ic=new IntersectionObserver(es=>{cr.classList.toggle('in',es[0].isIntersecting)},{threshold:.3});ic.observe(cr)}}
+if(RM||!('IntersectionObserver' in window)){odo.classList.add('go')}
+else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!fired){fired=true;show();io.disconnect()}},{threshold:.6});io.observe(odo)}
 document.getElementById('totop').onclick=()=>{scrollTo({top:0,behavior:RM?'auto':'smooth'});if(!RM)setTimeout(()=>{spin=-14},500)};
 })();
 
@@ -1008,12 +1114,40 @@ const lay=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box
 const draw=now=>{cx.clearRect(0,0,W,H);const tw=calm?0:(now-t0)/1000;
   cx.lineWidth=1;let last=null,lm=null;
   stars.forEach(s=>{const m=D[s.id][0].slice(0,2);if(last&&lm===m){cx.strokeStyle='#e3c88f26';cx.beginPath();cx.moveTo(last.x,last.y);cx.lineTo(s.x,s.y);cx.stroke()}last=s;lm=m});
+  drawCons(now);drawShoot(now);
   stars.forEach((s,i)=>{const a=calm?1:.72+.28*Math.sin(tw*s.sp*2+s.ph);const r=s.pv?1.7:2.7;
     cx.globalAlpha=a;if(s.pv){cx.strokeStyle='#c9d1dcaa';cx.beginPath();cx.arc(s.x,s.y,r,0,6.283);cx.stroke()}
     else{cx.fillStyle=s.c;cx.shadowColor=s.c;cx.shadowBlur=calm?0:8;cx.beginPath();cx.arc(s.x,s.y,r,0,6.283);cx.fill();cx.shadowBlur=0}
     if(i===sel||i===hov){cx.globalAlpha=1;cx.strokeStyle=GOLD;cx.lineWidth=1.5;cx.beginPath();cx.arc(s.x,s.y,r+6,0,6.283);cx.stroke();cx.lineWidth=1}});
   cx.globalAlpha=1;cx.textAlign='center';
   labels.forEach(l=>{cx.fillStyle=l.peak?GOLD:'#b7c0cf';cx.font='600 13px Manrope, sans-serif';cx.fillText(`${l.t} · ${l.n}`,l.x,Math.min(H-8,l.y))})};
+const CONS=[['The Arcade',[88,104,108,110,106,132],'Solitaire came first. It grew into RetroArcade Grand, a walkable 3D resort.'],
+  ['For Jaxon',[16,17,18,25,51],'Games I made for Jaxon, from a mermaid adventure to a rhyming clock.'],
+  ['Compass Ultra',[23,27,53],'A developer HUD, its release checking agent and a web research pipeline.'],
+  ['Halloween Heat',[40,79,83,130],'Chase’s Halloween crime sandbox, from Godot to the After Dark preview.'],
+  ['Hidden text hunters',[32,81],'Payload Revealer finds invisible instructions. Reveal Suite adds a rendered page check.'],
+  ['Game labs',[33,34],'Two multi engine labs where I practiced game loops across engines.'],
+  ['OpenClaw',[10,11,45],'My study tools for the LLM evaluation workflow.'],
+  ['Made in 3D',[87,84],'GLB Factory and Photo to GLB turn pictures into 3D models.'],
+  ['Medical imaging',[60,61],'DICOM Forge and Slicer Forge for safe medical image pipelines.']];
+let con=-1,conT=0;const consEl=document.getElementById('cons'),cap=document.getElementById('conscap'),capDef=cap?cap.innerHTML:'';
+if(consEl){consEl.insertAdjacentHTML('beforeend',CONS.map((c,i)=>`<button data-c="${i}" aria-pressed="false">${c[0]}</button>`).join(''));
+  consEl.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const i=+b.dataset.c;con=con===i?-1:i;conT=performance.now();
+    consEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.c===con)));
+    cap.innerHTML=con<0?capDef:`<b>${CONS[con][0]}.</b> ${CONS[con][2]}`;show(-1);if(calm||!vis){const st=performance.now(),an=n=>{draw(n);if(n-st<1300)requestAnimationFrame(an)};requestAnimationFrame(an)}})}
+const sOf=id=>stars.find(s=>s.id===id);
+let shoot=null,nextShoot=performance.now()+4000;
+const drawCons=now=>{CONS.forEach((c,i)=>{const pts=c[1].map(sOf).filter(Boolean);if(pts.length<2)return;const on=i===con;
+  const q=on&&now>0?Math.min(1,(now-conT)/1100):1;cx.strokeStyle=on?'#e3c88f':'#e3c88f';cx.globalAlpha=on?.95:(con<0?.22:.07);cx.lineWidth=on?1.8:1;
+  cx.setLineDash(on?[]:[3,5]);cx.beginPath();cx.moveTo(pts[0].x,pts[0].y);const segs=pts.length-1,upto=q*segs;
+  for(let k=1;k<=segs;k++){const a=pts[k-1],b=pts[k];if(k<=upto)cx.lineTo(b.x,b.y);else{const f=upto-(k-1);if(f>0)cx.lineTo(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f);break}}
+  cx.stroke();cx.setLineDash([]);
+  if(on){pts.forEach(s=>{cx.globalAlpha=1;cx.strokeStyle='#e3c88f';cx.beginPath();cx.arc(s.x,s.y,5.5,0,6.283);cx.stroke()});
+    const top=pts.reduce((m,s)=>s.y<m.y?s:m,pts[0]);cx.globalAlpha=q;cx.fillStyle='#f3dfae';cx.font='italic 600 20px "Cormorant Garamond", serif';cx.textAlign='center';
+    cx.fillText(c[0],Math.max(70,Math.min(W-70,top.x)),Math.max(22,top.y-14))}});cx.globalAlpha=1;cx.lineWidth=1};
+const drawShoot=now=>{if(calm)return;if(!shoot&&now>nextShoot){const y=H*(.08+Math.random()*.3);shoot={x:W*(.1+Math.random()*.5),y,vx:6+Math.random()*3,vy:1.6+Math.random(),l:1}}
+  if(shoot){const s=shoot,g=cx.createLinearGradient(s.x,s.y,s.x-s.vx*14,s.y-s.vy*14);g.addColorStop(0,'#fff3d6');g.addColorStop(1,'#fff3d600');cx.globalAlpha=s.l;cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x-s.vx*14,s.y-s.vy*14);cx.stroke();cx.lineWidth=1;cx.globalAlpha=1;
+    s.x+=s.vx;s.y+=s.vy;s.l-=.018;if(s.l<=0||s.x>W+50){shoot=null;nextShoot=now+5000+Math.random()*6000}}};
 const loop=now=>{if(!vis)return;draw(now);requestAnimationFrame(loop)};
 const nearest=(x,y,lim)=>{let b=-1,bd=lim*lim;stars.forEach((s,i)=>{const d=(s.x-x)**2+(s.y-y)**2;if(d<bd){bd=d;b=i}});return b};
 const show=i=>{sel=i;if(i<0){tip.hidden=true;if(calm)draw(0);return}const s=stars[i],d=D[s.id],dt=`${MN[+d[0].slice(0,2)-1]} ${+d[0].slice(3)}`;
@@ -1060,6 +1194,52 @@ host.addEventListener('click',async e=>{const b=e.target.closest('button[data-i]
     else{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Card saved. Share it anywhere.')}}
   finally{b.disabled=false}});
 })();
+
+/* opening: the year's 140 repos gather into a ring of light */
+(()=>{const el=document.getElementById('intro'),cv=document.getElementById('icv');if(!el||!el.isConnected||!cv)return;
+const cx=cv.getContext('2d'),N=140,t0=performance.now();let W,H;
+const size=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=el.clientWidth;H=el.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const P=Array.from({length:N},(_,k)=>{const a=rnd()*6.283,d=.75+rnd()*.5;return{a,d,k,del:.2+(k%28)*.07+rnd()*.3,c:rnd()<.18?'#e3c88f':rnd()<.12?'#7da2ff':'#dfe5ee',r:.8+rnd()*1.4}});
+const ease=q=>1-Math.pow(1-q,3);
+const fr=now=>{if(!el.isConnected)return;const t=(now-t0)/1000;cx.clearRect(0,0,W,H);
+  const cxm=W/2,cym=H/2,R=Math.min(W,H)*.34,spin=t*.12,boom=t>4.4?Math.pow(t-4.4,1.6)*.9:0;
+  for(const p of P){const q=ease(Math.max(0,Math.min(1,(t-p.del)/2.4)));
+    const sx=cxm+Math.cos(p.a)*Math.max(W,H)*p.d,sy=cym+Math.sin(p.a)*Math.max(W,H)*p.d;
+    const ta=p.k/N*6.283+spin,rr=R*(1+boom)*(1+.04*Math.sin(t*2+p.k));const tx=cxm+Math.cos(ta)*rr,ty=cym+Math.sin(ta)*rr*.55;
+    const x=sx+(tx-sx)*q,y=sy+(ty-sy)*q;const al=Math.min(1,q*1.4)*(t>4.4?Math.max(0,1-(t-4.4)/1.6):1);if(al<=0)continue;
+    cx.globalAlpha=al*.35;cx.fillStyle=p.c;cx.beginPath();cx.arc(x,y,p.r*3.2,0,6.283);cx.fill();
+    cx.globalAlpha=al;cx.beginPath();cx.arc(x,y,p.r,0,6.283);cx.fill()}
+  cx.globalAlpha=1;if(t<6.5)requestAnimationFrame(fr)};
+requestAnimationFrame(fr);
+})();
+
+/* studio family: a spotlight finds each person in the portrait */
+(()=>{const lens=document.getElementById('lens'),fr=document.getElementById('frame');if(!lens||!fr)return;
+const who=[...document.querySelectorAll('.who [data-fx]')],lab=lens.querySelector('b');let user=false,tour=null;
+const aim=c=>{who.forEach(w=>w.classList.toggle('on',w===c));if(!c){lens.classList.remove('on');return}
+  lens.style.setProperty('--fx',c.dataset.fx+'%');lens.style.setProperty('--fy',c.dataset.fy+'%');lens.style.setProperty('--fr',c.dataset.fr+'%');
+  lab.textContent=c.querySelector('b').textContent;lens.classList.add('on')};
+const stopTour=()=>{user=true;if(tour){clearTimeout(tour);tour=null}};
+who.forEach(c=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){stopTour();aim(c)}});
+  c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')aim(null)});
+  c.addEventListener('focus',()=>{stopTour();aim(c)});c.addEventListener('blur',()=>aim(null));
+  let pt='mouse';c.addEventListener('pointerdown',e=>{pt=e.pointerType});
+  if(c.tagName!=='BUTTON')c.addEventListener('click',()=>{stopTour();aim(pt!=='mouse'&&c.classList.contains('on')?null:c)})});
+if(RM||!('IntersectionObserver' in window))return;
+const order=['Claude','Angela','Cheetah','Dex','Chloe'].map(n=>who.find(w=>w.querySelector('b').textContent===n)).filter(Boolean);
+const run=i=>{if(user)return;if(i>=order.length){aim(null);return}aim(order[i]);tour=setTimeout(()=>run(i+1),1700)};
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();tour=setTimeout(()=>run(0),3000)}},{threshold:.5});io.observe(fr);
+})();
+
+/* journey frames: tap to watch that moment */
+(()=>{const jr=document.getElementById('jr');if(!jr)return;
+jr.addEventListener('click',e=>{const b=e.target.closest('.jt');if(!b)return;
+  if(b.dataset.k)openSpot(b.dataset.k,b);
+  else if(b.dataset.f){const f=films.find(x=>x[0]===b.dataset.f);if(f)showSpot(f[2],f[1]+'. '+f[3],'',`<video src="assets/f/${f[0]}.mp4" poster="assets/f/${f[0]}.webp" playsinline controls></video>`,b)}
+  else if(b.dataset.pk){const s=document.querySelector(`.pkc[data-v="${b.dataset.pk}"],.pkmain[data-v="${b.dataset.pk}"]`);if(s)showSpot(s.dataset.t,s.dataset.d,'',`<video src="assets/pk/${b.dataset.pk}.mp4" poster="assets/pk/${b.dataset.pk}.webp" playsinline controls muted loop></video>`,b,true)}});
+})();
+
 }
 </script>
 </body>
