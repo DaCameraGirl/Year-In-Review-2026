@@ -230,11 +230,19 @@ def run(base):
             time.sleep(0.1)
         check("Enter on Next moves the carousel", page.text_content("#nowT") != t0 and page.locator("#spot").is_hidden(),
               f"{t0} -> {page.text_content('#nowT')}")
+        time.sleep(1.5)  # let the Enter move finish gliding
         page.focus("#stage")
-        a0 = ring_angle(page)
+        t1, a0 = page.text_content("#nowT"), ring_angle(page)
         page.keyboard.press("ArrowRight")
-        time.sleep(0.6)
-        check("arrow key spins the carousel", abs(ring_angle(page) - a0) > 20, f"{a0:.0f} -> {ring_angle(page):.0f} deg")
+        for _ in range(30):
+            if page.text_content("#nowT") != t1:
+                break
+            time.sleep(0.1)
+        time.sleep(1)
+        step = 360 / page.locator("#ring .panel").count()
+        moved = abs(ring_angle(page) - a0)
+        check("arrow key moves one poster", page.text_content("#nowT") != t1 and abs(moved - step) < step * 0.4,
+              f"{t1} -> {page.text_content('#nowT')}, {moved:.1f} of {step:.1f} deg")
         check("page has one main landmark", page.locator("main").count() == 1)
         ctx.close()
         ctx = browser.new_context(reduced_motion="reduce", **phone)

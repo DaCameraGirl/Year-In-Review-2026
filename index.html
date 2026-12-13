@@ -814,7 +814,8 @@ function showSpot(title,desc,href,media,fromEl,wide){
 function closeSpot(){if(!spotOn)return;const back=spotFrom;const vid=spotM.querySelector('video');if(vid)vid.pause();spot.hidden=true;spotM.innerHTML='';spotOn=false;document.body.style.overflow='';(back&&back.focus?back:stage).focus({preventScroll:true})}
 spot.querySelector('.x').onclick=closeSpot;spot.querySelector('.bg').onclick=closeSpot;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSpot()});
-stage.tabIndex=0;stage.addEventListener('keydown',e=>{if(e.target!==stage)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();let best=0,bd=-2;panels.forEach((el,i)=>{const d=Math.cos((i*360/posters.length+ang)*Math.PI/180);if(d>bd){bd=d;best=i}});openSpot(posters[best],panels[best])}if(e.key==='ArrowLeft'){ang+=360/posters.length;paint()}if(e.key==='ArrowRight'){ang-=360/posters.length;paint()}});
+let ringKey=d=>{ang-=d*360/posters.length;paint()};
+stage.tabIndex=0;stage.addEventListener('keydown',e=>{if(e.target!==stage)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();let best=0,bd=-2;panels.forEach((el,i)=>{const d=Math.cos((i*360/posters.length+ang)*Math.PI/180);if(d>bd){bd=d;best=i}});openSpot(posters[best],panels[best])}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();ringKey(e.key==='ArrowRight'?1:-1)}});
 stage.setAttribute('aria-label','Rotating 3D gallery of my 2026 projects. Drag to spin, click a poster to watch it. Keyboard: arrows to turn, Enter to open.');
 
 
@@ -938,6 +939,7 @@ onFront(frontI<0?0:frontI);
 const goTo=i=>{const n=posters.length;i=((i%n)+n)%n;const a=i*360/n;let t=-a;t+=Math.round((ang-t)/360)*360;hold=performance.now()+6000;spin=0;if(RM){ang=t;paint()}else snap=t};
 document.getElementById('rprev').onclick=()=>goTo(frontI-1);
 document.getElementById('rnext').onclick=()=>goTo(frontI+1);
+ringKey=d=>goTo(frontI+d);
 document.getElementById('nowGo').onclick=()=>openSpot(posters[frontI<0?0:frontI],panels[frontI<0?0:frontI]);
 
 /* original soundtrack, generated live, off by default */
