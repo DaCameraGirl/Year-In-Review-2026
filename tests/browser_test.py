@@ -293,6 +293,7 @@ def run(base):
 
         # family spotlight on hover, project list size
         page.locator("#frame").scroll_into_view_if_needed()
+        time.sleep(1.5)  # let the section finish sliding in so the card stays under the mouse
         page.hover(".who [data-fx='71']")
         time.sleep(0.9)
         check("hovering a name spotlights them with an intro", page.locator("#lens.on").count() == 1 and page.text_content("#l3 b") == "Cheetah"
