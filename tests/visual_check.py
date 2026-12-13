@@ -31,14 +31,14 @@ VIEWS = [
 # Finds visible elements that draw their own text, plus controls, in the current viewport,
 # and reports pairs whose boxes overlap by more than a few pixels.
 COLLIDE_JS = r"""
-() => {
+(root) => {
   const vis = el => { if (el.checkVisibility && !el.checkVisibility({contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true})) return false;
     const s = getComputedStyle(el); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity < .2) return false;
     for (let p = el; p; p = p.parentElement) { const ps = getComputedStyle(p); if (+ps.opacity < .2 || ps.visibility === 'hidden') return false } return true };
   const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
   const skip = el => el.closest('#intro,.ring,canvas,svg,.paw,.toast,[aria-hidden="true"],.skytip,.snd,.sndv,nav .scroll');
   const items = [];
-  for (const el of document.querySelectorAll('body *')) {
+  for (const el of document.querySelector(root || 'body').querySelectorAll('*')) {
     if (skip(el)) continue;
     const ctl = el.matches('button,a.btn,.chip,input');
     if (!ctl && !ownText(el)) continue;
@@ -91,19 +91,57 @@ SPOT_JS = r"""
 """
 
 
-def device(p, spec):
-    return p.devices[spec] if isinstance(spec, str) else spec
+# Each transition: the section, then the clicks that start it. The page is checked
+# several times while it animates, not only after it settles.
+TRANSITIONS = [
+    ("#expo", ["#ext1", "#ext2", "#ext3", "#ext4", "#ext5", "#exr"]),
+    ("#behind", ["#bbnext", "#bbnext", "#bbnext", "#bbtabs button:nth-child(2)", "#bbnext"]),
+    ("#family", ["hover:.who [data-fx]:nth-of-type(1)", "hover:.who [data-fx]:nth-of-type(2)", "hover:.who [data-fx]:nth-of-type(3)"]),
+    ("#highlight", ["#rlgo"]),
+]
+MOMENTS = [0.08, 0.25, 0.5, 0.9, 1.6]
 
 
-def run(base, shots):
+def device(p, spec, engine):
+    d = dict(p.devices[spec] if isinstance(spec, str) else spec)
+    if engine == "firefox":
+        d.pop("is_mobile", None)  # Firefox has no mobile emulation mode
+    return d
+
+
+def transitions(page):
+    found = []
+    for sec, steps in TRANSITIONS:
+        page.evaluate(f"document.querySelector('{sec}').scrollIntoView({{block:'start'}})")
+        time.sleep(1.2)
+        for s in steps:
+            loc = page.locator(s.split(":", 1)[1] if s.startswith("hover:") else s).first
+            if not loc.count():
+                continue
+            loc.scroll_into_view_if_needed()
+            (loc.hover if s.startswith("hover:") else loc.click)()
+            t0 = time.time()
+            for m in MOMENTS:
+                time.sleep(max(0, m - (time.time() - t0)))
+                for h in page.evaluate(COLLIDE_JS, sec):
+                    found.append(f"during {s} at {m}s: {h}")
+        if sec == "#highlight":  # the reel cuts between clips; watch a few cuts
+            for k in range(8):
+                time.sleep(1.0)
+                found += [f"reel at {k + 1}s: {h}" for h in page.evaluate(COLLIDE_JS, sec)]
+    return sorted(set(found))
+
+
+def run(base, shots, engine="chromium"):
     os.makedirs(shots, exist_ok=True)
     problems = 0
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="msedge")
+        browser = p.chromium.launch(channel="msedge") if engine == "chromium" else getattr(p, engine).launch()
         for vname, spec in VIEWS:
-            ctx = browser.new_context(**device(p, spec))
+            ctx = browser.new_context(**device(p, spec, engine))
             page = ctx.new_page()
-            page.goto(base + "?skipintro", wait_until="load")
+            page.goto(base + "?skipintro", wait_until="domcontentloaded", timeout=90000)
+            time.sleep(3)  # layout and fonts; waiting for every video to load can stall WebKit
             page.evaluate("document.documentElement.style.scrollBehavior='auto'")
             found = []
             # 1. walk the page and look for collisions once each screen settles
@@ -113,13 +151,15 @@ def run(base, shots):
             while y < height:
                 page.evaluate(f"scrollTo(0,{y})")
                 time.sleep(1.0)
-                hits = page.evaluate(COLLIDE_JS)
+                hits = page.evaluate(COLLIDE_JS, None)
                 if hits:
                     page.screenshot(path=f"{shots}/{vname}-{n:02d}.png")
                     found += [f"at y={y}: {h}" for h in hits]
                 y += int(vh * .8)
                 n += 1
-            # 2. every nav jump lands with its heading clear of the sticky nav
+            # 2. collisions while things animate
+            found += transitions(page)
+            # 3. every nav jump lands with its heading clear of the sticky nav
             links = page.eval_on_selector_all("nav .scroll a", "a => a.map(x => x.getAttribute('href'))")
             for href in links:
                 page.evaluate(f"document.querySelector('{href}').scrollIntoView()")
@@ -145,7 +185,7 @@ def run(base, shots):
                     page.screenshot(path=f"{shots}/{vname}-player-{sel.strip('.#[]=').replace(chr(39), '')[:12]}.png")
                 page.keyboard.press("Escape")
                 time.sleep(0.4)
-            print(f"{vname}: {len(found)} issue(s)")
+            print(f"{engine} {vname}: {len(found)} issue(s)", flush=True)
             for f in found:
                 print("   ", f)
             problems += len(found)
@@ -158,6 +198,8 @@ def run(base, shots):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--base")
+    ap.add_argument("--engine", default="chromium", choices=["chromium", "firefox", "webkit"])
+    ap.add_argument("--views", help="comma separated subset, like phone,desktop")
     ap.add_argument("--shots", default=os.path.join(os.environ.get("TEMP", "."), "yr26-visual"))
     a = ap.parse_args()
     srv = None
@@ -165,7 +207,9 @@ if __name__ == "__main__":
     if not base:
         srv, base = serve()
     try:
-        sys.exit(1 if run(base, a.shots) else 0)
+        if a.views:
+            VIEWS[:] = [v for v in VIEWS if v[0] in a.views.split(",")]
+        sys.exit(1 if run(base, a.shots, a.engine) else 0)
     finally:
         if srv:
             srv.shutdown()
