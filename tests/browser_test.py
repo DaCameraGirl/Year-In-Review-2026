@@ -218,6 +218,24 @@ def run(base):
         size = os.path.getsize(path)
         check("share card downloads as an image", dl.value.suggested_filename.endswith(".png") and size > 50000,
               f"{dl.value.suggested_filename} {size // 1024} KB")
+
+        # 10. keyboard: Enter on the Next button moves on, arrow keys spin the ring
+        page.evaluate("document.documentElement.style.scrollBehavior='auto'; scrollTo(0, 0)")
+        t0 = page.text_content("#nowT")
+        page.focus("#rnext")
+        page.keyboard.press("Enter")
+        for _ in range(30):
+            if page.text_content("#nowT") != t0:
+                break
+            time.sleep(0.1)
+        check("Enter on Next moves the carousel", page.text_content("#nowT") != t0 and page.locator("#spot").is_hidden(),
+              f"{t0} -> {page.text_content('#nowT')}")
+        page.focus("#stage")
+        a0 = ring_angle(page)
+        page.keyboard.press("ArrowRight")
+        time.sleep(0.6)
+        check("arrow key spins the carousel", abs(ring_angle(page) - a0) > 20, f"{a0:.0f} -> {ring_angle(page):.0f} deg")
+        check("page has one main landmark", page.locator("main").count() == 1)
         ctx.close()
         ctx = browser.new_context(reduced_motion="reduce", **phone)
         page = ctx.new_page()

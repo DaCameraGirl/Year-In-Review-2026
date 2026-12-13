@@ -35,7 +35,9 @@ Open `index.html` in a browser.
 
 ## Automated browser tests
 
-`tests/browser_test.py` drives the page in Microsoft Edge through Playwright, mostly as an emulated iPhone with real touch input. It checks the intro and Skip, carousel arrows and touch swipes, video playback for episodes, films and Primal clips, touch rotation of a 3D creature, the GitHub sky, the journey, the sound button, the finale counters, share card downloads, reduced motion, sideways scrolling on phones, and console errors.
+`tests/browser_test.py` drives the page in Microsoft Edge through Playwright, mostly as an emulated iPhone with real touch input. It checks the intro and Skip, carousel arrows and touch swipes, video playback for episodes, films and Primal clips, touch rotation of a 3D creature, the GitHub sky, the journey, the sound button, the finale counters, share card downloads, keyboard control of the carousel, reduced motion, sideways scrolling on phones, and console errors.
+
+The page also passes an axe-core accessibility audit (WCAG 2 A and AA plus best practices) with zero violations as of 2026-12-13.
 
 ```
 pip install playwright

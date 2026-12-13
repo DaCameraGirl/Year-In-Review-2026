@@ -388,6 +388,7 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <button class="snd" id="snd" aria-pressed="false" aria-label="Soundtrack is off. Turn on my original soundtrack"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><i aria-hidden="true">&#9834;</i><span id="sndl">Sound off</span></button>
 <nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#family">Studio</a><a href="#videos">Videos</a><a href="#films">Films</a><a href="#primal">Primal Kingdom</a><a href="#journey">Journey</a><a href="#timeline">Timeline</a><a href="#sky">Sky</a><a href="#stack">Stack</a><a href="#ai">AI crew</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
 
+<main id="main">
 <header class="band hero">
 <div class="wrap">
 <div>
@@ -395,7 +396,7 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <p class="lede">I'm Angela, the developer behind DaCameraGirl. This year I created 140 GitHub repos, went back to school for my master's and got straight A's, and spent 525 hours rating AI models. Here's how it went.</p>
 <div class="acts"><a class="btn pri" href="#wrapped">See my year</a><a class="btn" href="#videos">Watch the episodes</a></div>
 </div>
-<div class="stage" id="stage" role="img" aria-label="Rotating 3D gallery of my 2026 projects. Drag to spin.">
+<div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Rotating 3D gallery of my 2026 projects. Drag to spin, or use the arrow keys and Enter.">
 <div class="glow"></div>
 <div class="ring" id="ring"></div>
 <div class="now" id="now"><button class="nb" id="rprev" aria-label="Previous project">&#8249;</button><div class="nt"><small>Now showing</small><b id="nowT" aria-live="polite">RetroArcade</b></div><button class="btn pri" id="nowGo">Watch</button><button class="nb" id="rnext" aria-label="Next project">&#8250;</button></div>
@@ -475,7 +476,7 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <button class="pkc" data-v="rootfall" data-t="Rootfall" data-d="Unreal Engine 5.8 gameplay on the Rootfall island, with collision and contact checks."><img src="assets/pk/rootfall.webp" alt="" loading="lazy" width="800" height="450"><span class="pl" aria-hidden="true">&#9654;</span><b>Rootfall</b></button>
 <button class="pkc" data-v="guardian" data-t="A guardian appears" data-d="Unreal Engine 5.8 gameplay from the Rootfall chapter, with one of the island guardians."><img src="assets/pk/guardian.webp" alt="" loading="lazy" width="800" height="450"><span class="pl" aria-hidden="true">&#9654;</span><b>A guardian appears</b></button>
 </div>
-<div class="pkstills">
+<div class="pkstills" tabindex="0" role="region" aria-label="Primal Kingdom stills. Scroll sideways for more.">
 <img src="assets/pk/v9_three_quarter.webp" alt="Hero gorilla, three quarter view" loading="lazy">
 <img src="assets/pk/v9_face.webp" alt="Hero gorilla face" loading="lazy">
 <img src="assets/pk/v9_crimson_eyes.webp" alt="Crimson eyes close up" loading="lazy">
@@ -637,6 +638,7 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <button class="btn pri" id="totop">Spin back to the top</button>
 </div>
 </section>
+</main>
 
 <footer class="band">
 <div class="wrap">
@@ -812,7 +814,7 @@ function showSpot(title,desc,href,media,fromEl,wide){
 function closeSpot(){if(!spotOn)return;const back=spotFrom;const vid=spotM.querySelector('video');if(vid)vid.pause();spot.hidden=true;spotM.innerHTML='';spotOn=false;document.body.style.overflow='';(back&&back.focus?back:stage).focus({preventScroll:true})}
 spot.querySelector('.x').onclick=closeSpot;spot.querySelector('.bg').onclick=closeSpot;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSpot()});
-stage.tabIndex=0;stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();let best=0,bd=-2;panels.forEach((el,i)=>{const d=Math.cos((i*360/posters.length+ang)*Math.PI/180);if(d>bd){bd=d;best=i}});openSpot(posters[best],panels[best])}if(e.key==='ArrowLeft'){ang+=360/posters.length;paint()}if(e.key==='ArrowRight'){ang-=360/posters.length;paint()}});
+stage.tabIndex=0;stage.addEventListener('keydown',e=>{if(e.target!==stage)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();let best=0,bd=-2;panels.forEach((el,i)=>{const d=Math.cos((i*360/posters.length+ang)*Math.PI/180);if(d>bd){bd=d;best=i}});openSpot(posters[best],panels[best])}if(e.key==='ArrowLeft'){ang+=360/posters.length;paint()}if(e.key==='ArrowRight'){ang-=360/posters.length;paint()}});
 stage.setAttribute('aria-label','Rotating 3D gallery of my 2026 projects. Drag to spin, click a poster to watch it. Keyboard: arrows to turn, Enter to open.');
 
 
