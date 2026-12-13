@@ -35,7 +35,12 @@ def serve():
         def log_message(self, *a):
             pass
     handler = functools.partial(Quiet, directory=ROOT)
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 128  # the page opens many media requests at once
+
+        def handle_error(self, request, client_address):
+            pass  # browsers hang up on videos they no longer need
+    srv = Server(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_port}/"
 
@@ -93,7 +98,7 @@ def run(base):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base, wait_until="domcontentloaded")
         check("intro shows on first visit", page.locator("#intro").is_visible())
-        page.locator("#iskip").tap()
+        page.locator("#iskip").tap(force=True)
         page.wait_for_selector("#intro", state="detached", timeout=4000)
         check("skip removes the intro", page.locator("#intro").count() == 0)
         page.reload(wait_until="load")
@@ -195,10 +200,51 @@ def run(base):
         check("constellation lights up with its story", "Solitaire came first" in page.inner_text("#conscap")
               and page.get_attribute("#cons button[data-c='0']", "aria-pressed") == "true")
 
+        # 6b. documentary chapters: builder, exhibition, reel, behind the build
+        page.evaluate("document.documentElement.style.scrollBehavior='auto'")
+        for k in range(5):
+            page.locator(f"#chap li >> nth={k}").scroll_into_view_if_needed(); time.sleep(0.35)
+        time.sleep(1.2)
+        check("builder chapters wipe in", page.locator("#chap li.in").count() == 5, str(page.locator("#chap li.in").count()))
+        page.locator("#exst").scroll_into_view_if_needed(); time.sleep(1.5)
+        bb = page.locator("#exst").bounding_box()
+        swipe(page, bb["x"] + bb["width"] * .85, bb["y"] + bb["height"] * .3, bb["x"] + bb["width"] * .15, bb["y"] + bb["height"] * .3)
+        time.sleep(2.5)
+        check("swiping the exhibition opens the next room", page.text_content("#extx h3") == "RetroArcade Grand", page.text_content("#extx h3"))
+        ok = page.evaluate("(()=>{const v=document.querySelector('#exst .exm.cur video');return !!v&&!v.paused&&v.currentTime>0})()")
+        check("exhibition room footage plays", ok)
+        page.locator("#exnav button", has_text="Marisela").tap(); time.sleep(1.4)
+        check("Marisela's Market room links to the live app", (page.get_attribute("#extx a", "href") or "").endswith("/MariselasMarket/"))
+        page.locator("#rl").scroll_into_view_if_needed()
+        page.locator("#rlgo").tap(); time.sleep(2.5)
+        c1 = page.text_content("#rlcap b")
+        playing = page.evaluate("[...document.querySelectorAll('#rl video')].some(v=>!v.paused&&v.currentTime>0)")
+        time.sleep(3.8)
+        c2 = page.text_content("#rlcap b")
+        check("the reel plays and cuts between clips", playing and c1 != c2, f"{c1} -> {c2}")
+        page.locator("#rlpp").tap()
+        check("the reel pauses", page.get_attribute("#rlpp", "aria-label") == "Resume the reel")
+        page.locator("#bbtr").scroll_into_view_if_needed()
+        page.locator("#bbtr button[data-s='2']").tap(); time.sleep(2)
+        ok = page.evaluate("(()=>{const v=document.querySelector('#bbm video.on');return !!v&&!v.paused})()")
+        check("behind the build step plays its footage", ok and page.text_content("#bbt h3") == "Play")
+        page.locator("#bbtabs button", has_text="RetroArcade").tap(); time.sleep(0.8)
+        check("behind the build switches projects", page.text_content("#bbt h3") == "Solitaire")
+        page.locator("#cons").scroll_into_view_if_needed()
+        page.locator("#cdisc").tap(); time.sleep(1)
+        check("discover a project opens a star", page.locator("#skytip").is_visible(), page.inner_text("#skytip").split("\n")[0])
+        page.locator("#cons").scroll_into_view_if_needed()
+        page.locator("#ctour").tap(); time.sleep(0.5)
+        k1 = page.inner_text("#conscap"); time.sleep(4.8); k2 = page.inner_text("#conscap")
+        check("the constellation tour moves on by itself", page.get_attribute("#ctour", "aria-pressed") == "true" and k1 != k2)
+        page.locator("#ctour").tap()
+
         # 7. journey and sound
         page.locator("#jr li").last.scroll_into_view_if_needed()
         time.sleep(0.8)
         check("journey lights up as you scroll", page.locator("#jr li.lit").count() >= 8, str(page.locator("#jr li.lit").count()))
+        page.evaluate("document.getElementById('beastx').scrollIntoView({block:'center'})"); time.sleep(4.2)
+        check("the Beast powers up", "s4" in (page.get_attribute("#beastx", "class") or "") and page.text_content("#bst") == "Ready for the next chapter")
         check("the Beast milestone is dated Dec 9", "Unleashing the Beast: Building the Next Chapter" in page.inner_text("#jr li.beast")
               and page.text_content("#jr li.beast time") == "Dec 9")
         page.locator(".jt[data-f='primal-kingdom']").scroll_into_view_if_needed()
@@ -208,6 +254,8 @@ def run(base):
         close_spot(page)
         page.locator("#snd").tap()
         check("sound turns on with a tap", page.get_attribute("#snd", "aria-pressed") == "true")
+        page.locator("#vol").fill("30")
+        check("volume slider shows while sound is on", page.locator("#sndv").is_visible() and page.input_value("#vol") == "30")
         time.sleep(1)
         page.locator("#snd").tap()
         check("sound turns back off", page.get_attribute("#snd", "aria-pressed") == "false")
@@ -221,6 +269,7 @@ def run(base):
         time.sleep(2.4)
         dy = page.eval_on_selector("#odo .dg i", "e => getComputedStyle(e).transform")
         check("2026 rolls over to 2027", "odo" and page.locator("#odo.go").count() == 1 and dy != "none", dy)
+        check("2027 preview names what's next", page.text_content("#nu") in ["RetroArcade 3D", "Music Mash Lab, made at home", "Chase’s Haunt After Dark", "Year two of my master’s", "Everything built on the Beast"])
         page.locator("#credits").scroll_into_view_if_needed()
         y0 = page.eval_on_selector("#credits .roll", "e => e.getBoundingClientRect().top")
         time.sleep(1.5)
@@ -246,7 +295,8 @@ def run(base):
         page.locator("#frame").scroll_into_view_if_needed()
         page.hover(".who [data-fx='71']")
         time.sleep(0.9)
-        check("hovering a name spotlights them", page.locator("#lens.on").count() == 1 and page.inner_text("#lens b") == "Cheetah")
+        check("hovering a name spotlights them with an intro", page.locator("#lens.on").count() == 1 and page.text_content("#l3 b") == "Cheetah"
+              and "Guide" in page.text_content("#l3 small"))
         n = page.evaluate("document.querySelectorAll('#grid .pj').length")
         check("projects grid shows all projects", n == 71, f"{n} projects")
 

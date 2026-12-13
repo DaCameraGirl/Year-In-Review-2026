@@ -403,18 +403,7 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 .jt.wide{aspect-ratio:16/10;width:150px}
 .jr li.th:has(.jt.wide){padding-right:170px;min-height:120px}
 @media(max-width:560px){.jr li.th{padding-right:84px;min-height:150px}.jt{width:70px}.jt.wide{width:96px}.jr li.th:has(.jt.wide){padding-right:110px;min-height:90px}}
-.rig{display:flex;align-items:center;gap:22px;margin-top:22px}
-.rig svg{width:120px;height:auto;flex:none;filter:drop-shadow(0 0 0 #e3c88f00);transition:filter 1.2s ease}
-.rig .fan{transform-box:fill-box;transform-origin:center}
-.rig .led{fill:#3a4560;transition:fill .6s}
 .rig small{font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--dim);transition:color .8s}
-.jr li.beast.lit .rig svg{filter:drop-shadow(0 0 22px #e3c88f88)}
-.jr li.beast.lit .rig .led{fill:var(--gold)}
-.jr li.beast.lit .rig small{color:var(--gold)}
-.jr li.beast.lit .rig .fan{animation:fan 1.1s linear infinite}
-.jr li.beast.lit .rig .fan2{animation-duration:1.4s}
-.rig .glass{fill:#4a78ff00;transition:fill 1.4s}
-.jr li.beast.lit .rig .glass{fill:#4a78ff22}
 @keyframes fan{to{transform:rotate(360deg)}}
 .cons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;align-items:center}
 .cons>span{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-right:4px}
@@ -435,11 +424,181 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 .credits.in .roll{animation-play-state:running}
 .credits.in:hover .roll,.credits.in:focus-within .roll{animation-play-state:paused}
 @keyframes roll{from{transform:translateY(330px)}to{transform:translateY(-100%)}}
-.credits h4{font-family:Manrope,sans-serif;font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:30px 0 8px}
+.credits .ch{font-family:Manrope,sans-serif;font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:30px 0 8px}
 .credits p{margin:4px 0;font-size:18px;color:var(--silver)}
+.credits p.ch{margin:30px 0 8px;font-size:12px;color:var(--gold)}
 .credits p b{font-family:"Cormorant Garamond",serif;font-size:26px;color:#fff;margin-right:8px}
 .credits .cs{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold)}
-@media(prefers-reduced-motion:reduce){.ipres,.icount{animation:none;opacity:1}.lens,.lens b{transition:none}.credits{height:auto;-webkit-mask-image:none;mask-image:none}.credits .roll{animation:none}.odo .dg i{transition:none}.jr li.beast.lit .rig .fan{animation:none}.jt{transform:none}}
+@media(prefers-reduced-motion:reduce){.ipres,.icount{animation:none;opacity:1}.lens,.lens b{transition:none}.credits{height:auto;-webkit-mask-image:none;mask-image:none}.credits .roll{animation:none}.odo .dg i{transition:none}.beastx .fan{animation:none}.jt{transform:none}}
+
+/* round 4: documentary chapters */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+/* meet the builder */
+.builder{background:radial-gradient(ellipse 55% 70% at 18% 45%,#1c3a8f55,transparent 70%),var(--bg)}
+.bd{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,96px);align-items:center}
+.bport{position:relative;margin:0;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;border:1px solid #e3c88f99;box-shadow:0 50px 90px -40px #000,0 0 90px -30px #4a78ff88;max-width:460px;justify-self:center;width:100%}
+.bport img{width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate;transform-origin:50% 35%}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+.bport::after{content:"";position:absolute;inset:10px;border-radius:999px 999px 14px 14px;border:1px solid #e3c88f55;pointer-events:none}
+.bport figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;text-align:center;background:linear-gradient(0deg,#05080fee,transparent);font-weight:700;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.bname{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(76px,11vw,150px);line-height:.9}
+.roles{font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:13px;color:var(--silver);margin:18px 0 30px}
+.roles i{font-style:normal;color:var(--gold);margin:0 .5em}
+.chap{list-style:none;margin:0;padding:0}
+.chap li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-top:1px solid #e3c88f33;transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),opacity .8s}
+.js .chap li{clip-path:inset(0 100% 0 0);opacity:.3}
+.js .chap li.in{clip-path:inset(0 0 0 0);opacity:1}
+.chap b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(26px,3vw,38px);line-height:1.05;color:#fff}
+.chap b em{font-style:normal;color:var(--gold)}
+.chap span{color:var(--dim);font-size:16px}
+.bquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,3.4vw,42px);color:var(--gold);margin-top:26px}
+@media(max-width:800px){.bd{grid-template-columns:1fr}.bport{max-width:330px}}
+/* family lower third */
+.lens{background:radial-gradient(circle at var(--fx) var(--fy),transparent var(--fr),#e3c88f40 calc(var(--fr) + .5%),#05080fd9 calc(var(--fr) + 9%))}
+.lens b{display:none}
+.l3{position:absolute;left:18px;bottom:18px;z-index:2;pointer-events:none;padding:12px 18px 12px 16px;border-left:2px solid var(--gold);background:linear-gradient(90deg,#05080fe6,#05080f99 70%,transparent);opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.l3.on{opacity:1;transform:none}
+.l3 b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3.4vw,40px);line-height:1;color:#fff}
+.l3 small{display:block;margin-top:6px;font-weight:700;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+/* reel */
+.rl{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid #e3c88f66;background:#05080f;box-shadow:0 50px 90px -45px #000,0 0 80px -30px #4a78ff66;margin-top:30px}
+.rlbg{position:absolute;inset:-60px;background:#05080f center/cover no-repeat;filter:blur(30px) brightness(.4);transition:background-image .6s}
+.rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity .7s ease,transform 4.2s linear}
+.rl video.fit{object-fit:contain}
+.rl video.on{opacity:1;transform:scale(1)}
+.rl::before,.rl::after{content:"";position:absolute;left:0;right:0;height:6%;background:#000;z-index:2;pointer-events:none}
+.rl::before{top:0}.rl::after{bottom:0}
+.rlcap{position:absolute;left:5%;bottom:13%;z-index:3;pointer-events:none;border-left:2px solid var(--gold);padding:6px 0 6px 14px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rlcap.show{opacity:1;transform:none}
+.rlcap small{display:block;font-weight:700;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.rlcap b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(30px,4vw,54px);line-height:1;color:#fff;text-shadow:0 4px 20px #000}
+.rlbar{position:absolute;left:0;right:0;bottom:6%;height:2px;background:#ffffff1f;z-index:3}
+.rlbar i{display:block;height:100%;width:0;background:var(--champ);box-shadow:0 0 12px #e3c88f}
+.rlov{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#0a1020aa,#05080ff2 75%);transition:opacity .6s}
+.rlov[hidden]{display:none}
+.rlov h3{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,6vw,80px);line-height:1;margin-bottom:8px}
+.rlov p{color:var(--dim);margin-bottom:22px}
+.rlov .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rlpp{position:absolute;right:14px;bottom:calc(6% + 12px);z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid #e3c88f88;background:#05080fcc;color:var(--gold);font-size:15px;cursor:pointer}
+.rlpp[hidden]{display:none}
+@media(max-width:700px){.rl{aspect-ratio:4/5}.rl::before,.rl::after{height:4%}.rlbar{bottom:4%}.rlpp{bottom:calc(4% + 10px)}}
+/* exhibition */
+.expo{background:radial-gradient(ellipse 60% 60% at 80% 30%,#1c3a8f44,transparent 70%),var(--bg2)}
+.ex{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;margin-top:34px;align-items:stretch}
+.exnav{display:flex;flex-direction:column;gap:4px}
+.exnav button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr;align-items:baseline;padding:12px 14px;border-radius:12px;border-left:2px solid transparent;color:var(--dim);transition:background .4s,color .4s,border-color .4s}
+.exnav button i{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--gold2)}
+.exnav button b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;line-height:1.1}
+.exnav button[aria-selected="true"]{background:#e3c88f12;border-left-color:var(--gold);color:#fff}
+.exnav button[aria-selected="true"] i{color:var(--gold)}
+.exnav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.exst{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid #e3c88f66;background:#05080f;box-shadow:0 50px 90px -45px #000;touch-action:pan-y}
+.exm{position:absolute;inset:0;clip-path:circle(0% at var(--ox,50%) 55%);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.exm.in{clip-path:circle(150% at var(--ox,50%) 55%)}
+.exm>video,.exm>img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s ease-out}
+.exm.in>video,.exm.in>img{transform:scale(1)}
+.exst::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#05080ff2 0%,#05080fa6 34%,transparent 66%),linear-gradient(90deg,#05080fb3,transparent 60%)}
+.exsw{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 40%,#fff3d640 50%,transparent 60%);transform:translateX(-110%)}
+.exsw.go{animation:exsw 1.2s ease-in-out}
+@keyframes exsw{to{transform:translateX(110%)}}
+.extx{position:absolute;left:0;bottom:0;z-index:3;padding:clamp(20px,3.4vw,44px);max-width:640px}
+.extx>*{opacity:0;transform:translateY(16px);transition:opacity .6s calc(var(--d)*.1s + .35s),transform .7s calc(var(--d)*.1s + .35s) cubic-bezier(.2,.8,.2,1)}
+.extx.in>*{opacity:1;transform:none}
+.extx small{display:block;font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.extx h3{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,5.4vw,74px);line-height:.95;margin:8px 0 10px;color:#fff}
+.extx p{color:#d7dde7;font-size:clamp(15px,1.5vw,18px);max-width:34em}
+.extx .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.extx .tags span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--silver);border:1px solid #c9d1dc55;border-radius:99px;padding:5px 11px}
+.extx .acts{display:flex;flex-wrap:wrap;gap:10px}
+.exar{position:absolute;top:16px;z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid #e3c88f88;background:#05080fb3;color:var(--gold);font-size:22px;cursor:pointer}
+.exar.l{right:68px}.exar.r{right:16px}
+.brw{position:absolute;inset:7% 5% auto auto;width:52%;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px #000;border:1px solid #ffffff22;background:#f9f6ef;transform:rotate(-2deg)}
+.brw i{display:block;height:22px;background:#e9e4da;position:relative}
+.brw i::before{content:"";position:absolute;left:12px;top:8px;width:6px;height:6px;border-radius:50%;background:#bfb7a8;box-shadow:12px 0 #bfb7a8,24px 0 #bfb7a8}
+.brw img{display:block;width:100%;height:auto}
+.mktbg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#1d4d3f,#05080f 70%)}
+.mos{position:absolute;inset:-30%;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;transform:rotate(-9deg);animation:mos 40s linear infinite alternate;filter:brightness(.62) saturate(.9)}
+.mos img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid #e3c88f33}
+@keyframes mos{to{transform:rotate(-9deg) translateY(-14%)}}
+.orb{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 62% 42%,#1c3a8f,#05080f 62%)}
+.orb::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#c9d1dc0d 1px,transparent 1px),linear-gradient(90deg,#c9d1dc0d 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(circle at 62% 42%,#000,transparent 70%);-webkit-mask-image:radial-gradient(circle at 62% 42%,#000,transparent 70%)}
+.orb i{position:absolute;left:62%;top:42%;border-radius:50%;border:1px solid #e3c88f88;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(0);animation:orb 14s linear infinite}
+.orb i:nth-child(1){width:46%;aspect-ratio:1}
+.orb i:nth-child(2){width:34%;aspect-ratio:1;border-color:#7da2ffaa;animation-duration:10s;animation-direction:reverse}
+.orb i:nth-child(3){width:58%;aspect-ratio:1;border-color:#c9d1dc44;animation-duration:22s}
+@keyframes orb{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}}
+.orb b{position:absolute;left:62%;top:42%;transform:translate(-50%,-50%);font-family:"Cormorant Garamond",serif;font-size:clamp(70px,10vw,130px);font-weight:600;background:var(--champ);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px #e3c88f66)}
+@media(max-width:800px){.ex{grid-template-columns:1fr}.exnav{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:6px;order:2}.exnav::-webkit-scrollbar{display:none}.exnav button{flex:none;grid-template-columns:auto auto;gap:8px;border-left:0;border-bottom:2px solid transparent;border-radius:10px;padding:8px 12px}.exnav button[aria-selected="true"]{border-bottom-color:var(--gold)}.exnav button b{font-size:18px}.exst{aspect-ratio:4/5}.exst::after{background:linear-gradient(0deg,#05080f 0%,#05080fe0 42%,#05080f66 62%,transparent 80%)}.extx .tags{display:none}.extx h3{font-size:44px}.extx p{font-size:15px}.brw{inset:6% 6% auto auto;width:84%}.orb i,.orb b{left:50%;top:32%}.mos{grid-template-columns:repeat(4,1fr)}}
+/* behind the build */
+.behind{background:radial-gradient(ellipse 50% 60% at 15% 70%,#1c3a8f44,transparent 70%),var(--bg)}
+.bbtabs{display:flex;gap:8px;margin:24px 0 26px;flex-wrap:wrap}
+.bbtabs button{font:inherit;font-weight:700;font-size:15px;color:var(--silver);background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer}
+.bbtabs button[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.bbx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.bbm{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid #e3c88f66;background:#05080f;box-shadow:0 40px 80px -40px #000}
+.bbm>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .8s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.bbm>.on{opacity:1;transform:none}
+.bbm button.bbplay{all:unset;cursor:pointer;position:absolute;inset:auto 16px 16px auto;width:auto;height:auto;opacity:1;transform:none;z-index:2;padding:10px 16px;border-radius:99px;background:#05080fcc;border:1px solid #e3c88f88;color:var(--gold);font-weight:700;font-size:14px}
+.bbm button.bbplay[hidden]{display:none}
+.bbn{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family:"Cormorant Garamond",serif;font-size:clamp(70px,9vw,120px);line-height:.8;color:transparent;-webkit-text-stroke:1px #e3c88f}
+.bbt h3{font-size:clamp(32px,3.6vw,48px);margin:12px 0 6px}
+.bbt time{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.bbt p{color:var(--dim);font-size:17px;margin-top:10px;max-width:30em}
+.bbt>*{transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.bbt.sw>*{opacity:0;transform:translateY(10px)}
+.bbtr{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.bbtr::before,.bbtr::after{content:"";position:absolute;left:12.5%;right:12.5%;top:11px;height:2px;background:#c9d1dc22}
+.bbtr::after{background:var(--champ);right:auto;width:calc(75% * var(--bp,0));transition:width .9s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px #e3c88f99}
+.bbtr button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:8px;text-align:center;position:relative;z-index:1;font-size:13px;font-weight:700;color:var(--dim);padding:0 4px}
+.bbtr button::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--gold2);background:var(--bg);transition:background .5s,box-shadow .5s}
+.bbtr button[aria-current="step"]{color:#fff}
+.bbtr button.done::before,.bbtr button[aria-current="step"]::before{background:var(--gold);box-shadow:0 0 14px #e3c88f}
+.bbtr button:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.bbnext{margin-top:22px}
+@media(max-width:800px){.bbx{grid-template-columns:1fr}.bbtr button{font-size:11px}}
+/* the beast power-up */
+.beastx{position:relative;display:flex;align-items:center;gap:clamp(14px,3vw,30px);flex-wrap:wrap;margin-top:24px;padding:22px 0}
+.beastx::before{content:"";position:absolute;left:-40px;right:-20px;top:-30px;bottom:-30px;z-index:-1;background:radial-gradient(ellipse 50% 60% at 45% 50%,#4a78ff40,transparent 70%);opacity:0;transition:opacity 1.6s}
+.beastx.s3::before{opacity:1}
+.then{display:grid;justify-items:center;gap:6px;opacity:.6;transition:opacity 1.2s,filter 1.2s}
+.then svg{width:70px}
+.then small,.bstat small{font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--dim)}
+.beastx.s3 .then{opacity:.22;filter:grayscale(1) blur(.5px)}
+.barr{width:70px;height:2px;background:#c9d1dc22;position:relative;overflow:hidden}
+.barr i{position:absolute;inset:0;background:var(--champ);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.beastx.s1 .barr i{transform:scaleX(1)}
+.beastx .rig{position:relative;display:block;margin:0}
+.beastx .rig svg{width:clamp(110px,14vw,150px);height:auto;display:block;filter:drop-shadow(0 0 0 #e3c88f00);transition:filter 1.4s ease,transform 1.4s cubic-bezier(.2,.8,.2,1);transform:scale(.94)}
+.beastx.s3 .rig svg{filter:drop-shadow(0 0 26px #e3c88f99) drop-shadow(0 0 60px #4a78ff66);transform:scale(1)}
+.beastx .fan{transform-box:fill-box;transform-origin:center}
+.beastx .led{fill:#3a4560;transition:fill .3s}
+.beastx.s1 .led{fill:var(--gold)}
+.beastx .glass{fill:#4a78ff00;transition:fill 1.6s}
+.beastx.s3 .glass{fill:#4a78ff2e}
+.beastx.s2 .fan{animation:spinup 1.8s cubic-bezier(.5,0,1,1) forwards,fan .6s linear 1.8s infinite}
+.beastx.s2 .fan2{animation:spinup 2.1s cubic-bezier(.5,0,1,1) forwards,fan .75s linear 2.1s infinite}
+@keyframes spinup{to{transform:rotate(720deg)}}
+.shock{position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;margin:-60% 0 0 -60%;border-radius:50%;border:2px solid #e3c88f;opacity:0;pointer-events:none}
+.beastx.s3 .shock{animation:shock 1.4s ease-out}
+@keyframes shock{from{transform:scale(.3);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.bstat{display:grid;gap:10px;min-width:190px}
+.beastx.s4 .bstat small{color:var(--gold)}
+.bbar{height:3px;background:#c9d1dc22;border-radius:2px;overflow:hidden}
+.bbar i{display:block;height:100%;width:0;background:var(--champ);box-shadow:0 0 10px #e3c88f;transition:width 2.4s cubic-bezier(.4,0,.2,1)}
+.beastx.s2 .bbar i{width:68%}.beastx.s4 .bbar i{width:100%}
+/* finale preview */
+.nextup{margin:6px 0 26px;min-height:2.6em}
+.nextup small{display:block;font-weight:700;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--silver)}
+.nextup span{display:inline-block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,3.4vw,40px);color:var(--gold);transition:opacity .5s,transform .5s}
+.nextup span.out{opacity:0;transform:translateY(8px)}
+/* volume */
+.sndv{position:fixed;left:16px;bottom:70px;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid #e3c88f55;background:#0a1020e6;backdrop-filter:blur(8px)}
+.sndv[hidden]{display:none}
+.sndv label{font-size:12px;font-weight:700;color:var(--dim)}
+.sndv input{accent-color:#e3c88f;width:120px}
+@media(max-width:700px){.sndv{left:12px;bottom:68px}}
+@media(prefers-reduced-motion:reduce){.bport img,.mos,.orb i{animation:none}.js .chap li{clip-path:none;opacity:1}.exm{transition:none}.exm>video,.exm>img{transition:none;transform:none}.extx>*{transition:none}.rl video{transition:opacity .2s;transform:none}.beastx *{transition:none!important}.beastx.s2 .fan{animation:none}.beastx.s3 .shock{animation:none}.exsw.go{animation:none}}
 </style>
 </head>
 <body>
@@ -448,7 +607,8 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <p class="ititle"><span class="metal">2026</span><span class="gold">Built different.</span><i></i><small class="icount">140 repos. 24 films. One year.</small></p></div>
 <button class="btn iskip" id="iskip">Skip intro</button></div>
 <button class="snd" id="snd" aria-pressed="false" aria-label="Soundtrack is off. Turn on my original soundtrack"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><i aria-hidden="true">&#9834;</i><span id="sndl">Sound off</span></button>
-<nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#family">Studio</a><a href="#videos">Videos</a><a href="#films">Films</a><a href="#primal">Primal Kingdom</a><a href="#journey">Journey</a><a href="#timeline">Timeline</a><a href="#sky">Sky</a><a href="#stack">Stack</a><a href="#ai">AI crew</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
+<div class="sndv" id="sndv" hidden><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="70"></div>
+<nav><div class="wrap"><b>DaCameraGirl</b><div class="scroll"><a href="#wrapped">Wrapped</a><a href="#builder">Builder</a><a href="#family">Studio</a><a href="#highlight">Reel</a><a href="#expo">Exhibition</a><a href="#behind">Behind the build</a><a href="#videos">Videos</a><a href="#films">Films</a><a href="#primal">Primal Kingdom</a><a href="#journey">Journey</a><a href="#timeline">Timeline</a><a href="#sky">Sky</a><a href="#stack">Stack</a><a href="#ai">AI crew</a><a href="#school">School</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#next">Next</a></div></div></nav>
 
 <main id="main">
 <header class="band hero">
@@ -476,21 +636,90 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 </div>
 </section>
 
+<section class="band builder" id="builder">
+<div class="wrap">
+<div class="bd">
+<figure class="bport"><img src="assets/x/angela.webp" alt="Angela, smiling, from the studio family art, with Chloe the cat at the bottom of the frame" width="560" height="700" loading="lazy"><figcaption>DaCameraGirl</figcaption></figure>
+<div>
+<div class="rule"></div>
+<p class="eyebrow">Meet the builder</p>
+<h2 class="bname"><span class="metal">Angela</span></h2>
+<p class="roles">Builder<i>·</i>Student<i>·</i>Mom<i>·</i>Change maker</p>
+<ol class="chap" id="chap">
+<li><b>A <em>BS in Computer Science</em></b><span>Strayer University, 2024, with a 3.9 GPA.</span></li>
+<li><b>A master's in <em>Agentic AI Engineering</em></b><span>Started fall 2026. Two A's in my first term.</span></li>
+<li><b><em>525 hours</em> rating AI models</b><span>At Handshake AI, where my recap called me The Anchor.</span></li>
+<li><b><em>140 repos</em> in 21 languages</b><span>14 of them built in real 3D.</span></li>
+<li><b><em>24 films</em> and 20 episodes</b><span>Cut from real footage of my own apps and games.</span></li>
+</ol>
+<p class="bquote">Same girl. Bigger tomorrow.</p>
+</div>
+</div>
+</div>
+</section>
+
 <section class="band alt fam" id="family">
 <div class="wrap">
-<div class="frame" id="frame"><figure><img src="assets/family.webp?v=original-portrait" alt="Studio family art of Claude, Angela and Cheetah, with Chloe the calico cat in front" width="1254" height="1254" loading="lazy"><div class="lens" id="lens" aria-hidden="true"><b></b></div></figure></div>
+<div class="frame" id="frame"><figure><img src="assets/family.webp?v=original-portrait" alt="Studio family art of Claude, Angela and Cheetah, with Chloe the calico cat in front" width="1254" height="1254" loading="lazy"><div class="lens" id="lens" aria-hidden="true"><b></b></div><div class="l3" id="l3" aria-hidden="true"><b></b><small></small></div></figure></div>
 <div>
 <div class="rule"></div>
 <h2>The studio family</h2>
 <p class="sub">DaCameraGirl isn't just me. I built this year with a crew of AI collaborators, plus one cat who supervises.</p>
 <div class="who">
-<div tabindex="0" data-fx="49" data-fy="44" data-fr="17"><b>Angela</b><span>Builder, student, mom, and the one shipping it all.</span></div>
-<div tabindex="0" data-fx="71" data-fy="29" data-fr="21"><b>Cheetah</b><span>My ChatGPT collaborator and coding partner.</span></div>
-<div tabindex="0" data-fx="31" data-fy="25" data-fr="21"><b>Claude</b><span>Reasoning, architecture and long build sessions.</span></div>
-<div tabindex="0" data-fx="62" data-fy="74" data-fr="15"><b>Dex</b><span>My Codex coding agent, working right in my repos.</span></div>
-<button class="chloe" id="chloe" data-fx="38" data-fy="67" data-fr="14" aria-label="Chloe, CEO. Tap for a surprise"><b>Chloe</b><span>CEO, Chief Emotional Officer. Tap me.</span></button>
+<div tabindex="0" data-fx="49" data-fy="44" data-fr="17" data-role="Builder · Student · Mom · Change maker"><b>Angela</b><span>Builder, student, mom, and the one shipping it all.</span></div>
+<div tabindex="0" data-fx="71" data-fy="29" data-fr="21" data-role="Guide · Create · Teach · Empower"><b>Cheetah</b><span>My ChatGPT collaborator and coding partner.</span></div>
+<div tabindex="0" data-fx="31" data-fy="25" data-fr="21" data-role="Logic · Systems · Strategy · Build"><b>Claude</b><span>Reasoning, architecture and long build sessions.</span></div>
+<div tabindex="0" data-fx="62" data-fy="74" data-fr="15" data-role="Codex agent · Right in my repos"><b>Dex</b><span>My Codex coding agent, working right in my repos.</span></div>
+<button class="chloe" id="chloe" data-fx="38" data-fy="67" data-fr="14" data-role="CEO · Chief Emotional Officer" aria-label="Chloe, CEO. Tap for a surprise"><b>Chloe</b><span>CEO, Chief Emotional Officer. Tap me.</span></button>
 </div>
 <p class="hintf">Point at a name to find them in the portrait. Dex lives in the laptop.</p>
+</div>
+</div>
+</section>
+
+<section class="band reelb" id="highlight">
+<div class="wrap">
+<div class="rule"></div>
+<p class="eyebrow">The reel</p>
+<h2>My year in forty seconds</h2>
+<p class="sub">Every frame is real footage from my own games, apps and films.</p>
+<div class="rl" id="rl">
+<div class="rlbg" id="rlbg" aria-hidden="true"></div>
+<video class="rla" muted playsinline preload="none" aria-hidden="true"></video><video class="rlb" muted playsinline preload="none" aria-hidden="true"></video>
+<div class="rlcap" id="rlcap" aria-live="polite"><small></small><b></b></div>
+<div class="rlbar" aria-hidden="true"><i id="rlbar"></i></div>
+<button class="rlpp" id="rlpp" hidden aria-label="Pause the reel">&#10074;&#10074;</button>
+<div class="rlov" id="rlov"><div><h3><span class="metal">2026</span> <span class="gold">in motion</span></h3><p id="rlmsg">Muted footage. Add my soundtrack for the full effect.</p><div class="acts"><button class="btn pri" id="rlgo">&#9654; Play the reel</button><button class="btn" id="rlgs">Play with soundtrack</button></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="band alt expo" id="expo">
+<div class="wrap">
+<div class="rule"></div>
+<p class="eyebrow">The studio exhibition</p>
+<h2>Six rooms, six flagships</h2>
+<p class="sub">Step through the work I'm proudest of. Swipe, use the arrows, or pick a room.</p>
+<div class="ex" id="ex">
+<div class="exnav" id="exnav" role="tablist" aria-label="Exhibition rooms"></div>
+<div class="exst" id="exst" role="tabpanel" aria-live="polite"><div class="exsw" id="exsw"></div><div class="extx" id="extx"></div><button class="exar l" id="exl" aria-label="Previous room">&#8249;</button><button class="exar r" id="exr" aria-label="Next room">&#8250;</button></div>
+</div>
+</div>
+</section>
+
+<section class="band behind" id="behind">
+<div class="wrap">
+<div class="rule"></div>
+<p class="eyebrow">Behind the build</p>
+<h2>From an idea to something you can play</h2>
+<div class="bbtabs" id="bbtabs" role="tablist" aria-label="Choose a project"></div>
+<div class="bbx">
+<div class="bbm" id="bbm"></div>
+<div>
+<div class="bbt" id="bbt"></div>
+<ol class="bbtr" id="bbtr" aria-label="Build steps"></ol>
+<button class="btn bbnext" id="bbnext">Next step &#8594;</button>
+</div>
 </div>
 </div>
 </section>
@@ -567,7 +796,7 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <li><time>Fall term</time><h3>Two A's</h3><p>My first master's term ended with an A in both classes.</p></li>
 <li class="th"><time>Dec 7</time><h3>First film goes live</h3><p>My Primal Kingdom short was the first RepoRoulette Studio film published on TikTok.</p><button class="jt" data-f="primal-kingdom" aria-label="Watch the Primal Kingdom film"><img src="assets/f/primal-kingdom.webp" alt="" loading="lazy"></button></li>
 <li class="th"><time>Dec 8</time><h3>A playable Unreal build</h3><p>Primal Kingdom became a packaged Windows build with six islands.</p><button class="jt wide" data-pk="guardian" aria-label="Watch Primal Kingdom gameplay"><img src="assets/pk/guardian.webp" alt="" loading="lazy"></button></li>
-<li class="key beast"><time>Dec 9</time><h3>Unleashing the Beast: Building the Next Chapter</h3><p>I bought a dedicated gaming and AI development desktop. Everything above was built on limited hardware. Now the machine finally matches the work, and the next chapter gets built on it.</p><div class="rig" aria-hidden="true"><svg viewBox="0 0 120 170"><rect x="8" y="6" width="104" height="158" rx="10" fill="#0c1428" stroke="#c9d1dc" stroke-width="2"/><rect class="glass" x="18" y="16" width="84" height="138" rx="6" stroke="#c9d1dc55" stroke-width="1.5"/><g class="fan"><circle cx="60" cy="48" r="22" fill="none" stroke="#e3c88f" stroke-width="2"/><path d="M60 48 L60 30 M60 48 L76 56 M60 48 L44 56" stroke="#e3c88f" stroke-width="5" stroke-linecap="round"/></g><g class="fan fan2"><circle cx="60" cy="104" r="22" fill="none" stroke="#7da2ff" stroke-width="2"/><path d="M60 104 L60 86 M60 104 L76 112 M60 104 L44 112" stroke="#7da2ff" stroke-width="5" stroke-linecap="round"/></g><rect x="40" y="140" width="40" height="4" rx="2" fill="#c9d1dc55"/><circle class="led" cx="100" cy="150" r="3.5"/></svg><small>Power on</small></div></li>
+<li class="key beast"><time>Dec 9</time><h3>Unleashing the Beast: Building the Next Chapter</h3><p>I bought a dedicated gaming and AI development desktop. Everything above was built on limited hardware. Now the machine finally matches the work, and the next chapter gets built on it.</p><div class="beastx" id="beastx" aria-hidden="true"><div class="then"><svg viewBox="0 0 80 56"><rect x="10" y="4" width="60" height="38" rx="3" fill="none" stroke="#c9d1dc" stroke-width="2"/><path d="M2 48h76l-6 6H8z" fill="none" stroke="#c9d1dc" stroke-width="2"/></svg><small>Then</small></div><div class="barr"><i></i></div><div class="rig"><div class="shock"></div><svg viewBox="0 0 120 170"><rect x="8" y="6" width="104" height="158" rx="10" fill="#0c1428" stroke="#c9d1dc" stroke-width="2"/><rect class="glass" x="18" y="16" width="84" height="138" rx="6" stroke="#c9d1dc55" stroke-width="1.5"/><g class="fan"><circle cx="60" cy="48" r="22" fill="none" stroke="#e3c88f" stroke-width="2"/><path d="M60 48 L60 30 M60 48 L76 56 M60 48 L44 56" stroke="#e3c88f" stroke-width="5" stroke-linecap="round"/></g><g class="fan fan2"><circle cx="60" cy="104" r="22" fill="none" stroke="#7da2ff" stroke-width="2"/><path d="M60 104 L60 86 M60 104 L76 112 M60 104 L44 112" stroke="#7da2ff" stroke-width="5" stroke-linecap="round"/></g><rect x="40" y="140" width="40" height="4" rx="2" fill="#c9d1dc55"/><circle class="led" cx="100" cy="150" r="3.5"/></svg></div><div class="bstat"><small id="bst">Power on</small><div class="bbar"><i></i></div></div></div></li>
 </ol>
 </div>
 </section>
@@ -699,16 +928,17 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 <canvas id="spark" aria-hidden="true"></canvas>
 <div class="wrap">
 <div class="odo" id="odo" role="img" aria-label="2026 rolls over to 2027"><span>2</span><span>0</span><span>2</span><span class="dg"><i>6</i><i>7</i></span></div>
+<p class="nextup" id="nextup"><small>Next up in 2027</small><span id="nu">Built on the Beast</span></p>
 <h2 class="big2"><span class="metal">I didn't wait for the future.</span><br><span class="gold">I started building it.</span></h2>
 <div class="ach" id="ach"></div>
 <p class="sub">Thanks for spending 2026 with me. Same girl. Bigger tomorrow.</p>
 <div class="credits" id="credits"><div class="roll">
 <p class="cs">DaCameraGirl Software Studios</p><p>presents</p><p class="cs">2026, Built Different</p>
-<h4>Starring</h4><p><b>Angela</b>builder, student, mom, change maker</p><p><b>Cheetah</b>guide, create, teach, empower</p><p><b>Claude</b>logic, systems, strategy, build</p><p><b>Dex</b>my Codex agent, right in the repos</p><p><b>Chloe</b>Chief Emotional Officer</p>
-<h4>Filmed on location in</h4><p>140 GitHub repos</p>
-<h4>Featuring</h4><p>24 short films, 20 RepoRoulette episodes</p><p>and 14 repos built in real 3D</p>
-<h4>Original score</h4><p>Generated live in your browser</p>
-<h4>Coming in 2027</h4><p>Built on the Beast</p>
+<p class="ch">Starring</p><p><b>Angela</b>builder, student, mom, change maker</p><p><b>Cheetah</b>guide, create, teach, empower</p><p><b>Claude</b>logic, systems, strategy, build</p><p><b>Dex</b>my Codex agent, right in the repos</p><p><b>Chloe</b>Chief Emotional Officer</p>
+<p class="ch">Filmed on location in</p><p>140 GitHub repos</p>
+<p class="ch">Featuring</p><p>24 short films, 20 RepoRoulette episodes</p><p>and 14 repos built in real 3D</p>
+<p class="ch">Original score</p><p>Generated live in your browser</p>
+<p class="ch">Coming in 2027</p><p>Built on the Beast</p>
 </div></div>
 <button class="btn pri" id="totop">Spin back to the top</button>
 </div>
@@ -1017,7 +1247,7 @@ const fly=()=>{cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(
   for(const p of parts){if(p.l<=0)continue;n++;p.x+=p.vx;p.y+=p.vy;p.vx*=.982;p.vy=p.vy*.982+.045;p.l-=p.d;cx.globalAlpha=Math.max(0,p.l)*(p.tw?.5+.5*Math.random():1);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
   cx.globalAlpha=1;if(n)requestAnimationFrame(fly);else{alive=false;parts=[];cx.clearRect(0,0,W,H)}};
 const show=()=>{size();const fr=fin.getBoundingClientRect(),o=odo.getBoundingClientRect(),oy=o.top-fr.top+o.height/2;
-  setTimeout(()=>odo.classList.add('go'),350);
+  setTimeout(()=>{odo.classList.add('go');dispatchEvent(new Event('yr26:swell'))},350);
   [[.5,oy,190,1500],[.22,oy-60,120,1950],[.78,oy-80,120,2250],[.36,oy+40,100,2700],[.64,oy+10,110,3050],[.5,oy-120,160,3600]].forEach(([fx,fy,n,t])=>setTimeout(()=>pop(W*fx,Math.max(40,fy),W<600?Math.round(n*.6):n),t))};
 if(cr){if(RM||!('IntersectionObserver' in window))cr.classList.add('in');else{const ic=new IntersectionObserver(es=>{cr.classList.toggle('in',es[0].isIntersecting)},{threshold:.3});ic.observe(cr)}}
 if(RM||!('IntersectionObserver' in window)){odo.classList.add('go')}
@@ -1062,11 +1292,18 @@ const pad=(ch,t)=>ch.slice(0,4).forEach((m,k)=>['sine','triangle'].forEach((w,j)
 const bell=(m,t)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz(m+12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);o.connect(g);g.connect(bus);o.start(t);o.stop(t+2.7)};
 const sched=()=>{while(nextT<ac.currentTime+1.5){const ch=chords[ci%4];pad(ch,nextT);for(let b=0;b<8;b++)if(Math.random()<.5)bell(ch[1+Math.floor(Math.random()*4)],nextT+b+(Math.random()<.3?.5:0));nextT+=8;ci++}};
 const playing=()=>[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted);
-const level=()=>{if(!ac)return;const v=on?(playing()?.06:.5):0;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(v,ac.currentTime,.35)};
-const set=v=>{on=v;btn.setAttribute('aria-pressed',on);lab.textContent=on?'Sound on':'Sound off';btn.setAttribute('aria-label',on?'Soundtrack is on. Turn it off':'Soundtrack is off. Turn on my original soundtrack');
+let vol=.7;const sv=document.getElementById('sndv'),vi=document.getElementById('vol');
+const level=()=>{if(!ac)return;const v=on?(playing()?.06:.5*vol/.7):0;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(v,ac.currentTime,.35)};
+const set=v=>{on=v;if(sv)sv.hidden=!on;btn.setAttribute('aria-pressed',on);lab.textContent=on?'Sound on':'Sound off';btn.setAttribute('aria-label',on?'Soundtrack is on. Turn it off':'Soundtrack is off. Turn on my original soundtrack');
   if(on){if(!ac)build();ac.resume();if(nextT<ac.currentTime)nextT=ac.currentTime+.1;sched();clearInterval(timer);timer=setInterval(sched,600);level()}
   else if(ac){level();clearInterval(timer);timer=null;setTimeout(()=>{if(!on)ac.suspend()},1200)}};
 btn.onclick=()=>set(!on);
+if(vi)vi.addEventListener('input',()=>{vol=vi.value/100;vi.setAttribute('aria-valuetext',vi.value+' percent');level()});
+const swell=(root,big)=>{if(!on||!ac)return;const t=ac.currentTime+.05;[0,7,12,16,19].slice(0,big?5:3).forEach((iv,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=k%2?'triangle':'sine';o.frequency.value=hz(root+iv);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(big?.07:.05,t+1.2);g.gain.exponentialRampToValueAtTime(.0001,t+(big?5:3));o.connect(g);g.connect(bus);o.start(t);o.stop(t+(big?5.1:3.1))});
+  if(big)[74,78,81,86,90].forEach((m,k)=>bell(m-12,t+.9+k*.22))};
+addEventListener('yr26:swell',()=>swell(50,true));addEventListener('yr26:power',()=>swell(38,false));
+window.yr26snd={on:()=>on,set};
 ['play','pause','ended','volumechange'].forEach(t=>document.addEventListener(t,e=>{if(e.target.tagName==='VIDEO')level()},true));
 document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;document.hidden?ac.suspend():ac.resume()});
 })();
@@ -1091,7 +1328,7 @@ jr.style.setProperty('--p',0);upd();
 
 /* GitHub sky: the 140 repos from 2026 */
 (()=>{const cv=document.getElementById('skycv');if(!cv)return;
-const D=[["03-23",2,"Pre Flight Checklist","https://dacameragirl.github.io/Pre-Flight_Checklist/","TypeScript"],["03-30",0],["03-30",1,"Telemetry Flag Adapter","https://dacameragirl.github.io/telemetry-flag-adapter/","HTML"],["03-30",2,"Warehouse Caption Checker","https://dacameragirl.github.io/Warehouse-Caption-Checker/","TypeScript"],["04-04",2],["04-19",2,"AI Video Annotator","https://dacameragirl.github.io/AI-Video-Annotator/","TypeScript"],["04-21",1],["04-27",0,"Public Profile Finder","https://dacameragirl.github.io/Public-Profile-Finder/","JavaScript"],["04-28",2],["05-01",1,"Project101","https://dacameragirl.github.io/Project101/","HTML"],["05-01",1,"OpenClaw Interactive","https://dacameragirl.github.io/OpenClaw-Interactive/","HTML"],["05-01",0,"OpenClaw Academy","https://dacameragirl.github.io/OpenClaw-Academy/","JavaScript"],["05-02",1],["05-02",0,"my Job Assistant","https://dacameragirl.github.io/my-Job_Assistant/","JavaScript"],["05-02",3,"Time Tracker","https://dacameragirl.github.io/time-tracker/","Python"],["05-02",0],["05-03",1,"Sea Drifter","https://dacameragirl.github.io/sea-drifter/","HTML"],["05-03",0,"Jaxons Numbers Games","https://dacameragirl.github.io/Jaxons-Numbers-Games/","JavaScript"],["05-03",0,"Jaxons Number Genius Lab","https://dacameragirl.github.io/Jaxons-Number-Genius-Lab/","JavaScript"],["05-05",0,"Warehouse Annotator","https://dacameragirl.github.io/Warehouse-Annotator/","JavaScript"],["05-07",0],["05-07",0,"Selection Improvement Experts","https://dacameragirl.github.io/selection-improvement-experts/","JavaScript"],["05-12",2,"Vibe Coding Platform","https://vibe-coding-platform-seven-murex-42.vercel.app","TypeScript"],["05-15",1,"Compass Ultra","https://www.compassultra.com","HTML"],["05-17",1,"Quality Trainer","https://dacameragirl.github.io/image-quality-eval-trainer-pages/","HTML"],["05-20",1,"Jaxons Potty Time","https://dacameragirl.github.io/Jaxons_Potty_Time/","HTML"],["05-20",0,"Math Bingo","https://dacameragirl.github.io/Jaxons_Potty_Time_2/","JavaScript"],["05-21",0,"Compass Ultra AI Dev Ops","https://dacameragirl.github.io/Compass-Ultra-AI-Dev-Ops/","JavaScript"],["05-24",2,"Andys Woodworks","https://dacameragirl.github.io/andys-woodworks/","TypeScript"],["05-24",2,"Agent Platform","https://github.com/DaCameraGirl/agent-platform","TypeScript"],["05-24",0,"Gatekeeper","https://dacameragirl.github.io/gatekeeper/","JavaScript"],["05-27",0,"RoseOps Studio","https://dacameragirl.github.io/RoseOps-Studio/","JavaScript"],["05-27",0,"Payload Revealer","https://dacameragirl.github.io/payload-revealer/","JavaScript"],["05-28",0,"Game Engine Lab","https://dacameragirl.github.io/game-engine-lab/","JavaScript"],["05-28",0,"Pixelforge","https://dacameragirl.github.io/pixelforge/","JavaScript"],["05-30",0,"FroggerForge","https://dacameragirl.github.io/FroggerForge/","JavaScript"],["05-30",0],["05-30",0],["05-30",0],["05-30",0],["06-03",4,"Haunt City Halloween Heat","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","GDScript"],["06-03",0,"Floating Panda Dream","https://dacameragirl.github.io/floating-panda-dream/","JavaScript"],["06-04",1,"Spectrum","https://dacameragirl.github.io/Spectrum/","HTML"],["06-04",0,"Pride Game Jam 2026","https://dacameragirl.github.io/pride-game-jam-2026/","JavaScript"],["06-05",1,"Sporelight","https://dacameragirl.github.io/Sporelight/","HTML"],["06-05",0,"OpenClaw Experts","https://dacameragirl.github.io/OpenClaw-Experts/","JavaScript"],["06-06",1,"Launchpad","https://dacameragirl.github.io/launchpad/","HTML"],["06-06",3,"Quantum Command 52","https://dacameragirl.github.io/quantum-command-52/","Python"],["06-07",4],["06-08",4,"Shawns Pressure Washing","https://dacameragirl.github.io/shawns-pressure-washing/","CSS"],["06-08",0,"LostLittleGirl","https://dacameragirl.github.io/LostLittleGirl/","JavaScript"],["06-08",1,"Jaxons Rhyming Clock","https://github.com/DaCameraGirl/Jaxons-Rhyming-Clock","HTML"],["06-08",0],["06-10",3,"Compass Ultra Web Intel","https://compass-ultra-web-intel.streamlit.app/","Python"],["06-10",3,"Angel Gates","https://dacameragirl.github.io/angel-gates/proposal.html","Python"],["06-11",0,"Chloe On A Pedastal","https://dacameragirl.github.io/Chloe_On_A_Pedastal/","JavaScript"],["06-12",4,"License Zapper","https://dacameragirl.github.io/license-zapper/","Shell"],["06-12",3,"Ai Eval Job Radar","https://dacameragirl.github.io/ai-eval-job-radar/","Python"],["06-14",4],["06-15",1,"dacameragirl.github.io","https://github.com/DaCameraGirl/dacameragirl.github.io","HTML"],["06-16",3,"Dicom Forge","https://dacameragirl.github.io/dicom-forge/","Python"],["06-16",3,"Slicer Forge","https://dacameragirl.github.io/slicer-forge/","Python"],["06-17",2,"Bettin2Win","https://dacameragirl.github.io/Bettin2Win/","TypeScript"],["06-18",2,"Hydra Evaluator App","https://github.com/DaCameraGirl/hydra-evaluator-app","TypeScript"],["06-19",1],["06-19",0,"Vibecut Studio","https://dacameragirl.github.io/vibecut-studio/","JavaScript"],["06-21",2,"Lighthouse","https://lighthouse-8b66.onrender.com","TypeScript"],["06-21",2,"Libre Design Workspace","https://dacameragirl.github.io/libre-design-workspace/","TypeScript"],["06-21",1,"Links","https://dacameragirl.github.io/links/","HTML"],["06-22",3,"IAI RESEARCH GENIE","https://github.com/DaCameraGirl/IAI_RESEARCH_GENIE","Python"],["06-23",4],["06-24",4],["06-24",0,"Latent Observatory","https://dacameragirl.github.io/latent-observatory/","JavaScript"],["06-24",3,"Vaultline","https://dacameragirl.github.io/Vaultline/","Python"],["06-25",2,"Voltline","https://github.com/DaCameraGirl/voltline","TypeScript"],["06-26",0,"Solar Planets","https://dacameragirl.github.io/solar-planets/","JavaScript"],["06-27",4],["06-29",1],["06-29",1,"Work Hours Tracker","https://dacameragirl.github.io/work-hours-tracker/","HTML"],["06-30",1,"Chases Parody GTA Haunt","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","HTML"],["07-01",2,"Exif Lens","https://dacameragirl.github.io/exif-lens/","TypeScript"],["07-02",3,"Reveal Suite","https://dacameragirl.github.io/reveal-suite/","Python"],["07-04",1],["07-04",0,"Chases Halloween Heat Realism","https://dacameragirl.github.io/Chases_Halloween_Heat_Realism/","JavaScript"],["07-04",2,"Photo To Glb Auto","https://dacameragirl.github.io/photo-to-glb-auto/","TypeScript"],["07-05",1,"Folly Beach Flow","https://dacameragirl.github.io/Folly-Beach-Flow/","HTML"],["07-06",4],["07-06",2,"GLB FACTORY","https://dacameragirl.github.io/GLB_FACTORY/","TypeScript"],["07-07",4,"Solitaire","https://dacameragirl.github.io/Solitaire/","CSS"],["07-07",1,"The Atelier","https://dacameragirl.github.io/The-Atelier/","HTML"],["07-07",2,"Worldcraft","https://dacameragirl.github.io/Worldcraft/","TypeScript"],["07-09",4],["07-09",0,"THE UPSIDE DOWN ANGEL","https://github.com/DaCameraGirl/THE_UPSIDE_DOWN_ANGEL","JavaScript"],["07-10",1],["07-14",1,"Whoop Quest","https://dacameragirl.github.io/whoop-quest/","HTML"],["07-18",1,"Openclaw Saturday Repo","https://dacameragirl.github.io/openclaw-saturday-repo/","HTML"],["07-22",1,"Mobile Mechanics","https://github.com/DaCameraGirl/mobile-mechanics","HTML"],["07-24",4,"DeckFlowWeb","https://dacameragirl.github.io/DeckFlowWeb/","Jupyter Notebook"],["08-01",0],["08-08",3],["08-12",1,"Pie Charts","https://github.com/DaCameraGirl/pie-charts","HTML"],["08-17",4],["08-18",1,"Ocean Slots","https://dacameragirl.github.io/ocean-slots/","HTML"],["08-20",1,"CrabbyPuzzle","https://dacameragirl.github.io/CrabbyPuzzle/","HTML"],["08-21",2,"Passport Solitaire","https://dacameragirl.github.io/passport-solitaire/","TypeScript"],["08-21",4],["08-21",0,"RetroArcade","https://dacameragirl.github.io/RetroArcade/","JavaScript"],["08-21",3],["08-21",4,"All In 1 Arcade","https://github.com/DaCameraGirl/All_In_1_Arcade",""],["08-22",2],["08-22",1,"Passport Solitaire World Tour","https://dacameragirl.github.io/passport-solitaire-world-tour/","HTML"],["08-24",4],["08-28",2],["08-29",4,"Holdem Arcade","https://github.com/DaCameraGirl/holdem-arcade",""],["08-29",0,"Texas Holdem Arcade","https://dacameragirl.github.io/texas-holdem-arcade/","JavaScript"],["09-01",0],["09-05",4,"Magic Music Maker Showcase","music-mash-lab.onrender.com",""],["09-06",0],["09-09",4,"PredictaOps Pro Showcase","https://github.com/DaCameraGirl/PredictaOps-Pro-Showcase",""],["09-14",4,"Spades Online Showcase","https://spades-online.onrender.com",""],["09-15",3],["09-20",3],["09-25",0,"DaCameraGirl Showcase","https://dacameragirl-showcase.vercel.app","JavaScript"],["10-14",4],["10-30",3],["11-03",1],["11-15",2],["11-16",1],["11-27",0],["11-27",3],["11-28",1,"Chases Parody GTA Haunt After Dark Preview","https://github.com/DaCameraGirl/Chases_Parody_GTA_Haunt_After_Dark_Preview","HTML"],["11-28",3,"Cheetahcloud Smoke Test","https://github.com/DaCameraGirl/cheetahcloud-smoke-test","Python"],["11-28",0,"RetroArcade 3D Preview","https://github.com/DaCameraGirl/RetroArcade-3D-Preview","JavaScript"],["11-28",3],["11-29",3],["11-30",4],["12-05",2,"SharkToothFinder","https://github.com/DaCameraGirl/SharkToothFinder","TypeScript"],["12-05",0],["12-06",1],["12-11",0,"MariselasMarket","https://dacameragirl.github.io/MariselasMarket/","JavaScript"]];
+const D=[["03-23",2,"Pre Flight Checklist","https://dacameragirl.github.io/Pre-Flight_Checklist/","TypeScript"],["03-30",0],["03-30",1,"Telemetry Flag Adapter","https://dacameragirl.github.io/telemetry-flag-adapter/","HTML"],["03-30",2,"Warehouse Caption Checker","https://dacameragirl.github.io/Warehouse-Caption-Checker/","TypeScript"],["04-04",2],["04-19",2,"AI Video Annotator","https://dacameragirl.github.io/AI-Video-Annotator/","TypeScript"],["04-21",1],["04-27",0,"Public Profile Finder","https://dacameragirl.github.io/Public-Profile-Finder/","JavaScript"],["04-28",2],["05-01",1,"Project101","https://dacameragirl.github.io/Project101/","HTML"],["05-01",1,"OpenClaw Interactive","https://dacameragirl.github.io/OpenClaw-Interactive/","HTML"],["05-01",0,"OpenClaw Academy","https://dacameragirl.github.io/OpenClaw-Academy/","JavaScript"],["05-02",1],["05-02",0,"my Job Assistant","https://dacameragirl.github.io/my-Job_Assistant/","JavaScript"],["05-02",3,"Time Tracker","https://dacameragirl.github.io/time-tracker/","Python"],["05-02",0],["05-03",1,"Sea Drifter","https://dacameragirl.github.io/sea-drifter/","HTML"],["05-03",0,"Jaxons Numbers Games","https://dacameragirl.github.io/Jaxons-Numbers-Games/","JavaScript"],["05-03",0,"Jaxons Number Genius Lab","https://dacameragirl.github.io/Jaxons-Number-Genius-Lab/","JavaScript"],["05-05",0,"Warehouse Annotator","https://dacameragirl.github.io/Warehouse-Annotator/","JavaScript"],["05-07",0],["05-07",0,"Selection Improvement Experts","https://dacameragirl.github.io/selection-improvement-experts/","JavaScript"],["05-12",2,"Vibe Coding Platform","https://vibe-coding-platform-seven-murex-42.vercel.app","TypeScript"],["05-15",1,"Compass Ultra","https://www.compassultra.com","HTML"],["05-17",1,"Quality Trainer","https://github.com/DaCameraGirl/Quality_Trainer","HTML"],["05-20",1,"Jaxons Potty Time","https://dacameragirl.github.io/Jaxons_Potty_Time/","HTML"],["05-20",0,"Math Bingo","https://dacameragirl.github.io/math-bingo/","JavaScript"],["05-21",0,"Compass Ultra AI Dev Ops","https://dacameragirl.github.io/Compass-Ultra-AI-Dev-Ops/","JavaScript"],["05-24",2,"Andys Woodworks","https://dacameragirl.github.io/andys-woodworks/","TypeScript"],["05-24",2,"Agent Platform","https://github.com/DaCameraGirl/agent-platform","TypeScript"],["05-24",0,"Gatekeeper","https://dacameragirl.github.io/gatekeeper/","JavaScript"],["05-27",0,"RoseOps Studio","https://dacameragirl.github.io/RoseOps-Studio/","JavaScript"],["05-27",0,"Payload Revealer","https://dacameragirl.github.io/payload-revealer/","JavaScript"],["05-28",0,"Game Engine Lab","https://dacameragirl.github.io/game-engine-lab/","JavaScript"],["05-28",0,"Pixelforge","https://dacameragirl.github.io/pixelforge/","JavaScript"],["05-30",0,"FroggerForge","https://dacameragirl.github.io/FroggerForge/","JavaScript"],["05-30",0],["05-30",0],["05-30",0],["05-30",0],["06-03",4,"Haunt City Halloween Heat","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","GDScript"],["06-03",0,"Floating Panda Dream","https://dacameragirl.github.io/floating-panda-dream/","JavaScript"],["06-04",1,"Spectrum","https://dacameragirl.github.io/Spectrum/","HTML"],["06-04",0,"Pride Game Jam 2026","https://dacameragirl.github.io/pride-game-jam-2026/","JavaScript"],["06-05",1,"Sporelight","https://dacameragirl.github.io/Sporelight/","HTML"],["06-05",0,"OpenClaw Experts","https://dacameragirl.github.io/OpenClaw-Experts/","JavaScript"],["06-06",1,"Launchpad","https://dacameragirl.github.io/launchpad/","HTML"],["06-06",3,"Quantum Command 52","https://dacameragirl.github.io/quantum-command-52/","Python"],["06-07",4],["06-08",4,"Shawns Pressure Washing","https://dacameragirl.github.io/shawns-pressure-washing/","CSS"],["06-08",0,"LostLittleGirl","https://dacameragirl.github.io/LostLittleGirl/","JavaScript"],["06-08",1,"Jaxons Rhyming Clock","https://github.com/DaCameraGirl/Jaxons-Rhyming-Clock","HTML"],["06-08",0],["06-10",3,"Compass Ultra Web Intel","https://github.com/DaCameraGirl/Compass-Ultra-Web-Intel","Python"],["06-10",3,"Angel Gates","https://dacameragirl.github.io/angel-gates/proposal.html","Python"],["06-11",0,"Chloe On A Pedastal","https://dacameragirl.github.io/Chloe_On_A_Pedastal/","JavaScript"],["06-12",4,"License Zapper","https://dacameragirl.github.io/license-zapper/","Shell"],["06-12",3,"Ai Eval Job Radar","https://dacameragirl.github.io/ai-eval-job-radar/","Python"],["06-14",4],["06-15",1,"dacameragirl.github.io","https://github.com/DaCameraGirl/dacameragirl.github.io","HTML"],["06-16",3,"Dicom Forge","https://dacameragirl.github.io/dicom-forge/","Python"],["06-16",3,"Slicer Forge","https://dacameragirl.github.io/slicer-forge/","Python"],["06-17",2,"Bettin2Win","https://dacameragirl.github.io/Bettin2Win/","TypeScript"],["06-18",2,"Hydra Evaluator App","https://github.com/DaCameraGirl/hydra-evaluator-app","TypeScript"],["06-19",1],["06-19",0,"Vibecut Studio","https://dacameragirl.github.io/vibecut-studio/","JavaScript"],["06-21",2,"Lighthouse","https://lighthouse-8b66.onrender.com","TypeScript"],["06-21",2,"Libre Design Workspace","https://dacameragirl.github.io/libre-design-workspace/","TypeScript"],["06-21",1,"Links","https://dacameragirl.github.io/links/","HTML"],["06-22",3,"IAI RESEARCH GENIE","https://github.com/DaCameraGirl/IAI_RESEARCH_GENIE","Python"],["06-23",4],["06-24",4],["06-24",0,"Latent Observatory","https://dacameragirl.github.io/latent-observatory/","JavaScript"],["06-24",3,"Vaultline","https://dacameragirl.github.io/Vaultline/","Python"],["06-25",2,"Voltline","https://github.com/DaCameraGirl/voltline","TypeScript"],["06-26",0,"Solar Planets","https://dacameragirl.github.io/solar-planets/","JavaScript"],["06-27",4],["06-29",1],["06-29",1,"Work Hours Tracker","https://dacameragirl.github.io/work-hours-tracker/","HTML"],["06-30",1,"Chases Parody GTA Haunt","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","HTML"],["07-01",2,"Exif Lens","https://dacameragirl.github.io/exif-lens/","TypeScript"],["07-02",3,"Reveal Suite","https://dacameragirl.github.io/reveal-suite/","Python"],["07-04",1],["07-04",0,"Chases Halloween Heat Realism","https://dacameragirl.github.io/Chases_Halloween_Heat_Realism/","JavaScript"],["07-04",2,"Photo To Glb Auto","https://dacameragirl.github.io/photo-to-glb-auto/","TypeScript"],["07-05",1,"Folly Beach Flow","https://dacameragirl.github.io/Folly-Beach-Flow/","HTML"],["07-06",4],["07-06",2,"GLB FACTORY","https://dacameragirl.github.io/GLB_FACTORY/","TypeScript"],["07-07",4,"Solitaire","https://dacameragirl.github.io/Solitaire/","CSS"],["07-07",1,"The Atelier","https://dacameragirl.github.io/The-Atelier/","HTML"],["07-07",2,"Worldcraft","https://dacameragirl.github.io/Worldcraft/","TypeScript"],["07-09",4],["07-09",0,"THE UPSIDE DOWN ANGEL","https://github.com/DaCameraGirl/THE_UPSIDE_DOWN_ANGEL","JavaScript"],["07-10",1],["07-14",1,"Whoop Quest","https://dacameragirl.github.io/whoop-quest/","HTML"],["07-18",1,"Openclaw Saturday Repo","https://dacameragirl.github.io/openclaw-saturday-repo/","HTML"],["07-22",1,"Mobile Mechanics","https://github.com/DaCameraGirl/mobile-mechanics","HTML"],["07-24",4,"DeckFlowWeb","https://dacameragirl.github.io/DeckFlowWeb/","Jupyter Notebook"],["08-01",0],["08-08",3],["08-12",1,"Pie Charts","https://github.com/DaCameraGirl/pie-charts","HTML"],["08-17",4],["08-18",1,"Ocean Slots","https://dacameragirl.github.io/ocean-slots/","HTML"],["08-20",1,"CrabbyPuzzle","https://dacameragirl.github.io/CrabbyPuzzle/","HTML"],["08-21",2,"Passport Solitaire","https://dacameragirl.github.io/passport-solitaire/","TypeScript"],["08-21",4],["08-21",0,"RetroArcade","https://dacameragirl.github.io/RetroArcade/","JavaScript"],["08-21",3],["08-21",4,"All In 1 Arcade","https://github.com/DaCameraGirl/All_In_1_Arcade",""],["08-22",2],["08-22",1,"Passport Solitaire World Tour","https://dacameragirl.github.io/passport-solitaire-world-tour/","HTML"],["08-24",4],["08-28",2],["08-29",4,"Holdem Arcade","https://github.com/DaCameraGirl/holdem-arcade",""],["08-29",0,"Texas Holdem Arcade","https://dacameragirl.github.io/texas-holdem-arcade/","JavaScript"],["09-01",0],["09-05",4,"Magic Music Maker Showcase","music-mash-lab.onrender.com",""],["09-06",0],["09-09",4,"PredictaOps Pro Showcase","https://github.com/DaCameraGirl/PredictaOps-Pro-Showcase",""],["09-14",4,"Spades Online Showcase","https://spades-online.onrender.com",""],["09-15",3],["09-20",3],["09-25",0,"DaCameraGirl Showcase","https://dacameragirl-showcase.vercel.app","JavaScript"],["10-14",4],["10-30",3],["11-03",1],["11-15",2],["11-16",1],["11-27",0],["11-27",3],["11-28",1,"Chases Parody GTA Haunt After Dark Preview","https://github.com/DaCameraGirl/Chases_Parody_GTA_Haunt_After_Dark_Preview","HTML"],["11-28",3,"Cheetahcloud Smoke Test","https://github.com/DaCameraGirl/cheetahcloud-smoke-test","Python"],["11-28",0,"RetroArcade 3D Preview","https://github.com/DaCameraGirl/RetroArcade-3D-Preview","JavaScript"],["11-28",3],["11-29",3],["11-30",4],["12-05",2,"SharkToothFinder","https://github.com/DaCameraGirl/SharkToothFinder","TypeScript"],["12-05",0],["12-06",1],["12-11",0,"MariselasMarket","https://dacameragirl.github.io/MariselasMarket/","JavaScript"]];
 const box=document.getElementById('skyc'),tip=document.getElementById('skytip'),cx=cv.getContext('2d');
 const LC=[GOLD,SIL,SKY,ROSE,'#8fa0bd'],LN=['JavaScript','HTML','TypeScript','Python','Other languages'];
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1115,6 +1352,7 @@ const draw=now=>{cx.clearRect(0,0,W,H);const tw=calm?0:(now-t0)/1000;
   cx.lineWidth=1;let last=null,lm=null;
   stars.forEach(s=>{const m=D[s.id][0].slice(0,2);if(last&&lm===m){cx.strokeStyle='#e3c88f26';cx.beginPath();cx.moveTo(last.x,last.y);cx.lineTo(s.x,s.y);cx.stroke()}last=s;lm=m});
   drawCons(now);drawShoot(now);
+  if(ripple&&now>0){const e=(now-ripple.t)/1600;if(e<1){cx.globalAlpha=1-e;cx.strokeStyle='#e3c88f';cx.lineWidth=2;[0,.3].forEach(o=>{const ee=Math.max(0,e-o);cx.beginPath();cx.arc(ripple.s.x,ripple.s.y,6+ee*46,0,6.283);cx.stroke()});cx.lineWidth=1;cx.globalAlpha=1}}
   stars.forEach((s,i)=>{const a=calm?1:.72+.28*Math.sin(tw*s.sp*2+s.ph);const r=s.pv?1.7:2.7;
     cx.globalAlpha=a;if(s.pv){cx.strokeStyle='#c9d1dcaa';cx.beginPath();cx.arc(s.x,s.y,r,0,6.283);cx.stroke()}
     else{cx.fillStyle=s.c;cx.shadowColor=s.c;cx.shadowBlur=calm?0:8;cx.beginPath();cx.arc(s.x,s.y,r,0,6.283);cx.fill();cx.shadowBlur=0}
@@ -1132,16 +1370,30 @@ const CONS=[['The Arcade',[88,104,108,110,106,132],'Solitaire came first. It gre
   ['Medical imaging',[60,61],'DICOM Forge and Slicer Forge for safe medical image pipelines.']];
 let con=-1,conT=0;const consEl=document.getElementById('cons'),cap=document.getElementById('conscap'),capDef=cap?cap.innerHTML:'';
 if(consEl){consEl.insertAdjacentHTML('beforeend',CONS.map((c,i)=>`<button data-c="${i}" aria-pressed="false">${c[0]}</button>`).join(''));
-  consEl.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const i=+b.dataset.c;con=con===i?-1:i;conT=performance.now();
-    consEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.c===con)));
-    cap.innerHTML=con<0?capDef:`<b>${CONS[con][0]}.</b> ${CONS[con][2]}`;show(-1);if(calm||!vis){const st=performance.now(),an=n=>{draw(n);if(n-st<1300)requestAnimationFrame(an)};requestAnimationFrame(an)}})}
+  consEl.insertAdjacentHTML('beforeend','<button class="ctour" id="ctour" aria-pressed="false">&#9654; Take the tour</button><button id="cdisc">&#10022; Discover a project</button>');
+  consEl.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;stopTour();selCon(+b.dataset.c===con?-1:+b.dataset.c)});
+  document.getElementById('ctour').addEventListener('click',()=>{touring?stopTour():startTour()});
+  document.getElementById('cdisc').addEventListener('click',()=>{stopTour();discover()})}
 const sOf=id=>stars.find(s=>s.id===id);
+let touring=null,ripple=null,skyRaf=0,seen=true;const tb=()=>document.getElementById('ctour');
+const selCon=i=>{con=i;conT=performance.now();consEl.querySelectorAll('button[data-c]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.c===con)));
+  cap.innerHTML=con<0?capDef:`<b>${CONS[con][0]}.</b> ${CONS[con][2]}`;show(-1);kick()};
+const stopTour=()=>{if(!touring)return;clearInterval(touring);touring=null;const b=tb();if(b){b.setAttribute('aria-pressed','false');b.innerHTML='&#9654; Take the tour'}};
+const startTour=()=>{let k=con<0?0:(con+1)%CONS.length;selCon(k);touring=setInterval(()=>{k=(k+1)%CONS.length;selCon(k)},4600);const b=tb();b.setAttribute('aria-pressed','true');b.innerHTML='&#10074;&#10074; Stop the tour'};
+const discover=()=>{const named=stars.map((s,i)=>i).filter(i=>!stars[i].pv);let i=named[Math.floor(Math.random()*named.length)];if(i===sel)i=named[(named.indexOf(i)+1)%named.length];
+  selCon(-1);show(i);ripple={s:stars[i],t:performance.now()};kick();
+  const r=cv.getBoundingClientRect(),y=r.top+stars[i].y;if(y<80||y>innerHeight-120)scrollTo({top:scrollY+y-innerHeight/2,behavior:RM?'auto':'smooth'})};
+const kick=()=>{if(!skyRaf)skyRaf=requestAnimationFrame(tick2)};
+const tick2=now=>{skyRaf=0;const busy=con>=0||(ripple&&now-ripple.t<1600);if(!busy||!seen)return;if(calm||!vis)draw(now);skyRaf=requestAnimationFrame(tick2)};
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)kick();else stopTour()}).observe(box);
 let shoot=null,nextShoot=performance.now()+4000;
 const drawCons=now=>{CONS.forEach((c,i)=>{const pts=c[1].map(sOf).filter(Boolean);if(pts.length<2)return;const on=i===con;
   const q=on&&now>0?Math.min(1,(now-conT)/1100):1;cx.strokeStyle=on?'#e3c88f':'#e3c88f';cx.globalAlpha=on?.95:(con<0?.22:.07);cx.lineWidth=on?1.8:1;
   cx.setLineDash(on?[]:[3,5]);cx.beginPath();cx.moveTo(pts[0].x,pts[0].y);const segs=pts.length-1,upto=q*segs;
   for(let k=1;k<=segs;k++){const a=pts[k-1],b=pts[k];if(k<=upto)cx.lineTo(b.x,b.y);else{const f=upto-(k-1);if(f>0)cx.lineTo(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f);break}}
   cx.stroke();cx.setLineDash([]);
+  if(on&&q>=1&&now>0&&!RM){const L=[];let tot=0;for(let k=1;k<pts.length;k++){const d=Math.hypot(pts[k].x-pts[k-1].x,pts[k].y-pts[k-1].y);L.push(d);tot+=d}
+    let f=((now-conT-1100)/2400%1)*tot;for(let k=0;k<L.length;k++){if(f<=L[k]){const a=pts[k],b=pts[k+1],u=f/L[k];cx.globalAlpha=1;cx.fillStyle='#fff3d6';cx.shadowColor='#e3c88f';cx.shadowBlur=14;cx.beginPath();cx.arc(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u,3.2,0,6.283);cx.fill();cx.shadowBlur=0;break}f-=L[k]}}
   if(on){pts.forEach(s=>{cx.globalAlpha=1;cx.strokeStyle='#e3c88f';cx.beginPath();cx.arc(s.x,s.y,5.5,0,6.283);cx.stroke()});
     const top=pts.reduce((m,s)=>s.y<m.y?s:m,pts[0]);cx.globalAlpha=q;cx.fillStyle='#f3dfae';cx.font='italic 600 20px "Cormorant Garamond", serif';cx.textAlign='center';
     cx.fillText(c[0],Math.max(70,Math.min(W-70,top.x)),Math.max(22,top.y-14))}});cx.globalAlpha=1;cx.lineWidth=1};
@@ -1160,7 +1412,7 @@ cv.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){
   else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();show(Math.max(0,sel<0?0:sel-1))}
   else if(e.key==='Enter'&&sel>=0&&D[stars[sel].id][3])open(D[stars[sel].id][3],'_blank','noopener')
   else if(e.key==='Escape')show(-1)});
-document.addEventListener('click',e=>{if(!box.contains(e.target))show(-1)});
+document.addEventListener('click',e=>{if(!box.contains(e.target)&&!e.target.closest('#cons'))show(-1)});
 new ResizeObserver(()=>{lay();if(sel>=0)show(sel)}).observe(box);
 if(!calm&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(loop)}else vis=v}).observe(box);
 })();
@@ -1198,7 +1450,7 @@ host.addEventListener('click',async e=>{const b=e.target.closest('button[data-i]
 /* opening: the year's 140 repos gather into a ring of light */
 (()=>{const el=document.getElementById('intro'),cv=document.getElementById('icv');if(!el||!el.isConnected||!cv)return;
 const cx=cv.getContext('2d'),N=140,t0=performance.now();let W,H;
-const size=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=el.clientWidth;H=el.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
+const size=()=>{const dpr=Math.min(1.5,devicePixelRatio||1);W=el.clientWidth;H=el.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
 let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const P=Array.from({length:N},(_,k)=>{const a=rnd()*6.283,d=.75+rnd()*.5;return{a,d,k,del:.2+(k%28)*.07+rnd()*.3,c:rnd()<.18?'#e3c88f':rnd()<.12?'#7da2ff':'#dfe5ee',r:.8+rnd()*1.4}});
 const ease=q=>1-Math.pow(1-q,3);
@@ -1217,9 +1469,10 @@ requestAnimationFrame(fr);
 /* studio family: a spotlight finds each person in the portrait */
 (()=>{const lens=document.getElementById('lens'),fr=document.getElementById('frame');if(!lens||!fr)return;
 const who=[...document.querySelectorAll('.who [data-fx]')],lab=lens.querySelector('b');let user=false,tour=null;
-const aim=c=>{who.forEach(w=>w.classList.toggle('on',w===c));if(!c){lens.classList.remove('on');return}
+const aim=c=>{who.forEach(w=>w.classList.toggle('on',w===c));if(!c){lens.classList.remove('on');document.getElementById('l3').classList.remove('on');return}
   lens.style.setProperty('--fx',c.dataset.fx+'%');lens.style.setProperty('--fy',c.dataset.fy+'%');lens.style.setProperty('--fr',c.dataset.fr+'%');
-  lab.textContent=c.querySelector('b').textContent;lens.classList.add('on')};
+  lab.textContent=c.querySelector('b').textContent;lens.classList.add('on');
+  const l3=document.getElementById('l3');l3.classList.remove('on');void l3.offsetWidth;l3.querySelector('b').textContent=lab.textContent;l3.querySelector('small').textContent=c.dataset.role||'';l3.classList.add('on')};
 const stopTour=()=>{user=true;if(tour){clearTimeout(tour);tour=null}};
 who.forEach(c=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){stopTour();aim(c)}});
   c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')aim(null)});
@@ -1238,6 +1491,136 @@ jr.addEventListener('click',e=>{const b=e.target.closest('.jt');if(!b)return;
   if(b.dataset.k)openSpot(b.dataset.k,b);
   else if(b.dataset.f){const f=films.find(x=>x[0]===b.dataset.f);if(f)showSpot(f[2],f[1]+'. '+f[3],'',`<video src="assets/f/${f[0]}.mp4" poster="assets/f/${f[0]}.webp" playsinline controls></video>`,b)}
   else if(b.dataset.pk){const s=document.querySelector(`.pkc[data-v="${b.dataset.pk}"],.pkmain[data-v="${b.dataset.pk}"]`);if(s)showSpot(s.dataset.t,s.dataset.d,'',`<video src="assets/pk/${b.dataset.pk}.mp4" poster="assets/pk/${b.dataset.pk}.webp" playsinline controls muted loop></video>`,b,true)}});
+})();
+
+
+/* meet the builder: chapter lines wipe in */
+(()=>{const lis=[...document.querySelectorAll('#chap li')];if(!lis.length)return;
+if(RM||!('IntersectionObserver' in window)){lis.forEach(l=>l.classList.add('in'));return}
+const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();lis.forEach((l,i)=>setTimeout(()=>l.classList.add('in'),200+i*260))},{threshold:.25});
+io.observe(document.getElementById('chap'));setTimeout(()=>lis.forEach(l=>l.classList.add('in')),25000);
+})();
+
+/* the reel: real footage, cut live in the browser */
+(()=>{const rl=document.getElementById('rl');if(!rl)return;
+const CL=[['pk','rootfall',1,3.4,'Primal Kingdom','Unreal Engine 5.8'],['x','grand',1.5,3.4,'RetroArcade Grand','Walk it in your browser'],['v','floating-panda',6,3,'Floating Panda Dream','RepoRoulette Studio'],
+ ['f','signal-harbor',7,3,'Signal Harbor','Short film'],['pk','guardian',2,3.2,'Primal Kingdom','A guardian appears'],['v','spectrum',5,3,'Spectrum','Pride game jam'],['v','glb-factory',7,3,'GLB Factory','Images into 3D'],
+ ['v','latent',5,3,'Latent Observatory','RepoRoulette Studio'],['f','compass-release',7,3,'Compass Ultra','Short film'],['v','pixelforge',7,3,'PixelForge','RepoRoulette Studio'],['pk','crimson',1,3.4,'Primal Kingdom','Crimson eyes'],['v','chloe',6,3.2,'Chloe on a Pedestal','The CEO herself']];
+const src=c=>`assets/${c[0]}/${c[1]}.mp4`,post=c=>c[0]==='v'?`assets/p/${c[1]}.webp`:`assets/${c[0]}/${c[1]}.webp`;
+const V=[rl.querySelector('.rla'),rl.querySelector('.rlb')],bg=document.getElementById('rlbg'),cap=document.getElementById('rlcap'),bar=document.getElementById('rlbar'),ov=document.getElementById('rlov'),pp=document.getElementById('rlpp');
+const TOT=CL.reduce((a,c)=>a+c[3],0);let i=-1,tmr=0,segEnd=0,remain=0,state='idle',auto=false,done=0,raf=0;
+const load=(el,c)=>{el.classList.toggle('fit',c[0]==='v'||c[0]==='f');el.poster=post(c);el.src=src(c);el.preload='auto';el.addEventListener('loadedmetadata',()=>{try{el.currentTime=c[2]}catch(e){}},{once:true});el.load()};
+const prog=()=>{raf=0;if(state!=='play')return;const into=done+Math.min(CL[i][3],CL[i][3]-(segEnd-performance.now())/1000);bar.style.width=Math.min(100,into/TOT*100)+'%';raf=requestAnimationFrame(prog)};
+const step=()=>{if(i>=0)done+=CL[i][3];i++;if(i>=CL.length)return end();const c=CL[i],el=V[i%2],other=V[(i+1)%2];
+  let went=false;const go=()=>{if(went||state!=='play')return;went=true;el.play().catch(()=>{});el.classList.add('on');other.classList.remove('on');setTimeout(()=>{other.pause();if(i+1<CL.length)load(other,CL[i+1])},750);
+    bg.style.backgroundImage=`url(${post(c)})`;cap.classList.remove('show');setTimeout(()=>{cap.querySelector('small').textContent=c[5];cap.querySelector('b').textContent=c[4];cap.classList.add('show')},250);
+    segEnd=performance.now()+c[3]*1000;tmr=setTimeout(step,c[3]*1000);if(!raf)raf=requestAnimationFrame(prog)};
+  if(el.readyState>=3)go();else{el.addEventListener('canplay',go,{once:true});setTimeout(go,3500)}};
+const start=()=>{state='play';i=-1;done=0;ov.hidden=true;pp.hidden=false;pp.innerHTML='&#10074;&#10074;';pp.setAttribute('aria-label','Pause the reel');V.forEach(v=>v.classList.remove('on'));load(V[0],CL[0]);step()};
+const pause=()=>{if(state!=='play')return;state='pause';clearTimeout(tmr);remain=Math.max(200,segEnd-performance.now());V[i%2].pause();pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Resume the reel')};
+const resume=()=>{if(state!=='pause')return;state='play';V[i%2].play().catch(()=>{});segEnd=performance.now()+remain;tmr=setTimeout(step,remain);pp.innerHTML='&#10074;&#10074;';pp.setAttribute('aria-label','Pause the reel');if(!raf)raf=requestAnimationFrame(prog)};
+const end=()=>{state='idle';V.forEach(v=>{v.pause();v.classList.remove('on')});cap.classList.remove('show');bar.style.width='100%';pp.hidden=true;
+  ov.querySelector('h3').innerHTML='<span class="metal">2026.</span> <span class="gold">Built different.</span>';document.getElementById('rlmsg').textContent='That was my year in motion.';document.getElementById('rlgo').innerHTML='&#8635; Watch again';ov.hidden=false};
+document.getElementById('rlgo').onclick=start;
+document.getElementById('rlgs').onclick=()=>{if(window.yr26snd&&!window.yr26snd.on())document.getElementById('snd').click();start()};
+pp.onclick=()=>state==='play'?pause():resume();
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(!v&&state==='play'){auto=true;pause()}else if(v&&auto&&state==='pause'){auto=false;resume()}},{threshold:.25}).observe(rl);
+})();
+
+/* studio exhibition */
+(()=>{const nav=document.getElementById('exnav'),st=document.getElementById('exst'),tx=document.getElementById('extx'),sw=document.getElementById('exsw');if(!nav)return;
+const EX=[
+ {t:'Primal Kingdom',era:'Blender to Unreal',line:'A silverback hero for my dream game. Modeled in Blender, playable in Unreal Engine 5.8.',tags:['Blender 5.1','Unreal Engine 5.8','Six islands'],m:['video','assets/pk/rootfall.mp4','assets/pk/rootfall.webp'],a:[['Watch the film','film:primal-kingdom',1],['Behind the build','build:0']]},
+ {t:'RetroArcade Grand',era:'Started as solitaire',line:'A walkable 3D resort with a 30 cabinet arcade and a sports pavilion.',tags:['30 cabinets','Sports pavilion','Plays in the browser'],m:['video','assets/x/grand.mp4','assets/x/grand.webp'],a:[['Walk the resort','https://dacameragirl.github.io/RetroArcade/',1],['Behind the build','build:1']]},
+ {t:'CheetahLab',era:'Private build',line:'A private AI coding and chat workstation that I control.',tags:['Private','Real and running'],m:['orb','CL'],a:[['Meet the AI crew','go:#ai']]},
+ {t:'CheetahCloud',era:'Private build',line:'My self-hosted command center for apps and agents.',tags:['Self-hosted','Private','Real and running'],m:['orb','CC'],a:[['Meet the AI crew','go:#ai']]},
+ {t:'Marisela’s Market',era:'Live now',line:'Family meal planning, pantry aware grocery lists and price comparison.',tags:['Meal plans','Pantry aware','Live app'],m:['market'],a:[['Open the app','https://dacameragirl.github.io/MariselasMarket/',1]]},
+ {t:'RepoRoulette Studio',era:'My own show',line:'I pick a repo, film it, and cut it into a short episode. Twenty episodes and twenty four films so far.',tags:['20 episodes','24 films','Real footage'],m:['mosaic'],a:[['Watch the episodes','go:#videos',1],['See the films','go:#films']]}];
+const RN=['I','II','III','IV','V','VI'];let cur=-1,seen=false;
+nav.innerHTML=EX.map((e,i)=>`<button role="tab" id="ext${i}" aria-selected="false" aria-controls="exst" tabindex="-1"><i>${RN[i]}</i><b>${e.t}</b></button>`).join('');
+const tabs=[...nav.children];
+const media=e=>{const m=e.m;if(m[0]==='video')return `<video src="${m[1]}" poster="${m[2]}" muted loop playsinline preload="none" aria-hidden="true"></video>`;
+  if(m[0]==='orb')return `<div class="orb" aria-hidden="true"><i></i><i></i><i></i><b>${m[1]}</b></div>`;
+  if(m[0]==='market')return `<div class="mktbg"></div><div class="brw"><i></i><img src="assets/x/market.webp" alt="The Marisela’s Market home page" loading="lazy"></div>`;
+  return `<div class="mos" aria-hidden="true">${vids.concat(vids).slice(0,30).map(v=>`<img src="assets/p/${v[0]}.webp" alt="" loading="lazy">`).join('')}</div>`};
+const playIt=()=>{st.querySelectorAll('.exm video').forEach(v=>{const live=v.parentElement.classList.contains('cur');if(live&&seen)v.play().catch(()=>{});else v.pause()})};
+const show=(i,dir)=>{i=(i+EX.length)%EX.length;if(i===cur)return;const e=EX[i];
+  tabs.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1});st.setAttribute('aria-labelledby','ext'+i);
+  const L=document.createElement('div');L.className='exm cur';L.style.setProperty('--ox',dir<0?'0%':dir>0?'100%':'50%');L.innerHTML=media(e);
+  st.querySelectorAll('.exm').forEach(o=>o.classList.remove('cur'));st.insertBefore(L,sw);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('in')));
+  setTimeout(()=>st.querySelectorAll('.exm:not(.cur)').forEach(o=>{o.querySelectorAll('video').forEach(v=>v.pause());o.remove()}),1200);
+  sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go');
+  tx.classList.remove('in');
+  tx.innerHTML=`<small style="--d:0">${RN[i]}  ·  ${e.era}</small><h3 style="--d:1">${e.t}</h3><p style="--d:2">${e.line}</p><div class="tags" style="--d:3">${e.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts" style="--d:4">${e.a.map(a=>/^https?:/.test(a[1])?`<a class="btn${a[2]?' pri':''}" href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`:`<button class="btn${a[2]?' pri':''}" data-a="${a[1]}">${a[0]}</button>`).join('')}</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>tx.classList.add('in')));
+  cur=i;playIt()};
+nav.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b){const k=tabs.indexOf(b);show(k,k>cur?1:-1)}});
+nav.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();show(cur+k,k);tabs[cur].focus()});
+document.getElementById('exl').onclick=()=>show(cur-1,-1);document.getElementById('exr').onclick=()=>show(cur+1,1);
+let sx=null;st.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;sx=e.clientX});
+st.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>45)show(cur+(d<0?1:-1),d<0?1:-1)});
+tx.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const [k,v]=b.dataset.a.split(':');
+  if(k==='film'){const f=films.find(x=>x[0]===v);if(f)showSpot(f[2],f[1]+'. '+f[3],'',`<video src="assets/f/${f[0]}.mp4" poster="assets/f/${f[0]}.webp" playsinline controls></video>`,b)}
+  else if(k==='build'){window.dispatchEvent(new CustomEvent('yr26:build',{detail:+v}));document.getElementById('behind').scrollIntoView({behavior:RM?'auto':'smooth'})}
+  else if(k==='go')document.querySelector(v).scrollIntoView({behavior:RM?'auto':'smooth'})});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;playIt()},{threshold:.3}).observe(st);else seen=true;
+show(0,0);
+})();
+
+/* behind the build */
+(()=>{const tabsEl=document.getElementById('bbtabs'),m=document.getElementById('bbm'),t=document.getElementById('bbt'),tr=document.getElementById('bbtr'),nx=document.getElementById('bbnext');if(!tabsEl)return;
+const P=[{n:'Primal Kingdom',s:[
+  ['The idea','','A silverback hero for my dream game, with eyes that change right in front of you.',['img','assets/pk/v9_face.webp','The gorilla hero’s face, rendered in Blender']],
+  ['Sculpt','','Modeled in Blender 5.1, right down to the fur.',['img','assets/pk/v9_fur_closeup.webp','Close up of the gorilla’s fur in Blender']],
+  ['Play','','Brought into Unreal Engine 5.8 as a third person action adventure.',['video','assets/pk/guardian.mp4','assets/pk/guardian.webp']],
+  ['Ship','Dec 7 and Dec 8','My first published film on December 7, then a packaged Windows build with six islands on December 8.',['img','assets/f/primal-kingdom.webp','Poster for the Primal Kingdom film','film:primal-kingdom']]]},
+ {n:'RetroArcade Grand',s:[
+  ['Solitaire','Jul 7','Classic Klondike with drag and drop, deck styles and challenge missions.',['img','assets/p/solitaire.webp','My Solitaire game']],
+  ['An arcade','Aug 21','Passport Solitaire and RetroArcade went up the same day.',['img','assets/p/retroarcade.webp','The first RetroArcade']],
+  ['Into 3D','Nov 28','RetroArcade 3D went up as a walkable preview.',['img','assets/x/grand.webp','Walking the 3D arcade floor']],
+  ['The resort','Today','RetroArcade Grand, a walkable 3D resort with a 30 cabinet arcade and a sports pavilion.',['video','assets/x/grand.mp4','assets/x/grand.webp']]]}];
+let pi=0,si=0;
+tabsEl.innerHTML=P.map((p,i)=>`<button role="tab" aria-selected="${i===0}" data-p="${i}">${p.n}</button>`).join('');
+const render=(anim)=>{const p=P[pi],s=p.s[si],md=s[3];
+  tabsEl.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',String(i===pi)));
+  tr.innerHTML=p.s.map((x,k)=>`<li><button class="${k<si?'done':''}" ${k===si?'aria-current="step"':''} data-s="${k}" aria-label="Step ${k+1} of 4: ${x[0]}">${x[0]}</button></li>`).join('');
+  tr.style.setProperty('--bp',si/3);
+  m.querySelectorAll('video').forEach(v=>v.pause());
+  const el=document.createElement(md[0]==='video'?'video':'img');
+  if(md[0]==='video'){el.src=md[1];el.poster=md[2];el.muted=true;el.loop=true;el.playsInline=true;el.setAttribute('aria-hidden','true')}else{el.src=md[1];el.alt=md[2]}
+  m.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('on');if(el.tagName==='VIDEO')el.play().catch(()=>{})}));
+  [...m.children].filter(c=>c!==el&&!c.classList.contains('bbplay')).forEach(c=>{c.classList.remove('on');setTimeout(()=>c.remove(),900)});
+  let pb=m.querySelector('.bbplay');if(!pb){pb=document.createElement('button');pb.className='bbplay';m.appendChild(pb)}
+  pb.hidden=!md[3];if(md[3]){pb.textContent='▶ Watch the film';pb.dataset.a=md[3]}m.appendChild(pb);
+  const fill=()=>{t.innerHTML=`<div class="bbn" aria-hidden="true">0${si+1}</div><time>${s[1]||p.n}</time><h3>${s[0]}</h3><p>${s[2]}</p>`;t.classList.remove('sw')};
+  if(anim&&!RM){t.classList.add('sw');setTimeout(fill,260)}else fill();
+  nx.innerHTML=si<3?'Next step &#8594;':'Start over &#8635;'};
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;pi=+b.dataset.p;si=0;render(true)});
+tr.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;si=+b.dataset.s;render(true)});
+nx.onclick=()=>{si=(si+1)%4;render(true)};
+m.addEventListener('click',e=>{const b=e.target.closest('.bbplay');if(!b||b.hidden)return;const f=films.find(x=>'film:'+x[0]===b.dataset.a);if(f)showSpot(f[2],f[1]+'. '+f[3],'',`<video src="assets/f/${f[0]}.mp4" poster="assets/f/${f[0]}.webp" playsinline controls></video>`,b)});
+addEventListener('yr26:build',e=>{pi=e.detail;si=0;render(true)});
+render(false);
+})();
+
+/* the beast: power-up sequence */
+(()=>{const bx=document.getElementById('beastx'),st=document.getElementById('bst');if(!bx)return;
+const fin=()=>{['s1','s2','s3','s4'].forEach(c=>bx.classList.add(c));st.textContent='Ready for the next chapter'};
+if(RM||!('IntersectionObserver' in window)){fin();return}
+const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+  bx.classList.add('s1');setTimeout(()=>{bx.classList.add('s2');st.textContent='Spinning up'},700);
+  setTimeout(()=>{bx.classList.add('s3');dispatchEvent(new Event('yr26:power'))},2400);
+  setTimeout(()=>{bx.classList.add('s4');st.textContent='Ready for the next chapter'},3300)},{threshold:.7});io.observe(bx);
+})();
+
+/* finale: next up in 2027 */
+(()=>{const nu=document.getElementById('nu');if(!nu)return;
+const N=['RetroArcade 3D','Music Mash Lab, made at home','Chase’s Haunt After Dark','Year two of my master’s','Everything built on the Beast'];
+if(RM){nu.textContent=N.join(' · ');return}
+let k=0,tm=null;const cyc=()=>{nu.classList.add('out');setTimeout(()=>{k=(k+1)%N.length;nu.textContent=N[k];nu.classList.remove('out')},500)};
+nu.textContent=N[0];
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!tm)tm=setInterval(cyc,2800)}else{clearInterval(tm);tm=null}}).observe(nu);
 })();
 
 }
