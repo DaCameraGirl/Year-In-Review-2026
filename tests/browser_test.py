@@ -336,6 +336,9 @@ def run(base):
         check("keyboard reaches the annotator build and its local workflow",
               page.locator("#bbtabs button[aria-selected='true']").inner_text() == "AI Video Annotator"
               and page.text_content("#bbt h3") == "Start with footage")
+        check("the annotator uses a real still until the viewer requests the narrated film",
+              page.locator("#bbm img.on").get_attribute("src").endswith("warehouse-input.webp")
+              and page.locator("#bbm video.on").count() == 0)
         page.locator("#cons").scroll_into_view_if_needed()
         page.locator("#cdisc").tap(); time.sleep(1)
         check("discover a project opens a star", page.locator("#skytip").is_visible(), page.inner_text("#skytip").split("\n")[0])

@@ -2055,7 +2055,7 @@ const render=()=>{
   tr.style.setProperty('--bp',si/(build.steps.length-1));
   if(stepFocused)tr.querySelector('[aria-current]').focus({preventScroll:true});
   m.querySelectorAll('video').forEach(v=>v.pause());
-  const videoStep=clip&&clip[0]!=='v'&&canPreview;
+  const videoStep=canPreview&&clip&&['pk','x'].includes(clip[0]);
   const old=preview;
   preview=document.createElement(videoStep?'video':'img');
   const el=preview;
