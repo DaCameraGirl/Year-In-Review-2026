@@ -147,6 +147,17 @@ def run(base, shots, engine="chromium"):
             time.sleep(3)  # layout and fonts; waiting for every video to load can stall WebKit
             page.evaluate("document.documentElement.style.scrollBehavior='auto'")
             found = []
+            depth, clearance = page.evaluate("""() => {
+                const panels = [...document.querySelectorAll('#ring .panel')];
+                const front = panels.findIndex(panel => panel.classList.contains('on'));
+                const face = panels[front].querySelector('.front').getBoundingClientRect();
+                const rear = panels[(front + panels.length / 2) % panels.length].querySelector('.back').getBoundingClientRect();
+                return [rear.height / face.height, document.querySelector('#now').getBoundingClientRect().top - face.bottom];
+            }""")
+            if depth > .85:
+                found.append(f"carousel lost perspective (rear / front height: {depth:.2f})")
+            if clearance < -1:
+                found.append(f"carousel controls cover the front poster by {-clearance:.0f}px")
             # 1. walk the page and look for collisions once each screen settles
             height = page.evaluate("document.documentElement.scrollHeight")
             vh = page.evaluate("innerHeight")

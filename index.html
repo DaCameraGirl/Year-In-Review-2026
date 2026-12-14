@@ -70,7 +70,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .face.front::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#ffffff26,transparent 40%,#0a102066)}
 .face.back{transform:translateZ(calc(-1 * var(--depth))) rotateY(180deg);background:radial-gradient(circle at 50% 38%,#1c2c5c,#0a1020 72%);display:grid;place-items:center}
 .face.back b{font-family:'Cormorant Garamond',serif;font-size:calc(var(--pw)*.34);color:var(--gold);letter-spacing:.04em;opacity:.85}
-.ring.projected{z-index:1}
+.ring.projected{z-index:1;margin-top:-12px}
 .ring.projected .panel::before,.ring.projected .panel::after,.ring.projected .face.back{display:none}
 .ring.projected .face{backface-visibility:visible;-webkit-backface-visibility:visible}
 .ring.projected .face.front{border-inline-end-width:3px}
