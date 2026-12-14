@@ -13,7 +13,7 @@ My 2026 year in review as an interactive, cinematic web page, with its own look 
 - The studio family portrait, revealed with a gold light sweep. A spotlight then finds Claude, Angela, Cheetah, Dex (in the laptop) and Chloe in turn, each with a documentary style name card using the roles from the portrait. Pointing at or tapping a name lights that person up
 - The reel: forty seconds of my year, cut live in the browser from real footage of my games, apps and films, with cinema bars and name cards. It never autoplays
 - The studio exhibition: six rooms for my flagships (Primal Kingdom, RetroArcade Grand, CheetahLab, CheetahCloud, Marisela's Market and RepoRoulette Studio) with circular reveal transitions, room footage and links to play the public ones. Private builds get a designed visual instead of screenshots
-- Behind the build: step through how Primal Kingdom and RetroArcade Grand went from an idea to something you can play
+- Behind the build: follow the development of Primal Kingdom, RetroArcade Grand, VibeCut Studio and AI Video Annotator through original footage, extracted stills and project records
 - 20 RepoRoulette Studio episodes, original footage cut from my own apps and games
 - 24 short films cut from real footage of my apps and games (Table Rules and Sporelight stay on hold)
 - Primal Kingdom: my silverback gorilla built in Blender 5.1 and playable in Unreal Engine 5.8, with the cinematic, gameplay clips and renders
@@ -22,7 +22,7 @@ My 2026 year in review as an interactive, cinematic web page, with its own look 
 - My GitHub sky: all 140 repos from 2026 as stars, grouped by month and colored by language. Tap a star to see it. Named constellations link projects that grew from each other, like The Arcade and For Jaxon, with a guided tour, a light that travels each constellation, and a Discover button that finds a random project. Private repos stay unnamed
 - What I built with: 21 programming languages, my 3D work, a gallery of my Blender creature models you can spin in 3D, and the engines, frameworks and tools I use
 - How I build with an AI crew
-- My return to school and my Handshake AI rating work
+- My return to school and my Handshake AI rating work, with links that connect them to the project deep dives
 - 71 featured projects you can filter and search, each with a live link, or an Under Construction banner if it has none yet
 - A 2027 finale: 2026 rolls over to 2027 under champagne fireworks, then "I didn't wait for the future. I started building it.", achievement counters, shareable achievement cards (shares through the phone's share sheet, or downloads as a PNG) rolling end credits, and a "Next up in 2027" preview
 - An optional original soundtrack, off by default, with a sound button in the corner. It's generated live in the browser, so there's no audio file to download, it quiets itself while a video plays, it has a volume slider, and it swells when 2026 turns into 2027
@@ -35,7 +35,11 @@ Numbers come from my GitHub account, my RepoRoulette Studio records and my Hands
 
 ## Run it locally
 
-Open `index.html` in a browser.
+Serve this folder with `python -m http.server 8000`, then open `http://localhost:8000/`. Serving over HTTP also lets the browser load the local WebVTT files.
+
+The films and RepoRoulette episodes have English WebVTT tracks under `assets/captions/`. The player uses the same cues for its timestamped transcript. The Built Different music video track includes the timed on-screen lyrics from its preserved VibeCut project. The Primal Kingdom gameplay clips and the arcade flythrough have no audio streams.
+
+The copy-ready competition description is in [COMPETITION_SUBMISSION.md](COMPETITION_SUBMISSION.md).
 
 ## Automated browser tests
 

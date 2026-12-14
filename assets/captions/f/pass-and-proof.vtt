@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.320
+I gave this visitor pass a start
+time and an expiry.
+
+00:00:04.000 --> 00:00:05.800
+The simulator puts those limits on
+the record.
+
+00:00:07.580 --> 00:00:09.900
+The workspace export leaves you with
+a JSON audit.
+
+00:00:11.260 --> 00:00:12.440
+GateKeeper shows a different
+guardrail.
+
+00:00:13.060 --> 00:00:15.880
+The emergency stop changes the
+decision, and Vaultline leaves a
+
+00:00:15.880 --> 00:00:16.580
+result you can check
+
+00:00:16.580 --> 00:00:17.660
+before handing anything off.

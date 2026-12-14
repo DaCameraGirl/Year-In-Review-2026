@@ -193,11 +193,11 @@ def run(base):
         close_spot(page)
 
         # 3. episode reel
-        page.locator("#reel .vid button").first.scroll_into_view_if_needed()
-        page.locator("#reel .vid button").first.tap()
+        page.locator("#reel .episode-play").first.scroll_into_view_if_needed()
+        page.locator("#reel .episode-play").first.tap()
         ok, st = video_playing(page, "#reel .vid video")
         check("episode plays on tap", ok, str(st))
-        page.locator("#reel .vid button").first.tap()
+        page.locator("#reel .episode-play").first.tap()
         check("episode count", page.locator("#reel .vid").count() == 20, str(page.locator("#reel .vid").count()))
 
         # The replacement VibeCut master is the third episode. Exercise that exact
@@ -205,21 +205,22 @@ def run(base):
         vibe_box = page.locator("#reel .vid").nth(2)
         vibe = vibe_box.locator("video")
         vibe_box.scroll_into_view_if_needed()
+        page.wait_for_function("document.querySelector('#reel .vid:nth-child(3) video').poster")
         check("VibeCut episode uses the new master and poster",
               (vibe.get_attribute("src") or "").endswith("assets/v/vibecut.mp4")
               and (vibe.get_attribute("poster") or "").endswith("assets/p/vibecut.webp"))
-        vibe_box.locator("button").tap()
+        vibe_box.locator(".episode-play").tap()
         ok, st = video_playing(page, "#reel .vid:nth-child(3) video")
         check("VibeCut episode plays with audio", ok and not vibe.evaluate("v => v.muted") and vibe.evaluate("v => v.volume") > 0, str(st))
         duration = vibe.evaluate("v => v.duration")
         check("VibeCut master is 45 to 60 seconds", 45 <= duration <= 60, f"{duration:.3f}s")
-        vibe_box.locator("button").tap()
+        vibe_box.locator(".episode-play").tap()
         check("VibeCut episode pauses", vibe.evaluate("v => v.paused"))
-        vibe_box.locator("button").tap()
+        vibe_box.locator(".episode-play").tap()
         resumed, st = video_playing(page, "#reel .vid:nth-child(3) video", wait=0.4)
         check("VibeCut episode resumes", resumed, str(st))
 
-        page.evaluate("openSpot('vibecut', document.querySelector('#ring .panel:nth-child(3)'))")
+        vibe_box.locator(".episode-cc").tap()
         page.wait_for_selector("#spot", state="visible", timeout=4000)
         check("opening the player pauses the inline episode", vibe.evaluate("v => v.paused"))
         modal = page.locator("#spotM video")
@@ -228,6 +229,16 @@ def run(base):
         check("VibeCut modal exposes playback and audio controls",
               controls[0] and abs(controls[1] - .35) < .01 and not controls[2] and 45 <= controls[3] <= 60,
               str(controls))
+        page.wait_for_function("document.querySelector('#spotM track')?.readyState === 2")
+        check("CC opens with the English caption track showing",
+              modal.evaluate("v => v.textTracks[0].mode === 'showing'"))
+        page.locator("#spotTranscript summary").tap()
+        cue = page.locator("#spotTranscript li", has_text="Every frame is mine")
+        cue.wait_for()
+        modal.evaluate("v => v.pause()")
+        cue.locator("button").tap()
+        check("transcript displays the production lyric and seeks the video",
+              abs(modal.evaluate("v => v.currentTime") - 19) < .3)
         close_spot(page)
 
         # 4. short film and Primal Kingdom clip
@@ -310,11 +321,21 @@ def run(base):
         page.locator("#rlpp").tap()
         check("the reel pauses", page.get_attribute("#rlpp", "aria-label") == "Resume the reel")
         page.locator("#bbtr").scroll_into_view_if_needed()
-        page.locator("#bbtr button[data-s='2']").tap(); time.sleep(2)
+        page.locator("#bbtr button[data-s='2']").tap()
+        page.locator("#bbm").scroll_into_view_if_needed(); time.sleep(2)
         ok = page.evaluate("(()=>{const v=document.querySelector('#bbm video.on');return !!v&&!v.paused})()")
         check("behind the build step plays its footage", ok and page.text_content("#bbt h3") == "Play")
         page.locator("#bbtabs button", has_text="RetroArcade").tap(); time.sleep(0.8)
         check("behind the build switches projects", page.text_content("#bbt h3") == "Solitaire")
+        page.locator("#bbtabs button", has_text="VibeCut").tap()
+        check("VibeCut deep dive shows the production footage still and ledger",
+              page.locator("#bbm img.on").get_attribute("src").endswith("vibecut-timeline.webp")
+              and "PRODUCTION_LEDGER.md" in page.get_attribute("#bbref a:last-child", "href"))
+        page.locator("#bbtabs button[aria-selected='true']").focus()
+        page.keyboard.press("ArrowRight")
+        check("keyboard reaches the annotator build and its local workflow",
+              page.locator("#bbtabs button[aria-selected='true']").inner_text() == "AI Video Annotator"
+              and page.text_content("#bbt h3") == "Start with footage")
         page.locator("#cons").scroll_into_view_if_needed()
         page.locator("#cdisc").tap(); time.sleep(1)
         check("discover a project opens a star", page.locator("#skytip").is_visible(), page.inner_text("#skytip").split("\n")[0])
