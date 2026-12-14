@@ -153,6 +153,9 @@ def run(base):
         time.sleep(0.5)
         page.locator("#now").scroll_into_view_if_needed()
         time.sleep(0.4)
+        check("gallery controls clear the front poster", page.evaluate(
+            "document.querySelector('.panel.on .front').getBoundingClientRect().bottom <= "
+            "document.querySelector('#now').getBoundingClientRect().top"))
         before, b_ang = page.inner_text("#nowT"), ring_angle(page)
         page.locator("#rnext").tap()
         time.sleep(1.6)
