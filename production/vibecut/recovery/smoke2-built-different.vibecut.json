@@ -1,0 +1,446 @@
+{
+  "projectTitle": "BUILT DIFFERENT",
+  "previewTitle": "Built different",
+  "template": "musicvideo",
+  "savedAt": 0,
+  "ratio": "9:16",
+  "activeHook": 0,
+  "isPreviewPlaying": false,
+  "bpm": 100,
+  "key": "A minor",
+  "platforms": [
+    "TikTok",
+    "Reels",
+    "Shorts"
+  ],
+  "lastRender": null,
+  "brandKit": {
+    "base": "#0a1020",
+    "primary": "#4a78ff",
+    "accent": "#e3c88f"
+  },
+  "renderSettings": {
+    "quality": "fast",
+    "fps": 30,
+    "duration": 47,
+    "includeBeat": true,
+    "burnCaptions": true,
+    "brandSlate": true,
+    "mode": "music-video"
+  },
+  "assets": [
+    {
+      "name": "retroarcade-grand.mp4",
+      "type": "video",
+      "size": "1.3 MB",
+      "color": "#0fb9b1"
+    },
+    {
+      "name": "primal-sanctuary.mp4",
+      "type": "video",
+      "size": "1.4 MB",
+      "color": "#0fb9b1"
+    },
+    {
+      "name": "primal-rootfall.mp4",
+      "type": "video",
+      "size": "1.3 MB",
+      "color": "#0fb9b1"
+    },
+    {
+      "name": "primal-guardian.mp4",
+      "type": "video",
+      "size": "1.3 MB",
+      "color": "#0fb9b1"
+    },
+    {
+      "name": "primal-crimson.mp4",
+      "type": "video",
+      "size": "951.4 KB",
+      "color": "#0fb9b1"
+    }
+  ],
+  "hooks": [
+    "The edit drops when the beat drops.",
+    "Your clips, an original song, one render.",
+    "Every cut lands on the beat."
+  ],
+  "clips": {
+    "video": [
+      {
+        "name": "Intro · 2 cuts",
+        "duration": 4.8,
+        "color": "#0fb9b1"
+      },
+      {
+        "name": "Build · 6 cuts",
+        "duration": 4.8,
+        "color": "#5ce0d7"
+      },
+      {
+        "name": "Hook · 24 cuts",
+        "duration": 19.2,
+        "color": "#ff4f8b"
+      },
+      {
+        "name": "Break · 4 cuts",
+        "duration": 4.8,
+        "color": "#f8c945"
+      },
+      {
+        "name": "Final hook · 13 cuts",
+        "duration": 12,
+        "color": "#78df86"
+      },
+      {
+        "name": "Title card",
+        "duration": 1.8,
+        "color": "#0fb9b1"
+      }
+    ],
+    "overlay": [
+      {
+        "name": "Gap",
+        "duration": 14.4,
+        "color": "#2a3134"
+      },
+      {
+        "name": "PiP · primal-sanctuary",
+        "duration": 14.4,
+        "color": "#5ce0d7"
+      },
+      {
+        "name": "Split screen",
+        "duration": 4.8,
+        "color": "#ff8bb0"
+      },
+      {
+        "name": "Gap",
+        "duration": 2.4,
+        "color": "#2a3134"
+      },
+      {
+        "name": "PiP · primal-rootfall",
+        "duration": 4.8,
+        "color": "#5ce0d7"
+      }
+    ],
+    "voice": [
+      {
+        "name": "Hook vocal",
+        "duration": 9.6,
+        "color": "#ff4f8b"
+      },
+      {
+        "name": "Chops + sung hook",
+        "duration": 24,
+        "color": "#ff8bb0"
+      },
+      {
+        "name": "Sung hook",
+        "duration": 12,
+        "color": "#ff4f8b"
+      }
+    ],
+    "music": [
+      {
+        "name": "Intro",
+        "duration": 4.8,
+        "color": "#f8c945"
+      },
+      {
+        "name": "Build",
+        "duration": 4.8,
+        "color": "#e3b13c"
+      },
+      {
+        "name": "Hook",
+        "duration": 19.2,
+        "color": "#78df86"
+      },
+      {
+        "name": "Break",
+        "duration": 4.8,
+        "color": "#ff8bb0"
+      },
+      {
+        "name": "Final hook",
+        "duration": 12,
+        "color": "#78df86"
+      },
+      {
+        "name": "Ending",
+        "duration": 1.8,
+        "color": "#f8c945"
+      }
+    ],
+    "captions": [
+      {
+        "name": "Gap",
+        "duration": 10,
+        "color": "#2a3134"
+      },
+      {
+        "name": "I built this world",
+        "duration": 4,
+        "color": "#f7f7f2"
+      },
+      {
+        "name": "from a blank screen",
+        "duration": 5,
+        "color": "#f7f7f2"
+      },
+      {
+        "name": "every frame is mine",
+        "duration": 5,
+        "color": "#f7f7f2"
+      },
+      {
+        "name": "no templates",
+        "duration": 10,
+        "color": "#f7f7f2"
+      },
+      {
+        "name": "built different",
+        "duration": 4,
+        "color": "#f7f7f2"
+      },
+      {
+        "name": "this is 2026",
+        "duration": 5,
+        "color": "#f7f7f2"
+      },
+      {
+        "name": "watch me build",
+        "duration": 4.4,
+        "color": "#f7f7f2"
+      }
+    ]
+  },
+  "captions": [
+    {
+      "time": "00:10",
+      "text": "I built this world"
+    },
+    {
+      "time": "00:14",
+      "text": "from a blank screen"
+    },
+    {
+      "time": "00:19",
+      "text": "every frame is mine"
+    },
+    {
+      "time": "00:24",
+      "text": "no templates"
+    },
+    {
+      "time": "00:34",
+      "text": "built different"
+    },
+    {
+      "time": "00:38",
+      "text": "this is 2026"
+    },
+    {
+      "time": "00:43",
+      "text": "watch me build"
+    }
+  ],
+  "channels": [
+    {
+      "name": "Kick",
+      "color": "#0fb9b1",
+      "steps": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Snare",
+      "color": "#ff4f8b",
+      "steps": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hat",
+      "color": "#f8c945",
+      "steps": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Bass",
+      "color": "#78df86",
+      "steps": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Vox",
+      "color": "#5ce0d7",
+      "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "mixer": [
+    {
+      "name": "Voice",
+      "role": "cleanup",
+      "level": 92,
+      "volume": 84,
+      "pan": 0,
+      "muted": false,
+      "solo": false
+    },
+    {
+      "name": "Beat",
+      "role": "score",
+      "level": 62,
+      "volume": 62,
+      "pan": -4,
+      "muted": false,
+      "solo": false
+    },
+    {
+      "name": "SFX",
+      "role": "texture",
+      "level": 48,
+      "volume": 45,
+      "pan": 12,
+      "muted": false,
+      "solo": false
+    },
+    {
+      "name": "Master",
+      "role": "-14 LUFS",
+      "level": 82,
+      "volume": 82,
+      "pan": 0,
+      "muted": false,
+      "solo": false
+    }
+  ],
+  "exports": [
+    {
+      "name": "TikTok vertical",
+      "format": "1080x1920 H.264",
+      "progress": 100,
+      "status": "ready"
+    },
+    {
+      "name": "Instagram Reels",
+      "format": "1080x1920 H.264",
+      "progress": 100,
+      "status": "ready"
+    },
+    {
+      "name": "YouTube Shorts",
+      "format": "1080x1920 H.264",
+      "progress": 48,
+      "status": "queued"
+    }
+  ],
+  "approvals": [
+    {
+      "area": "Brand",
+      "detail": "Music video template uses approved color, caption, and logo structure.",
+      "status": "clear"
+    },
+    {
+      "area": "Claims",
+      "detail": "Template language is review-safe and avoids hard promises.",
+      "status": "clear"
+    },
+    {
+      "area": "Audio",
+      "detail": "Voice cleanup, score, and master settings are staged.",
+      "status": "clear"
+    },
+    {
+      "area": "Captions",
+      "detail": "Caption safe areas are staged for selected platforms.",
+      "status": "clear"
+    }
+  ],
+  "brief": "Cut my clips into a music video: an original pop and hip-hop song with a sung hook, cuts and camera moves that land on the beat, a second video layer, a live waveform, a cinematic grade and a title card ending.",
+  "vibe": "Music video",
+  "length": "45 sec",
+  "exportedAt": "2026-12-14T12:10:03.169Z"
+}

@@ -182,11 +182,26 @@ def run(base, shots, engine="chromium"):
                 page.locator(sel).first.click()
                 page.wait_for_selector("#spot", state="visible")
                 time.sleep(1.6)
+                # measure the settled player: under CPU load the open animation can still be in flight at 1.6s
+                page.evaluate("Promise.all(document.getElementById('spotM').getAnimations().map(a => a.finished)).catch(() => {})")
                 for b in page.evaluate(SPOT_JS):
                     found.append(f"player {sel}: {b}")
                     page.screenshot(path=f"{shots}/{vname}-player-{sel.strip('.#[]=').replace(chr(39), '')[:12]}.png")
                 page.keyboard.press("Escape")
                 time.sleep(0.4)
+            # The approved replacement is VibeCut-specific, so preserve a clean
+            # screenshot and run the same player collision/cropping checks on it
+            # in every requested engine and viewport.
+            page.evaluate("openSpot('vibecut', document.querySelector('#ring .panel:nth-child(3)'))")
+            page.wait_for_selector("#spot", state="visible")
+            page.wait_for_function("document.querySelector('#spotM video')?.readyState >= 1", timeout=15000)
+            time.sleep(1.6)
+            page.evaluate("Promise.all(document.getElementById('spotM').getAnimations().map(a => a.finished)).catch(() => {})")
+            for b in page.evaluate(SPOT_JS):
+                found.append(f"player vibecut: {b}")
+            page.screenshot(path=f"{shots}/{vname}-player-vibecut.png")
+            page.keyboard.press("Escape")
+            time.sleep(0.4)
             print(f"{engine} {vname}: {len(found)} issue(s)", flush=True)
             for f in found:
                 print("   ", f)

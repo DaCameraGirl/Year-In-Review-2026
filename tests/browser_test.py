@@ -145,6 +145,36 @@ def run(base):
         page.locator("#reel .vid button").first.tap()
         check("episode count", page.locator("#reel .vid").count() == 20, str(page.locator("#reel .vid").count()))
 
+        # The replacement VibeCut master is the third episode. Exercise that exact
+        # asset instead of relying on the generic first-card playback check above.
+        vibe_box = page.locator("#reel .vid").nth(2)
+        vibe = vibe_box.locator("video")
+        vibe_box.scroll_into_view_if_needed()
+        check("VibeCut episode uses the new master and poster",
+              (vibe.get_attribute("src") or "").endswith("assets/v/vibecut.mp4")
+              and (vibe.get_attribute("poster") or "").endswith("assets/p/vibecut.webp"))
+        vibe_box.locator("button").tap()
+        ok, st = video_playing(page, "#reel .vid:nth-child(3) video")
+        check("VibeCut episode plays with audio", ok and not vibe.evaluate("v => v.muted") and vibe.evaluate("v => v.volume") > 0, str(st))
+        duration = vibe.evaluate("v => v.duration")
+        check("VibeCut master is 45 to 60 seconds", 45 <= duration <= 60, f"{duration:.3f}s")
+        vibe_box.locator("button").tap()
+        check("VibeCut episode pauses", vibe.evaluate("v => v.paused"))
+        vibe_box.locator("button").tap()
+        resumed, st = video_playing(page, "#reel .vid:nth-child(3) video", wait=0.4)
+        check("VibeCut episode resumes", resumed, str(st))
+        vibe_box.locator("button").tap()
+
+        page.evaluate("openSpot('vibecut', document.querySelector('#ring .panel:nth-child(3)'))")
+        page.wait_for_selector("#spot", state="visible", timeout=4000)
+        modal = page.locator("#spotM video")
+        page.wait_for_function("document.querySelector('#spotM video')?.readyState >= 1", timeout=15000)
+        controls = modal.evaluate("v => { v.volume = .35; return [v.controls, v.volume, v.muted, v.duration] }")
+        check("VibeCut modal exposes playback and audio controls",
+              controls[0] and abs(controls[1] - .35) < .01 and not controls[2] and 45 <= controls[3] <= 60,
+              str(controls))
+        close_spot(page)
+
         # 4. short film and Primal Kingdom clip
         page.locator(".film").first.scroll_into_view_if_needed()
         page.locator(".film").first.tap()
