@@ -32,12 +32,15 @@ Updated: 2026-12-14
 - Visual contact-sheet review passed after moving the live-render process label out of the protected caption area.
 - No private files, credentials or personal data are visible in the recovered UI capture or master contact sheet.
 
-## Remaining deployment ledger
+## Deployment ledger
 
 - [x] Replace `assets/v/vibecut.mp4` and `assets/p/vibecut.webp` from the verified work outputs.
 - [x] Run functional browser tests, including the focused VibeCut playback/pause/audio assertions: 57/57 passed locally.
 - [x] Run Chromium, Firefox and WebKit at desktop, tablet, phone and landscape, saving VibeCut screenshots: 12/12 clean.
-- [ ] Commit and push the approved exhibition-only changes.
-- [ ] Monitor GitHub Pages and repeat functional plus 12-combination verification against the published URL.
+- [x] Commit and push the approved exhibition-only changes in `6b7f7e1`.
+- [x] GitHub Pages deployment `8537003672` completed successfully from exact SHA `6b7f7e10a6afbe70bc1642240cf7215934cf07e2`.
+- [x] Published MP4 and poster SHA-256 hashes exactly match the verified local assets.
+- [x] Published functional suite: 57/57 passed.
+- [x] Published Chromium, Firefox and WebKit matrix: 12/12 clean with saved VibeCut screenshots.
 
 The ignored `raw/` and `work/` directories retain bulky local production inputs and intermediates without adding them to Git history. The final master and poster are retained in the tracked exhibition assets after replacement.
