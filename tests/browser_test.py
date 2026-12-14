@@ -17,6 +17,7 @@ import re
 import sys
 import threading
 import time
+from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
@@ -32,8 +33,48 @@ def check(name, ok, detail=""):
 
 def serve():
     class Quiet(http.server.SimpleHTTPRequestHandler):
+        range_length = None
+
         def log_message(self, *a):
             pass
+
+        def send_head(self):
+            # Match the byte-range behavior of Pages when the reel seeks into an MP4.
+            self.range_length = None
+            path = Path(self.translate_path(self.path))
+            match = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+            if path.suffix != ".mp4" or not match or not path.is_file():
+                return super().send_head()
+            size = path.stat().st_size
+            start = int(match[1])
+            end = min(int(match[2]), size - 1) if match[2] else size - 1
+            if start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.end_headers()
+                return None
+            media = path.open("rb")
+            media.seek(start)
+            self.range_length = end - start + 1
+            self.send_response(206)
+            self.send_header("Content-Type", "video/mp4")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.send_header("Content-Length", str(self.range_length))
+            self.end_headers()
+            return media
+
+        def copyfile(self, source, outputfile):
+            if self.range_length is None:
+                return super().copyfile(source, outputfile)
+            remaining = self.range_length
+            while remaining:
+                data = source.read(min(remaining, 64 * 1024))
+                if not data:
+                    break
+                outputfile.write(data)
+                remaining -= len(data)
+
     handler = functools.partial(Quiet, directory=ROOT)
     class Server(http.server.ThreadingHTTPServer):
         request_queue_size = 128  # the page opens many media requests at once
@@ -103,8 +144,9 @@ def run(base):
         check("skip removes the intro", page.locator("#intro").count() == 0)
         page.reload(wait_until="load")
         check("intro shows once per visit", page.locator("#intro").count() == 0)
-        check("no sideways scrolling on a phone", page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
-              str(page.evaluate("[document.documentElement.scrollWidth, innerWidth]")))
+        check("no sideways scrolling on a phone",
+              page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"),
+              str(page.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
 
         # 2. carousel: arrows, touch swipe, tap a poster to play
         page.evaluate("document.documentElement.style.scrollBehavior='auto'; scrollTo(0,0)")
@@ -116,6 +158,12 @@ def run(base):
         time.sleep(1.6)
         after, a_ang = page.inner_text("#nowT"), ring_angle(page)
         check("carousel next arrow changes the project", before != after, f"{before} -> {after}, {b_ang:.1f} -> {a_ang:.1f} deg")
+        x, y = center(page, "#stage")
+        top = page.evaluate("scrollY")
+        swipe(page, x, y, x, y - 100)
+        check("vertical gallery swipe scrolls the page without spinning",
+              page.evaluate("scrollY") > top and abs(ring_angle(page) - a_ang) < 2)
+        page.evaluate("(top) => scrollTo(0, top)", top)
         x, y = center(page, "#stage")
         a0 = ring_angle(page)
         swipe(page, x + 120, y - 40, x - 120, y - 40)
@@ -129,7 +177,11 @@ def run(base):
             check("carousel Watch plays the episode", ok, str(st))
         else:
             check("carousel Watch opens the poster", page.locator("#spotM img").count() == 1)
+        check("gallery dialog focuses Close and isolates the page", page.evaluate(
+            "document.activeElement.matches('#spot .x') && document.querySelector('main').inert"))
         close_spot(page)
+        check("closing the gallery dialog returns focus to Watch", page.evaluate(
+            "document.activeElement.id === 'nowGo' && !document.querySelector('main').inert"))
         time.sleep(0.6)
         px, py = page.evaluate("(() => {const r=document.querySelector('.panel.on .face.front').getBoundingClientRect();return [r.x+r.width/2, r.y+r.height/2]})()")
         page.touchscreen.tap(px, py)
@@ -163,10 +215,10 @@ def run(base):
         vibe_box.locator("button").tap()
         resumed, st = video_playing(page, "#reel .vid:nth-child(3) video", wait=0.4)
         check("VibeCut episode resumes", resumed, str(st))
-        vibe_box.locator("button").tap()
 
         page.evaluate("openSpot('vibecut', document.querySelector('#ring .panel:nth-child(3)'))")
         page.wait_for_selector("#spot", state="visible", timeout=4000)
+        check("opening the player pauses the inline episode", vibe.evaluate("v => v.paused"))
         modal = page.locator("#spotM video")
         page.wait_for_function("document.querySelector('#spotM video')?.readyState >= 1", timeout=15000)
         controls = modal.evaluate("v => { v.volume = .35; return [v.controls, v.volume, v.muted, v.duration] }")

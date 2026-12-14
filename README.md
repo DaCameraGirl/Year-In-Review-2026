@@ -7,7 +7,7 @@ My 2026 year in review as an interactive, cinematic web page, with its own look 
 ## What's on it
 
 - An opening title sequence: "DaCameraGirl Software Studios presents", then the year's 140 repos fly in as points of light and gather into a ring before the title lands. It plays once per visit, has a Skip button (Esc or Enter also skip), and never plays for people who turn on reduced motion
-- A 3D poster ring you can drag, tilt and flick, with moving light on the posters, a "Now showing" bar, arrows to step through projects, and a Watch button
+- A 3D poster ring you can drag, tilt and flick, with moving light on the posters, a "Now showing" bar, arrows to step through projects, a Watch button and a pause control for automatic desktop rotation
 - Swipeable stat cards for the year that count up as they come into view
 - Meet the Builder: my portrait from the studio family art, with my degree, my master's, my AI rating hours, my repos and my films as title cards that wipe in
 - The studio family portrait, revealed with a gold light sweep. A spotlight then finds Claude, Angela, Cheetah, Dex (in the laptop) and Chloe in turn, each with a documentary style name card using the roles from the portrait. Pointing at or tapping a name lights that person up
@@ -17,7 +17,7 @@ My 2026 year in review as an interactive, cinematic web page, with its own look 
 - 20 RepoRoulette Studio episodes, original footage cut from my own apps and games
 - 24 short films cut from real footage of my apps and games (Table Rules and Sporelight stay on hold)
 - Primal Kingdom: my silverback gorilla built in Blender 5.1 and playable in Unreal Engine 5.8, with the cinematic, gameplay clips and renders
-- The road through 2026: a gold line that follows your scroll, from my first repo in March to "Unleashing the Beast: Building the Next Chapter" on December 9, when I bought a dedicated gaming and AI development desktop. Tap a frame on the line to watch that moment. The Beast milestone powers up a drawn desktop, with no hardware specs
+- The road through 2026: a gold line that follows your scroll from my first repo in March to buying THE BEAST on December 9 and bringing it online. The workstation milestone includes the processor, graphics card and installed RAM confirmed in Windows. Tap a frame on the line to watch that moment.
 - A month by month timeline of every repo I created in 2026
 - My GitHub sky: all 140 repos from 2026 as stars, grouped by month and colored by language. Tap a star to see it. Named constellations link projects that grew from each other, like The Arcade and For Jaxon, with a guided tour, a light that travels each constellation, and a Discover button that finds a random project. Private repos stay unnamed
 - What I built with: 21 programming languages, my 3D work, a gallery of my Blender creature models you can spin in 3D, and the engines, frameworks and tools I use
@@ -41,7 +41,7 @@ Open `index.html` in a browser.
 
 `tests/browser_test.py` drives the page in Microsoft Edge through Playwright, mostly as an emulated iPhone with real touch input. It checks the intro and Skip, carousel arrows and touch swipes, video playback for episodes, films and Primal clips, touch rotation of a 3D creature, the GitHub sky, the journey, the sound button, the finale counters, share card downloads, keyboard control of the carousel, reduced motion, sideways scrolling on phones, and console errors.
 
-`tests/visual_check.py` looks for presentation bugs that an overflow check misses. It walks the whole page at desktop, tablet, tablet landscape, phone, phone landscape, 125% zoom and 200% zoom, and flags text drawn on top of other text or controls, headings hidden under the sticky menu after a jump, and video player titles, controls or close buttons colliding with the video or falling off screen. It also checks for collisions several times during each animation (exhibition rooms, Behind the Build steps, family name cards and reel cuts), not only once things settle. It saves a screenshot of anything it flags, and it runs in Edge, Firefox or WebKit, the engine behind Safari, with `--engine`.
+`tests/visual_check.py` walks the page at desktop, tablet, tablet landscape, phone, compact 320 px phone, phone landscape, 125% zoom and 200% zoom sizes. It checks for text and control collisions during animations, headings hidden by the sticky menu, and player elements falling off-screen. It saves screenshots and supports Edge, Firefox and WebKit with `--engine`.
 
 The page also passes an axe-core accessibility audit (WCAG 2 A and AA plus best practices) with zero violations as of 2026-12-13.
 

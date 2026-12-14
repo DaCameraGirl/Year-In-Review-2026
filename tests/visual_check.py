@@ -22,6 +22,7 @@ VIEWS = [
     ("desktop", {"viewport": {"width": 1440, "height": 900}}),
     ("tablet", {"viewport": {"width": 820, "height": 1180}, "has_touch": True, "is_mobile": True, "device_scale_factor": 2}),
     ("phone", "iPhone 13"),
+    ("compact", {"viewport": {"width": 320, "height": 568}, "has_touch": True, "is_mobile": True}),
     ("landscape", "iPhone 13 landscape"),
     ("tablet-landscape", {"viewport": {"width": 1180, "height": 820}, "has_touch": True, "is_mobile": True, "device_scale_factor": 2}),
     ("zoom125", {"viewport": {"width": 1152, "height": 720}, "device_scale_factor": 1.25}),
