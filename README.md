@@ -53,4 +53,4 @@ python tests/visual_check.py                  # the same choice of local or --ba
 python tests/visual_check.py --engine webkit  # or firefox; --views phone,desktop for a subset
 ```
 
-Made with Claude.
+Created by Angela (DaCameraGirl), creator and studio director, with Cheetah, Claude and Dex as AI collaborators.

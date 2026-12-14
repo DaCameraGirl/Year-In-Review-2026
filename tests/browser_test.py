@@ -261,6 +261,9 @@ def run(base):
         check("sound turns back off", page.get_attribute("#snd", "aria-pressed") == "false")
 
         # 8. finale
+        pre = page.eval_on_selector_all("#ach .big", "e => e.map(x => [x.textContent, x.previousElementSibling && x.previousElementSibling.className === 'sr' ? x.previousElementSibling.textContent : null])")
+        check("finale numbers are real before the count runs, for screen readers and unscrolled renders",
+              [p[1] for p in pre] == ["140", "24", "14", "2", "525"] and [p[0] for p in pre] == ["140", "24", "14", "2", "525"], str(pre))
         page.locator("#ach").scroll_into_view_if_needed()
         time.sleep(2.8)
         nums = page.eval_on_selector_all("#ach .big", "e => e.map(x => x.textContent)")
@@ -275,6 +278,17 @@ def run(base):
         time.sleep(1.5)
         y1 = page.eval_on_selector("#credits .roll", "e => e.getBoundingClientRect().top")
         check("end credits roll", y1 < y0 - 5, f"{y0:.0f} -> {y1:.0f}")
+        # phones hand the card to the share sheet; stub it and inspect what it gets
+        page.evaluate("""() => { window.__shared = null;
+            Object.defineProperty(navigator, 'canShare', {configurable: true, value: d => !!(d && d.files)});
+            Object.defineProperty(navigator, 'share', {configurable: true, value: async d => { const f = d.files[0];
+                window.__shared = {name: f.name, type: f.type, size: f.size, text: d.text} }}) }""")
+        page.locator("#ach button").nth(4).scroll_into_view_if_needed()
+        page.locator("#ach button").nth(4).tap()
+        page.wait_for_function("window.__shared", timeout=15000)
+        sh = page.evaluate("window.__shared")
+        check("phone share sheet gets the 525 hours card as a PNG", sh["name"] == "my-2026-hours.png" and sh["type"] == "image/png"
+              and sh["size"] > 50000 and sh["text"].startswith("525 hours"), str(sh))
         ctx.close()
 
         # 9. desktop: share card download, intro off with reduced motion

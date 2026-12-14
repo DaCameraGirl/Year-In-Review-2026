@@ -36,7 +36,7 @@ COLLIDE_JS = r"""
     const s = getComputedStyle(el); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity < .2) return false;
     for (let p = el; p; p = p.parentElement) { const ps = getComputedStyle(p); if (+ps.opacity < .2 || ps.visibility === 'hidden') return false } return true };
   const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
-  const skip = el => el.closest('#intro,.ring,canvas,svg,.paw,.toast,[aria-hidden="true"],.skytip,.snd,.sndv,nav .scroll');
+  const skip = el => el.closest('#intro,.ring,canvas,svg,.paw,.toast,[aria-hidden="true"]:not([data-count]),.skytip,.snd,.sndv,nav .scroll');
   const items = [];
   for (const el of document.querySelector(root || 'body').querySelectorAll('*')) {
     if (skip(el)) continue;
@@ -50,7 +50,9 @@ COLLIDE_JS = r"""
       if (!rs.length) continue; r = rs.reduce((a, b) => ({left: Math.min(a.left, b.left), top: Math.min(a.top, b.top), right: Math.max(a.right, b.right), bottom: Math.max(a.bottom, b.bottom)})) }
     // trim to any ancestor that clips its overflow, since clipped text is never drawn
     r = {left: r.left, top: r.top, right: r.right, bottom: r.bottom};
-    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+    // counters are aria-hidden for screen readers but still drawn, so they stay in the check;
+    // the element's own clip counts too, so a 1px screen reader copy is never mistaken for drawn text
+    for (let p = ctl ? el.parentElement : el; p && p !== document.body; p = p.parentElement) {
       const ps = getComputedStyle(p); if (ps.overflowX === 'visible' && ps.overflowY === 'visible') continue;
       const c = p.getBoundingClientRect(); r.left = Math.max(r.left, c.left); r.top = Math.max(r.top, c.top); r.right = Math.min(r.right, c.right); r.bottom = Math.min(r.bottom, c.bottom) }
     if (r.right - r.left < 3 || r.bottom - r.top < 3) continue;
