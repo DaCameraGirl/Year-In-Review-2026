@@ -452,8 +452,125 @@ def run(base):
         ctx.close()
         ctx = browser.new_context(reduced_motion="reduce", **phone)
         page = ctx.new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base, wait_until="load")
         check("reduced motion skips the intro", page.locator("#intro").count() == 0)
+        check("reduced motion shows guided tour launcher", page.locator("#tourStartBtn").is_visible())
+        page.locator("#tourStartBtn").tap()
+        time.sleep(0.5)
+        check("reduced motion guided tour runs cleanly", page.evaluate("window.yr26tour.playing()"))
+        page.locator("#tourNext").tap()
+        time.sleep(0.4)
+        check("reduced motion manual next jumps immediately", page.evaluate("window.yr26tour.chapter().index === 1"))
+        ctx.close()
+
+        # 11. full guided cinematic experience: Enter -> sound -> auto progression -> video ended -> controls -> replay
+        ctx = browser.new_context(viewport={"width": 1366, "height": 840})
+        page = ctx.new_page()
+        page.on("console", lambda m: m.type == "error" and not m.text.startswith(IGNORED_CONSOLE) and errors.append(m.text))
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base, wait_until="domcontentloaded")
+        check("Enter button is visible on first visit", page.locator("#ienter").is_visible())
+        page.locator("#ienter").click()
+        page.wait_for_selector("#intro", state="detached", timeout=4000)
+        check("clicking Enter initiates sound and starts guided tour",
+              page.get_attribute("#snd", "aria-pressed") == "true"
+              and page.evaluate("window.yr26snd.on() && window.yr26tour.playing()")
+              and page.locator("#cinemaDock").is_visible())
+        first_poster = page.inner_text("#nowT")
+        time.sleep(4.6)
+        check("guided tour auto-advances 3D gallery frames",
+              page.inner_text("#nowT") != first_poster and "Frame" in page.inner_text("#tourName"),
+              f"{first_poster} -> {page.inner_text('#nowT')} ({page.inner_text('#tourName')})")
+
+        # pause, resume, mute, volume, prev/next, chapter menu
+        page.locator("#tourToggle").click()
+        check("dock pauses guided tour", page.evaluate("window.yr26tour.paused()"))
+        page.locator("#tourToggle").click()
+        check("dock resumes guided tour", page.evaluate("window.yr26tour.playing()"))
+        page.locator("#tourMute").click()
+        check("dock mutes sound", page.evaluate("window.yr26snd.isMuted()") and page.get_attribute("#snd", "aria-pressed") == "false")
+        page.locator("#tourMute").click()
+        check("dock unmutes sound", not page.evaluate("window.yr26snd.isMuted()") and page.get_attribute("#snd", "aria-pressed") == "true")
+        page.locator("#tourVolBtn").click()
+        page.locator("#dockVol").fill("45")
+        check("dock volume slider syncs with sound control", page.input_value("#vol") == "45")
+        page.locator("#tourNext").click()
+        page.wait_for_selector("#deck .card.tour-active", timeout=6000)
+        check("Next chapter reaches Wrapped and activates cards",
+              page.inner_text("#tourIdx") == "2/21" and page.locator("#deck .card.tour-active").count() == 1)
+        page.locator("#tourPrev").click()
+        time.sleep(0.5)
+        check("Prev chapter returns to Opening", page.inner_text("#tourIdx") == "1/21")
+
+        # chapter menu -> The Reel auto-starts
+        page.locator("#tourChapBtn").click()
+        check("chapter menu lists all 21 chapters", page.locator("#tourMenu button[data-ch]").count() == 21)
+        page.locator("#tourMenu button[data-ch='4']").click()
+        page.wait_for_function("document.querySelector('#rlov').hidden === true", timeout=8000)
+        time.sleep(2.5)
+        check("guided tour auto-starts The Reel without clicking play",
+              page.evaluate("[...document.querySelectorAll('#rl video')].some(v => !v.paused && v.currentTime > 0)"))
+
+        # RepoRoulette episodes: video completion ('ended') advances to next episode
+        page.evaluate("window.yr26tour.go(7)")
+        page.wait_for_function("document.querySelector('#reel .vid.tour-active video') !== null", timeout=6000)
+        ep0_playing, ep0_st = video_playing(page, "#reel .vid:nth-child(1) video", wait=1.5)
+        page.evaluate("(() => { const v = document.querySelector('#reel .vid:nth-child(1) video'); if (v && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.25); })()")
+        page.wait_for_function("document.querySelector('#reel .vid:nth-child(2)').classList.contains('tour-active')", timeout=8000)
+        check("episode video completion advances to next episode", ep0_playing and page.locator("#reel .vid:nth-child(2).tour-active").count() == 1, str(ep0_st))
+
+        # Short films: opens in player and video completion ('ended') advances to next film
+        page.evaluate("window.yr26tour.go(8)")
+        page.wait_for_selector("#spot", state="visible", timeout=8000)
+        film0_title = page.inner_text("#spotT")
+        film0_playing, film0_st = video_playing(page, "#spotM video", wait=1.5)
+        page.evaluate("(() => { const v = document.querySelector('#spotM video'); if (v && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.25); })()")
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(film0_title), timeout=8000)
+        film1_title = page.inner_text("#spotT")
+        check("short film completion advances to next film", film0_playing and film0_title != film1_title, f"{film0_title} -> {film1_title}")
+
+        # Primal Kingdom: opens without loop so video completion ('ended') advances to next clip
+        page.evaluate("window.yr26tour.go(9)")
+        page.wait_for_selector("#spot", state="visible", timeout=10000)
+        pk0_title = page.inner_text("#spotT")
+        pk0_loop = page.eval_on_selector("#spotM video", "v => v.loop")
+        pk0_playing, pk0_st = video_playing(page, "#spotM video", wait=1.5)
+        page.evaluate("(() => { const v = document.querySelector('#spotM video'); if (v && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.25); })()")
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(pk0_title), timeout=8000)
+        check("Primal Kingdom clip plays without loop and advances on ended",
+              pk0_playing and not pk0_loop and page.inner_text("#spotT") != pk0_title,
+              f"{pk0_title} -> {page.inner_text('#spotT')} ({pk0_st})")
+
+        # Walk every remaining chapter (0..20) cleanly to verify zero stalls or errors
+        visited = []
+        for idx in [2, 3, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
+            page.evaluate(f"window.yr26tour.go({idx})")
+            time.sleep(0.5)
+            visited.append(page.evaluate("window.yr26tour.chapter().index"))
+        check("all guided chapters navigate cleanly", visited == [2, 3, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], str(visited))
+
+        # Finale + Replay
+        page.evaluate("window.yr26tour.go(20)")
+        page.wait_for_function("document.getElementById('odo').classList.contains('go')", timeout=8000)
+        check("guided finale rolls 2026 to 2027 and activates credits",
+              page.locator("#odo.go").count() == 1 and page.locator("#credits.in").count() == 1)
+        page.locator("#tourReplay").click()
+        time.sleep(1.0)
+        check("Replay restarts guided tour from chapter 1 at top",
+              page.inner_text("#tourIdx") == "1/21" and page.evaluate("scrollY < 100 && window.yr26tour.playing()"))
+        ctx.close()
+
+        # 12. mobile guided tour check
+        ctx = browser.new_context(**phone)
+        page = ctx.new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base, wait_until="domcontentloaded")
+        page.locator("#ienter").tap()
+        page.wait_for_selector("#intro", state="detached", timeout=4000)
+        check("mobile Enter initiates sound and guided tour without overflow",
+              page.get_attribute("#snd", "aria-pressed") == "true"
+              and page.evaluate("window.yr26tour.playing() && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"))
         ctx.close()
 
         check("no console errors", not errors, "; ".join(errors[:3]))

@@ -37,7 +37,7 @@ COLLIDE_JS = r"""
     const s = getComputedStyle(el); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity < .2) return false;
     for (let p = el; p; p = p.parentElement) { const ps = getComputedStyle(p); if (+ps.opacity < .2 || ps.visibility === 'hidden') return false } return true };
   const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
-  const skip = el => el.closest('#intro,.ring,canvas,svg,.paw,.toast,[aria-hidden="true"]:not([data-count]),.skytip,.snd,.sndv,nav .scroll');
+  const skip = el => el.closest('#intro,.ring,canvas,svg,.paw,.toast,[aria-hidden="true"]:not([data-count]),.skytip,.snd,.sndv,.cinema-dock,nav .scroll');
   const items = [];
   for (const el of document.querySelector(root || 'body').querySelectorAll('*')) {
     if (skip(el)) continue;
@@ -93,6 +93,59 @@ SPOT_JS = r"""
 }
 """
 
+INTRO_JS = r"""
+() => {
+  const R = s => { const e = document.querySelector(s); if (!e) return null; const st = getComputedStyle(e); if (st.display === 'none' || +st.opacity < .2) return null; const r = e.getBoundingClientRect(); return r.width && r.height ? r : null };
+  const hit = (a, b) => a && b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+  const inside = r => !r || (r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1);
+  const bad = [];
+  const enter = R('#ienter'), skip = R('#iskip'), pres = R('.ipres'), title = R('.ititle'), acts = R('.iacts');
+  if (!enter) bad.push('Enter button is not visible');
+  for (const [k, r] of [['Enter button', enter], ['Skip button', skip], ['Title', title], ['Actions', acts]]) {
+    if (r && !inside(r)) bad.push(`intro ${k} clipped (${Math.round(r.left)},${Math.round(r.top)}..${Math.round(r.right)},${Math.round(r.bottom)} in ${innerWidth}x${innerHeight})`);
+  }
+  if (hit(enter, skip)) bad.push('Enter overlaps Skip');
+  if (hit(acts, title)) bad.push('intro actions overlap title');
+  if (hit(acts, pres)) bad.push('intro actions overlap presents text');
+  return bad;
+}
+"""
+
+DOCK_JS = r"""
+() => {
+  const dock = document.getElementById('cinemaDock');
+  if (!dock || dock.hidden) return ['cinema dock is hidden'];
+  const bad = [];
+  const dr = dock.getBoundingClientRect();
+  if (dr.left < -1 || dr.top < -1 || dr.right > innerWidth + 1 || dr.bottom > innerHeight + 1) {
+    bad.push(`dock clipped (${Math.round(dr.left)}..${Math.round(dr.right)} in ${innerWidth})`);
+  }
+  const btns = [...dock.querySelectorAll('.cd-controls button')].filter(b => getComputedStyle(b).display !== 'none' && b.getBoundingClientRect().width > 0);
+  for (let i = 0; i < btns.length; i++) {
+    const a = btns[i].getBoundingClientRect();
+    if (a.left < dr.left - 1 || a.right > dr.right + 1) bad.push(`dock button ${btns[i].id} overflows dock`);
+    for (let j = i + 1; j < btns.length; j++) {
+      const b = btns[j].getBoundingClientRect();
+      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) {
+        bad.push(`dock buttons overlap: ${btns[i].id} x ${btns[j].id}`);
+      }
+    }
+  }
+  const hit = (a, b) => a && b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+  const snd = document.getElementById('snd');
+  if (snd && hit(dr, snd.getBoundingClientRect())) bad.push('dock overlaps sound button');
+  if (document.getElementById('spot') && !document.getElementById('spot').hidden) {
+    for (const sel of ['#spotM', '#spot .x', '#spotT', '#spotP', '#spotA', '#spotNext']) {
+      const el = document.querySelector(sel);
+      if (el && !el.hidden && getComputedStyle(el).display !== 'none' && hit(dr, el.getBoundingClientRect())) {
+        bad.push(`dock overlaps ${sel}`);
+      }
+    }
+  }
+  return bad;
+}
+"""
+
 
 # Each transition: the section, then the clicks that start it. The page is checked
 # several times while it animates, not only after it settles.
@@ -143,10 +196,20 @@ def run(base, shots, engine="chromium"):
         for vname, spec in VIEWS:
             ctx = browser.new_context(**device(p, spec, engine))
             page = ctx.new_page()
+            # 0. verify first-time intro entrance screen never clips or overlaps
+            page.goto(base, wait_until="domcontentloaded", timeout=90000)
+            time.sleep(1.0)
+            found = []
+            for b in page.evaluate(INTRO_JS):
+                found.append(f"intro early: {b}")
+            time.sleep(4.8)
+            for b in page.evaluate(INTRO_JS):
+                found.append(f"intro title: {b}")
+            if found:
+                page.screenshot(path=f"{shots}/{vname}-intro.png")
             page.goto(base + "?skipintro", wait_until="domcontentloaded", timeout=90000)
             time.sleep(3)  # layout and fonts; waiting for every video to load can stall WebKit
             page.evaluate("document.documentElement.style.scrollBehavior='auto'")
-            found = []
             depth, clearance = page.evaluate("""() => {
                 const panels = [...document.querySelectorAll('#ring .panel')];
                 const front = panels.findIndex(panel => panel.classList.contains('on'));
@@ -214,6 +277,19 @@ def run(base, shots, engine="chromium"):
             page.screenshot(path=f"{shots}/{vname}-player-vibecut.png")
             page.keyboard.press("Escape")
             time.sleep(0.4)
+            # 4. active cinema dock layout and player clearance
+            page.evaluate("scrollTo(0, 0); window.yr26tour.go(8)")
+            page.wait_for_selector("#spot", state="visible", timeout=6000)
+            page.evaluate("window.yr26tour.pause()")
+            time.sleep(0.5)
+            for b in page.evaluate(DOCK_JS):
+                found.append(f"dock in player: {b}")
+                page.screenshot(path=f"{shots}/{vname}-dock-player.png")
+            page.evaluate("window.yr26tour.go(0); window.yr26tour.pause()")
+            time.sleep(0.6)
+            for b in page.evaluate(DOCK_JS):
+                found.append(f"dock in hero: {b}")
+                page.screenshot(path=f"{shots}/{vname}-dock-hero.png")
             print(f"{engine} {vname}: {len(found)} issue(s)", flush=True)
             for f in found:
                 print("   ", f)
