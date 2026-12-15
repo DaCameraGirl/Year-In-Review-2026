@@ -464,24 +464,32 @@ def run(base):
         check("reduced motion manual next jumps immediately", page.evaluate("window.yr26tour.chapter().index === 1"))
         ctx.close()
 
-        # 11. full guided cinematic experience: Enter -> sound -> auto progression -> video ended -> controls -> replay
+        # 11. auto-starting guided cinema: auto-intro -> auto-tour -> discreet sound -> fluid orbit -> 21-clip reel -> highlight bursts -> controls -> replay
         ctx = browser.new_context(viewport={"width": 1366, "height": 840})
         page = ctx.new_page()
         page.on("console", lambda m: m.type == "error" and not m.text.startswith(IGNORED_CONSOLE) and errors.append(m.text))
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base, wait_until="domcontentloaded")
-        check("Enter button is visible on first visit", page.locator("#ienter").is_visible())
-        page.locator("#ienter").click()
-        page.wait_for_selector("#intro", state="detached", timeout=4000)
-        check("clicking Enter initiates sound and starts guided tour",
-              page.get_attribute("#snd", "aria-pressed") == "true"
-              and page.evaluate("window.yr26snd.on() && window.yr26tour.playing()")
+        check("opening titles play without requiring an Enter button",
+              page.locator("#intro").is_visible() and page.locator("#ienter").count() == 0 and page.locator("#iskip").is_visible())
+        page.wait_for_selector("#intro", state="detached", timeout=9000)
+        check("visual journey begins automatically after opening titles",
+              page.evaluate("window.yr26tour.playing() && window.yr26snd.on()")
               and page.locator("#cinemaDock").is_visible())
+        if page.evaluate("window.yr26snd.isBlocked()"):
+            check("discreet sound-enable control surfaces when browser blocks audio",
+                  page.locator("#snd.blocked").is_visible() and page.locator("#tourMute.blocked").is_visible())
+            page.locator("#tourMute").click()
+            time.sleep(0.2)
+            check("discreet sound control enables audio without interrupting tour",
+                  not page.evaluate("window.yr26snd.isBlocked()") and not page.evaluate("window.yr26snd.isMuted()") and page.evaluate("window.yr26tour.playing()"))
         first_poster = page.inner_text("#nowT")
-        time.sleep(4.6)
-        check("guided tour auto-advances 3D gallery frames",
-              page.inner_text("#nowT") != first_poster and "Frame" in page.inner_text("#tourName"),
-              f"{first_poster} -> {page.inner_text('#nowT')} ({page.inner_text('#tourName')})")
+        a_start = ring_angle(page)
+        time.sleep(2.6)
+        a_mid = ring_angle(page)
+        check("guided tour smoothly orbits 3D gallery frames",
+              abs(a_mid - a_start) > 6 and "Frame" in page.inner_text("#tourName"),
+              f"{a_start:.1f} -> {a_mid:.1f} deg ({page.inner_text('#tourName')})")
 
         # pause, resume, mute, volume, prev/next, chapter menu
         page.locator("#tourToggle").click()
@@ -503,42 +511,45 @@ def run(base):
         time.sleep(0.5)
         check("Prev chapter returns to Opening", page.inner_text("#tourIdx") == "1/21")
 
-        # chapter menu -> The Reel auto-starts
+        # chapter menu -> 21-clip fast-paced Reel auto-starts
         page.locator("#tourChapBtn").click()
         check("chapter menu lists all 21 chapters", page.locator("#tourMenu button[data-ch]").count() == 21)
         page.locator("#tourMenu button[data-ch='4']").click()
         page.wait_for_function("document.querySelector('#rlov').hidden === true", timeout=8000)
-        time.sleep(2.5)
-        check("guided tour auto-starts The Reel without clicking play",
-              page.evaluate("[...document.querySelectorAll('#rl video')].some(v => !v.paused && v.currentTime > 0)"))
+        time.sleep(2.4)
+        reel_first = page.inner_text("#rlcap b")
+        reel_ok = page.evaluate("[...document.querySelectorAll('#rl video')].some(v => !v.paused && v.currentTime > 0)")
+        time.sleep(3.8)
+        reel_second = page.inner_text("#rlcap b")
+        check("guided tour auto-starts fast-paced 21-clip Reel",
+              reel_ok and reel_first != reel_second, f"{reel_first} -> {reel_second}")
 
-        # RepoRoulette episodes: video completion ('ended') advances to next episode
+        # RepoRoulette episodes: plays 3.6s highlight burst and advances automatically
         page.evaluate("window.yr26tour.go(7)")
         page.wait_for_function("document.querySelector('#reel .vid.tour-active video') !== null", timeout=6000)
-        ep0_playing, ep0_st = video_playing(page, "#reel .vid:nth-child(1) video", wait=1.5)
-        page.evaluate("(() => { const v = document.querySelector('#reel .vid:nth-child(1) video'); if (v && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.25); })()")
-        page.wait_for_function("document.querySelector('#reel .vid:nth-child(2)').classList.contains('tour-active')", timeout=8000)
-        check("episode video completion advances to next episode", ep0_playing and page.locator("#reel .vid:nth-child(2).tour-active").count() == 1, str(ep0_st))
+        ep0_playing, ep0_st = video_playing(page, "#reel .vid:nth-child(1) video", wait=1.2)
+        page.wait_for_function("document.querySelector('#reel .vid:nth-child(2)').classList.contains('tour-active')", timeout=7000)
+        check("episode highlight burst advances automatically in ~3.6s", ep0_playing and page.locator("#reel .vid:nth-child(2).tour-active").count() == 1, str(ep0_st))
 
-        # Short films: opens in player and video completion ('ended') advances to next film
+        # Short films: plays 4.0s highlight burst and advances automatically without decision prompts
         page.evaluate("window.yr26tour.go(8)")
         page.wait_for_selector("#spot", state="visible", timeout=8000)
         film0_title = page.inner_text("#spotT")
-        film0_playing, film0_st = video_playing(page, "#spotM video", wait=1.5)
-        page.evaluate("(() => { const v = document.querySelector('#spotM video'); if (v && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.25); })()")
-        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(film0_title), timeout=8000)
+        film0_playing, film0_st = video_playing(page, "#spotM video", wait=1.2)
+        prompts_hidden = page.evaluate("getComputedStyle(document.querySelector('#spot .spot-acts')).display === 'none' && getComputedStyle(document.getElementById('spotTranscript')).display === 'none'")
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(film0_title), timeout=7000)
         film1_title = page.inner_text("#spotT")
-        check("short film completion advances to next film", film0_playing and film0_title != film1_title, f"{film0_title} -> {film1_title}")
+        check("short film highlight burst advances automatically without prompts",
+              film0_playing and prompts_hidden and film0_title != film1_title, f"{film0_title} -> {film1_title}")
 
-        # Primal Kingdom: opens without loop so video completion ('ended') advances to next clip
+        # Primal Kingdom: opens without loop and advances automatically after ~3.8s highlight
         page.evaluate("window.yr26tour.go(9)")
         page.wait_for_selector("#spot", state="visible", timeout=10000)
         pk0_title = page.inner_text("#spotT")
         pk0_loop = page.eval_on_selector("#spotM video", "v => v.loop")
-        pk0_playing, pk0_st = video_playing(page, "#spotM video", wait=1.5)
-        page.evaluate("(() => { const v = document.querySelector('#spotM video'); if (v && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.25); })()")
-        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(pk0_title), timeout=8000)
-        check("Primal Kingdom clip plays without loop and advances on ended",
+        pk0_playing, pk0_st = video_playing(page, "#spotM video", wait=1.2)
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(pk0_title), timeout=7000)
+        check("Primal Kingdom highlight plays without loop and advances automatically",
               pk0_playing and not pk0_loop and page.inner_text("#spotT") != pk0_title,
               f"{pk0_title} -> {page.inner_text('#spotT')} ({pk0_st})")
 
@@ -561,32 +572,19 @@ def run(base):
               page.inner_text("#tourIdx") == "1/21" and page.evaluate("scrollY < 100 && window.yr26tour.playing()"))
         ctx.close()
 
-        # 12. mobile guided tour check & skip-intro Guided tour sound check
-        ctx = browser.new_context(**phone)
-        page = ctx.new_page()
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(base + "?skipintro", wait_until="domcontentloaded")
-        page.evaluate("openSpot('vibecut', document.querySelector('#ring .panel:nth-child(3)'))")
-        page.wait_for_selector("#spot", state="visible", timeout=4000)
-        check("manual player hides idle tour dock so transcript stays unobstructed",
-              page.evaluate("getComputedStyle(document.getElementById('cinemaDock')).visibility === 'hidden'"))
-        close_spot(page)
-        page.locator("#tourStartBtn").tap()
-        time.sleep(0.5)
-        check("mobile Guided tour button turns on sound and starts tour",
-              page.get_attribute("#snd", "aria-pressed") == "true"
-              and page.evaluate("window.yr26snd.on() && !window.yr26snd.isMuted() && window.yr26tour.playing()"))
-        ctx.close()
-
+        # 12. mobile auto-start check & manual player hiding idle dock
         ctx = browser.new_context(**phone)
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base, wait_until="domcontentloaded")
-        page.locator("#ienter").tap()
-        page.wait_for_selector("#intro", state="detached", timeout=4000)
-        check("mobile Enter initiates sound and guided tour without overflow",
-              page.get_attribute("#snd", "aria-pressed") == "true"
-              and page.evaluate("window.yr26tour.playing() && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"))
+        page.wait_for_selector("#intro", state="detached", timeout=9000)
+        check("mobile auto-starts visual journey without overflow",
+              page.evaluate("window.yr26tour.playing() && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"))
+        page.evaluate("window.yr26tour.pause(); document.body.classList.remove('tour-on'); openSpot('vibecut', document.querySelector('#ring .panel:nth-child(3)'))")
+        page.wait_for_selector("#spot", state="visible", timeout=4000)
+        check("manual player hides idle tour dock so transcript stays unobstructed",
+              page.evaluate("getComputedStyle(document.getElementById('cinemaDock')).visibility === 'hidden'"))
+        close_spot(page)
         ctx.close()
 
         check("no console errors", not errors, "; ".join(errors[:3]))

@@ -99,12 +99,11 @@ INTRO_JS = r"""
   const hit = (a, b) => a && b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
   const inside = r => !r || (r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1);
   const bad = [];
-  const enter = R('#ienter'), skip = R('#iskip'), pres = R('.ipres'), title = R('.ititle'), acts = R('.iacts');
-  if (!enter) bad.push('Enter button is not visible');
-  for (const [k, r] of [['Enter button', enter], ['Skip button', skip], ['Title', title], ['Actions', acts]]) {
+  const skip = R('#iskip'), pres = R('.ipres'), title = R('.ititle'), acts = R('.iacts');
+  if (!skip) bad.push('Skip button is not visible');
+  for (const [k, r] of [['Skip button', skip], ['Title', title], ['Actions', acts]]) {
     if (r && !inside(r)) bad.push(`intro ${k} clipped (${Math.round(r.left)},${Math.round(r.top)}..${Math.round(r.right)},${Math.round(r.bottom)} in ${innerWidth}x${innerHeight})`);
   }
-  if (hit(enter, skip)) bad.push('Enter overlaps Skip');
   if (hit(acts, title)) bad.push('intro actions overlap title');
   if (hit(acts, pres)) bad.push('intro actions overlap presents text');
   return bad;
@@ -209,7 +208,7 @@ def run(base, shots, engine="chromium"):
                 page.screenshot(path=f"{shots}/{vname}-intro.png")
             page.goto(base + "?skipintro", wait_until="domcontentloaded", timeout=90000)
             time.sleep(3)  # layout and fonts; waiting for every video to load can stall WebKit
-            page.evaluate("document.documentElement.style.scrollBehavior='auto'")
+            page.evaluate("window.yr26tour?.pause(); document.documentElement.style.scrollBehavior='auto'")
             depth, clearance = page.evaluate("""() => {
                 const panels = [...document.querySelectorAll('#ring .panel')];
                 const front = panels.findIndex(panel => panel.classList.contains('on'));
