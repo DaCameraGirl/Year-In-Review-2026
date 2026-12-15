@@ -201,7 +201,7 @@ def run(base, shots, engine="chromium"):
             found = []
             for b in page.evaluate(INTRO_JS):
                 found.append(f"intro early: {b}")
-            time.sleep(4.8)
+            time.sleep(3.2)
             for b in page.evaluate(INTRO_JS):
                 found.append(f"intro title: {b}")
             if found:
