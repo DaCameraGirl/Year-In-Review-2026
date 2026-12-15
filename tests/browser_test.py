@@ -554,14 +554,30 @@ def run(base):
         page.evaluate("window.yr26tour.go(20)")
         page.wait_for_function("document.getElementById('odo').classList.contains('go')", timeout=8000)
         check("guided finale rolls 2026 to 2027 and activates credits",
-              page.locator("#odo.go").count() == 1 and page.locator("#credits.in").count() == 1)
+              page.locator("#odo.go").count() == 1 and page.locator("#credits.in").count() == 1 and page.locator("#finReplay").is_visible())
         page.locator("#tourReplay").click()
         time.sleep(1.0)
         check("Replay restarts guided tour from chapter 1 at top",
               page.inner_text("#tourIdx") == "1/21" and page.evaluate("scrollY < 100 && window.yr26tour.playing()"))
         ctx.close()
 
-        # 12. mobile guided tour check
+        # 12. mobile guided tour check & skip-intro Guided tour sound check
+        ctx = browser.new_context(**phone)
+        page = ctx.new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base + "?skipintro", wait_until="domcontentloaded")
+        page.evaluate("openSpot('vibecut', document.querySelector('#ring .panel:nth-child(3)'))")
+        page.wait_for_selector("#spot", state="visible", timeout=4000)
+        check("manual player hides idle tour dock so transcript stays unobstructed",
+              page.evaluate("getComputedStyle(document.getElementById('cinemaDock')).visibility === 'hidden'"))
+        close_spot(page)
+        page.locator("#tourStartBtn").tap()
+        time.sleep(0.5)
+        check("mobile Guided tour button turns on sound and starts tour",
+              page.get_attribute("#snd", "aria-pressed") == "true"
+              and page.evaluate("window.yr26snd.on() && !window.yr26snd.isMuted() && window.yr26tour.playing()"))
+        ctx.close()
+
         ctx = browser.new_context(**phone)
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
