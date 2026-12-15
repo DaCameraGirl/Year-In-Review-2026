@@ -197,11 +197,11 @@ def run(base, shots, engine="chromium"):
             page = ctx.new_page()
             # 0. verify first-time intro entrance screen never clips or overlaps
             page.goto(base, wait_until="domcontentloaded", timeout=90000)
-            time.sleep(1.0)
+            time.sleep(0.6)
             found = []
             for b in page.evaluate(INTRO_JS):
                 found.append(f"intro early: {b}")
-            time.sleep(3.2)
+            time.sleep(0.9)
             for b in page.evaluate(INTRO_JS):
                 found.append(f"intro title: {b}")
             if found:

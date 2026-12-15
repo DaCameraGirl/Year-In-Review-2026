@@ -312,14 +312,29 @@ def run(base):
         page.locator("#exnav button", has_text="Marisela").tap(); time.sleep(1.4)
         check("Marisela's Market room links to the live app", (page.get_attribute("#extx a", "href") or "").endswith("/MariselasMarket/"))
         page.locator("#rl").scroll_into_view_if_needed()
+        reel_durs = page.evaluate("window.yr26reel.durations()")
+        check("default highlight reel <= 50s while full-length reel preserved",
+              page.evaluate("window.yr26reel.mode() === 'highlight'") and reel_durs["highlight"] <= 50.0 and reel_durs["full"] > 60.0 and "Watch full-length reel" in page.inner_text("#rlfull"),
+              str(reel_durs))
         page.locator("#rlgo").tap(); time.sleep(2.5)
         c1 = page.text_content("#rlcap b")
         playing = page.evaluate("[...document.querySelectorAll('#rl video')].some(v=>!v.paused&&v.currentTime>0)")
-        time.sleep(3.8)
+        time.sleep(2.5)
         c2 = page.text_content("#rlcap b")
         check("the reel plays and cuts between clips", playing and c1 != c2, f"{c1} -> {c2}")
         page.locator("#rlpp").tap()
         check("the reel pauses", page.get_attribute("#rlpp", "aria-label") == "Resume the reel")
+        page.evaluate("window.yr26reel.stop()")
+        page.wait_for_selector("#rlfull", state="visible", timeout=4000)
+        page.locator("#rlfull").tap()
+        page.wait_for_function("window.yr26reel.mode() === 'full' && document.querySelector('#rlov').hidden === true", timeout=4000)
+        check("Watch full-length reel plays the preserved 65s cut",
+              page.evaluate("window.yr26reel.mode() === 'full' && window.yr26reel.durations().highlight <= 50.0 && window.yr26reel.durations().full > 60.0"))
+        check("links point to the full documentary showcase",
+              all(page.get_attribute(sel, "href") == "https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/"
+                  and "Watch the full documentary" in page.inner_text(sel)
+                  for sel in ["#heroDoc", "#rlDoc", "#finDoc"]))
+        page.locator("#rlpp").tap()
         page.locator("#bbtr").scroll_into_view_if_needed()
         page.locator("#bbtr button[data-s='2']").tap()
         page.locator("#bbm").scroll_into_view_if_needed(); time.sleep(2)
@@ -406,6 +421,7 @@ def run(base):
         page.add_init_script("Object.defineProperty(navigator, 'canShare', {value: undefined})")
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base + "?skipintro", wait_until="load")
+        page.evaluate("window.yr26tour?.pause()")
         page.locator("#ach button").first.scroll_into_view_if_needed()
         with page.expect_download(timeout=15000) as dl:
             page.locator("#ach button").first.click()
@@ -485,7 +501,7 @@ def run(base):
                   not page.evaluate("window.yr26snd.isBlocked()") and not page.evaluate("window.yr26snd.isMuted()") and page.evaluate("window.yr26tour.playing()"))
         first_poster = page.inner_text("#nowT")
         a_start = ring_angle(page)
-        time.sleep(2.6)
+        time.sleep(1.1)
         a_mid = ring_angle(page)
         check("guided tour smoothly orbits 3D gallery frames",
               abs(a_mid - a_start) > 6 and "Frame" in page.inner_text("#tourName"),
@@ -503,6 +519,7 @@ def run(base):
         page.locator("#tourVolBtn").click()
         page.locator("#dockVol").fill("45")
         check("dock volume slider syncs with sound control", page.input_value("#vol") == "45")
+        page.evaluate("window.yr26tour.go(0)")
         page.locator("#tourNext").click()
         page.wait_for_selector("#deck .card.tour-active", timeout=6000)
         check("Next chapter reaches Wrapped and activates cards",
@@ -511,44 +528,44 @@ def run(base):
         time.sleep(0.5)
         check("Prev chapter returns to Opening", page.inner_text("#tourIdx") == "1/21")
 
-        # chapter menu -> 21-clip fast-paced Reel auto-starts
+        # chapter menu -> high-speed tour Reel cut auto-starts
         page.locator("#tourChapBtn").click()
         check("chapter menu lists all 21 chapters", page.locator("#tourMenu button[data-ch]").count() == 21)
         page.locator("#tourMenu button[data-ch='4']").click()
         page.wait_for_function("document.querySelector('#rlov').hidden === true", timeout=8000)
-        time.sleep(2.4)
+        time.sleep(0.9)
         reel_first = page.inner_text("#rlcap b")
         reel_ok = page.evaluate("[...document.querySelectorAll('#rl video')].some(v => !v.paused && v.currentTime > 0)")
-        time.sleep(3.8)
+        time.sleep(1.8)
         reel_second = page.inner_text("#rlcap b")
-        check("guided tour auto-starts fast-paced 21-clip Reel",
+        check("guided tour auto-starts fast-paced Reel",
               reel_ok and reel_first != reel_second, f"{reel_first} -> {reel_second}")
 
-        # RepoRoulette episodes: plays 3.6s highlight burst and advances automatically
+        # RepoRoulette episodes: plays ~1.35s highlight burst and advances automatically
         page.evaluate("window.yr26tour.go(7)")
         page.wait_for_function("document.querySelector('#reel .vid.tour-active video') !== null", timeout=6000)
-        ep0_playing, ep0_st = video_playing(page, "#reel .vid:nth-child(1) video", wait=1.2)
-        page.wait_for_function("document.querySelector('#reel .vid:nth-child(2)').classList.contains('tour-active')", timeout=7000)
-        check("episode highlight burst advances automatically in ~3.6s", ep0_playing and page.locator("#reel .vid:nth-child(2).tour-active").count() == 1, str(ep0_st))
+        ep0_playing, ep0_st = video_playing(page, "#reel .vid:nth-child(1) video", wait=0.6)
+        page.wait_for_function("document.querySelector('#reel .vid:nth-child(3)').classList.contains('tour-active')", timeout=5000)
+        check("episode highlight burst advances automatically", ep0_playing and page.locator("#reel .vid:nth-child(3).tour-active").count() == 1, str(ep0_st))
 
-        # Short films: plays 4.0s highlight burst and advances automatically without decision prompts
+        # Short films: plays ~1.35s highlight burst and advances automatically without decision prompts
         page.evaluate("window.yr26tour.go(8)")
         page.wait_for_selector("#spot", state="visible", timeout=8000)
         film0_title = page.inner_text("#spotT")
-        film0_playing, film0_st = video_playing(page, "#spotM video", wait=1.2)
+        film0_playing, film0_st = video_playing(page, "#spotM video", wait=0.6)
         prompts_hidden = page.evaluate("getComputedStyle(document.querySelector('#spot .spot-acts')).display === 'none' && getComputedStyle(document.getElementById('spotTranscript')).display === 'none'")
-        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(film0_title), timeout=7000)
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(film0_title), timeout=5000)
         film1_title = page.inner_text("#spotT")
         check("short film highlight burst advances automatically without prompts",
               film0_playing and prompts_hidden and film0_title != film1_title, f"{film0_title} -> {film1_title}")
 
-        # Primal Kingdom: opens without loop and advances automatically after ~3.8s highlight
+        # Primal Kingdom: opens without loop and advances automatically
         page.evaluate("window.yr26tour.go(9)")
         page.wait_for_selector("#spot", state="visible", timeout=10000)
         pk0_title = page.inner_text("#spotT")
         pk0_loop = page.eval_on_selector("#spotM video", "v => v.loop")
-        pk0_playing, pk0_st = video_playing(page, "#spotM video", wait=1.2)
-        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(pk0_title), timeout=7000)
+        pk0_playing, pk0_st = video_playing(page, "#spotM video", wait=0.6)
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(pk0_title), timeout=5000)
         check("Primal Kingdom highlight plays without loop and advances automatically",
               pk0_playing and not pk0_loop and page.inner_text("#spotT") != pk0_title,
               f"{pk0_title} -> {page.inner_text('#spotT')} ({pk0_st})")
@@ -585,6 +602,19 @@ def run(base):
         check("manual player hides idle tour dock so transcript stays unobstructed",
               page.evaluate("getComputedStyle(document.getElementById('cinemaDock')).visibility === 'hidden'"))
         close_spot(page)
+        ctx.close()
+
+        # 13. end-to-end wall-clock duration: entire journey (intro + all 21 chapters) finishes in <= 55 seconds
+        ctx = browser.new_context(viewport={"width": 1366, "height": 840})
+        page = ctx.new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        t_start = time.monotonic()
+        page.goto(base, wait_until="domcontentloaded")
+        page.wait_for_function("window.yr26tour?.completed() === true", timeout=58000)
+        total_secs = time.monotonic() - t_start
+        check("entire presentation completes within 55 seconds max",
+              total_secs <= 55.0 and page.locator("#odo.go").count() == 1,
+              f"{total_secs:.2f}s (chapter {page.inner_text('#tourIdx')})")
         ctx.close()
 
         check("no console errors", not errors, "; ".join(errors[:3]))

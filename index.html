@@ -294,24 +294,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 /* cinematic opening */
 .intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse 80% 60% at 50% 55%,#0f1d45,#05080f 70%);display:none;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;gap:clamp(10px,2.5svh,24px);text-align:center;overflow:hidden;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 .js .intro{display:grid}.nointro .intro{display:none}
-.intro.out{opacity:0;transition:opacity .8s ease;pointer-events:none}
-.isweep{position:absolute;inset:-30%;background:linear-gradient(105deg,transparent 42%,#e3c88f1f 47%,#fff3d64d 50%,#e3c88f1f 53%,transparent 58%);transform:translateX(-75%);animation:isweep 2.8s .15s cubic-bezier(.5,0,.2,1) forwards;pointer-events:none}
+.intro.out{opacity:0;transition:opacity .4s ease;pointer-events:none}
+.isweep{position:absolute;inset:-30%;background:linear-gradient(105deg,transparent 42%,#e3c88f1f 47%,#fff3d64d 50%,#e3c88f1f 53%,transparent 58%);transform:translateX(-75%);animation:isweep 1.3s .05s cubic-bezier(.5,0,.2,1) forwards;pointer-events:none}
 @keyframes isweep{to{transform:translateX(75%)}}
 .ibox{position:relative;display:grid;place-items:center;z-index:2;max-width:92vw}
 .ilines,.ititle{grid-area:1/1}
-.ilines{animation:iout .55s 2.95s forwards}
-.ilines p{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,min(5.2vw,7svh),60px);line-height:1.15;color:var(--silver);opacity:0;transform:translateY(16px);animation:iin .75s cubic-bezier(.2,.8,.2,1) forwards}
-.ilines p:nth-child(1){animation-delay:.3s}.ilines p:nth-child(2){animation-delay:.95s}.ilines p:nth-child(3){animation-delay:1.6s;color:var(--gold)}
+.ilines{animation:iout .25s 1.02s forwards}
+.ilines p{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,min(5.2vw,7svh),60px);line-height:1.15;color:var(--silver);opacity:0;transform:translateY(16px);animation:iin .32s cubic-bezier(.2,.8,.2,1) forwards}
+.ilines p:nth-child(1){animation-delay:.08s}.ilines p:nth-child(2){animation-delay:.3s}.ilines p:nth-child(3){animation-delay:.52s;color:var(--gold)}
 @keyframes iin{to{opacity:1;transform:none}}
 @keyframes iout{to{opacity:0;transform:scale(.96);filter:blur(4px)}}
-.ititle{opacity:0;animation:ititle 1s 3.25s cubic-bezier(.2,.8,.2,1) forwards}
+.ititle{opacity:0;animation:ititle .42s 1.18s cubic-bezier(.2,.8,.2,1) forwards}
 .ititle span{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;line-height:.9}
 .ititle .metal{font-size:clamp(64px,min(17vw,24svh),210px)}
 .ititle .gold{font-size:clamp(26px,min(6vw,8svh),74px);margin-top:8px}
-.ititle i{display:block;height:2px;margin:clamp(12px,2.5svh,22px) auto 0;width:0;background:var(--champ);box-shadow:0 0 24px #e3c88f;animation:ihz .95s 3.65s ease-out forwards}
+.ititle i{display:block;height:2px;margin:clamp(12px,2.5svh,22px) auto 0;width:0;background:var(--champ);box-shadow:0 0 24px #e3c88f;animation:ihz .42s 1.38s ease-out forwards}
 @keyframes ititle{from{opacity:0;letter-spacing:.25em;filter:blur(10px)}to{opacity:1;letter-spacing:-.01em;filter:none}}
 @keyframes ihz{to{width:min(60vw,520px)}}
-.iacts{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(10px);animation:iin .9s .6s ease forwards}
+.iacts{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(10px);animation:iin .4s .15s ease forwards}
 .iacts-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
 .ienter{min-width:160px;justify-content:center;letter-spacing:.08em;text-transform:uppercase;font-size:15px;box-shadow:0 0 28px #e3c88f44,0 14px 30px -12px #000}
 .inote{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
@@ -432,12 +432,12 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 .odo{display:flex;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(96px,17vw,220px);line-height:1;color:var(--silver);margin-bottom:10px;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;transition:filter 1.2s}
 .odo>span{display:block;height:1em}
 .odo .dg{overflow:hidden}
-.odo .dg i{display:block;font-style:normal;height:1em;transition:transform 1.5s cubic-bezier(.75,0,.2,1)}
+.odo .dg i{display:block;font-style:normal;height:1em;transition:transform 1.0s cubic-bezier(.75,0,.2,1)}
 .odo .dg i+i{color:var(--gold)}
 .odo.go .dg i{transform:translateY(-100%)}
 .odo.go{filter:drop-shadow(0 0 28px #e3c88f55)}
 .credits{position:relative;height:330px;width:min(100%,540px);margin:6px auto 34px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
-.credits .roll{animation:roll 20s linear infinite;animation-play-state:paused}
+.credits .roll{animation:roll 14s linear infinite;animation-play-state:paused}
 .credits.in .roll{animation-play-state:running}
 .credits.in:hover .roll,.credits.in:focus-within .roll{animation-play-state:paused}
 @keyframes roll{from{transform:translateY(165px)}to{transform:translateY(-100%)}}
@@ -685,8 +685,11 @@ video::cue{background:#0a1020;color:#fff}
 .vid .media-error{position:absolute;bottom:62px;left:12px;right:12px;padding:6px 10px;background:#0a1020;color:var(--ink);border-radius:8px;pointer-events:none}
 .rl video{object-fit:contain}
 .rlcap{right:calc(5% + 52px);background:linear-gradient(90deg,#05080fe8,#05080f80 75%,transparent)}
-.rlov>div{padding:14px}
-.rlov h3{overflow-wrap:anywhere}
+.rlov>div{padding:12px}
+.rlov h3{font-size:clamp(30px,8vw,48px);margin-bottom:4px;overflow-wrap:anywhere}
+.rlov p{font-size:13px;margin-bottom:10px}
+.rlov .acts{gap:8px}
+.rlov .acts .btn{min-height:44px;padding:8px 12px;font-size:13px}
 .rlstatus{position:absolute;z-index:3;top:10%;left:5%;right:5%;color:var(--ink);text-align:center;text-shadow:0 1px 6px #000}
 @media(max-width:880px){
   .hero .wrap{gap:12px}
@@ -854,7 +857,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div>
 <h1><span class="metal">2026</span><span class="gold">built different.</span></h1>
 <p class="lede">I'm Angela, the developer behind DaCameraGirl. This year I created 140 GitHub repos, went back to school for my master's and got straight A's, and spent 525 hours rating AI models. Here's how it went.</p>
-<div class="acts"><a class="btn pri" href="#wrapped">See my year</a><a class="btn" href="#videos">Watch the episodes</a></div>
+<div class="acts"><a class="btn pri" href="#wrapped">See my year</a><a class="btn" href="#videos">Watch the episodes</a><a class="btn" id="heroDoc" href="https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/" target="_blank" rel="noopener">Watch the full documentary</a></div>
 </div>
 <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Rotating 3D gallery of my 2026 projects. Drag to spin, or use the arrow keys and Enter.">
 <div class="glow"></div>
@@ -921,7 +924,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div class="rule"></div>
 <p class="eyebrow">The reel</p>
 <h2>My year in forty seconds</h2>
-<p class="sub">Every frame is real footage from my own games, apps and films.</p>
+<p class="sub">Highlight version (42s cut) plays by default, or switch to the preserved 65s full-length reel anytime.</p>
 <div class="rl" id="rl">
 <div class="rlbg" id="rlbg" aria-hidden="true"></div>
 <video class="rla" muted playsinline preload="none" aria-hidden="true"></video><video class="rlb" muted playsinline preload="none" aria-hidden="true"></video>
@@ -930,7 +933,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div class="rlbar" aria-hidden="true"><i id="rlbar"></i></div>
 <button class="rlpp" id="rlpp" hidden aria-label="Pause the reel">&#10074;&#10074;</button>
 <p class="rlstatus" id="rlstatus" role="status" hidden></p>
-<div class="rlov" id="rlov"><div><h3><span class="metal">2026</span> <span class="gold">in motion</span></h3><p id="rlmsg">Muted footage. Add my soundtrack for the full effect.</p><div class="acts"><button class="btn pri" id="rlgo">&#9654; Play the reel</button><button class="btn" id="rlgs">Play with soundtrack</button></div></div></div>
+<div class="rlov" id="rlov"><div><h3><span class="metal">2026</span> <span class="gold">in motion</span></h3><p id="rlmsg">42s highlight reel plays by default. Add my soundtrack or watch the full-length 65s cut.</p><div class="acts"><button class="btn pri" id="rlgo">&#9654; Play highlight reel (42s)</button><button class="btn" id="rlgs">Play with soundtrack</button><button class="btn" id="rlfull">Watch full-length reel</button><a class="btn" id="rlDoc" href="https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/" target="_blank" rel="noopener">Watch the full documentary</a></div></div></div>
 </div>
 </div>
 </section>
@@ -1202,7 +1205,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <p class="ch">Original score</p><p>Generated live in your browser</p>
 <p class="ch">Coming in 2027</p><p>Built on the Beast</p>
 </div></div>
-<div class="fin-acts"><button class="btn pri" id="totop">Spin back to the top</button><button class="btn" id="finReplay">Replay guided cinema</button></div>
+<div class="fin-acts"><button class="btn pri" id="totop">Spin back to the top</button><button class="btn" id="finReplay">Replay guided cinema</button><a class="btn" id="finDoc" href="https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/" target="_blank" rel="noopener">Watch the full documentary</a></div>
 </div>
 </section>
 </main>
@@ -1210,7 +1213,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <footer class="band">
 <div class="wrap">
 <span>Created by Angela (DaCameraGirl), creator and studio director. AI collaborators: Cheetah, Claude and Dex. Numbers come from GitHub and Handshake AI as of December 2026.</span>
-<span><a href="https://github.com/DaCameraGirl">GitHub</a> · <a href="https://dacameragirl.github.io/links/">All my live links</a></span>
+<span><a href="https://github.com/DaCameraGirl">GitHub</a> · <a href="https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/" target="_blank" rel="noopener">Watch the full documentary</a> · <a href="https://dacameragirl.github.io/links/">All my live links</a></span>
 </div>
 </footer>
 
@@ -1806,27 +1809,29 @@ const pop=(x,y,n)=>{const c=C4[Math.floor(Math.random()*5)],c2=C4[Math.floor(Mat
 const fly=()=>{cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.22)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';let n=0;
   for(const p of parts){if(p.l<=0)continue;n++;p.x+=p.vx;p.y+=p.vy;p.vx*=.982;p.vy=p.vy*.982+.045;p.l-=p.d;cx.globalAlpha=Math.max(0,p.l)*(p.tw?.5+.5*Math.random():1);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
   cx.globalAlpha=1;if(n)requestAnimationFrame(fly);else{alive=false;parts=[];cx.clearRect(0,0,W,H)}};
-const show=()=>{size();const fr=fin.getBoundingClientRect(),o=odo.getBoundingClientRect(),oy=o.top-fr.top+o.height/2;
-  setTimeout(()=>{odo.classList.add('go');dispatchEvent(new Event('yr26:swell'))},350);
-  [[.5,oy,190,1500],[.22,oy-60,120,1950],[.78,oy-80,120,2250],[.36,oy+40,100,2700],[.64,oy+10,110,3050],[.5,oy-120,160,3600]].forEach(([fx,fy,n,t])=>setTimeout(()=>pop(W*fx,Math.max(40,fy),W<600?Math.round(n*.6):n),t))};
+const show=(fast=false)=>{size();const fr=fin.getBoundingClientRect(),o=odo.getBoundingClientRect(),oy=o.top-fr.top+o.height/2;
+  setTimeout(()=>{odo.classList.add('go');dispatchEvent(new Event('yr26:swell'))},fast?120:350);
+  const seq=fast?[[.5,oy,190,320],[.22,oy-60,120,580],[.78,oy-80,120,820],[.36,oy+40,100,1080],[.64,oy+10,110,1320],[.5,oy-120,160,1580]]:[[.5,oy,190,1500],[.22,oy-60,120,1950],[.78,oy-80,120,2250],[.36,oy+40,100,2700],[.64,oy+10,110,3050],[.5,oy-120,160,3600]];
+  seq.forEach(([fx,fy,n,t])=>setTimeout(()=>pop(W*fx,Math.max(40,fy),W<600?Math.round(n*.6):n),t))};
 if(cr){if(RM||!('IntersectionObserver' in window))cr.classList.add('in');else{const ic=new IntersectionObserver(es=>{cr.classList.toggle('in',es[0].isIntersecting)},{threshold:.3});ic.observe(cr)}}
 if(RM||!('IntersectionObserver' in window)){odo.classList.add('go')}
-else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!fired){fired=true;show();io.disconnect()}},{threshold:.6});io.observe(odo)}
-tourHooks.finaleShow=()=>{
+else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!fired){fired=true;show(false);io.disconnect()}},{threshold:.6});io.observe(odo)}
+tourHooks.finaleShow=(fast=false)=>{
   if(cr)cr.classList.add('in');
-  if(!fired){fired=true;if(RM)odo.classList.add('go');else show()}
+  if(!fired){fired=true;if(RM)odo.classList.add('go');else show(fast)}
 };
 tourHooks.finaleBurst=()=>{
   if(RM)return;
   size();const fr=fin.getBoundingClientRect(),achEl=document.getElementById('ach');
   const ay=achEl?Math.max(80,achEl.getBoundingClientRect().top-fr.top+achEl.offsetHeight*.3):H*.45;
-  [[.22,ay,110,0],[.78,ay-30,110,240],[.5,ay-70,150,480],[.35,ay-110,95,820],[.65,ay-90,95,1050]].forEach(([fx,fy,n,t])=>setTimeout(()=>pop(W*fx,Math.max(40,fy),W<600?Math.round(n*.6):n),t));
+  [[.22,ay,110,0],[.78,ay-30,110,180],[.5,ay-70,150,360],[.35,ay-110,95,580],[.65,ay-90,95,780]].forEach(([fx,fy,n,t])=>setTimeout(()=>pop(W*fx,Math.max(40,fy),W<600?Math.round(n*.6):n),t));
 };
-tourHooks.finaleAchPulse=()=>{
+tourHooks.finaleAchPulse=(fast=false)=>{
   const cards=[...document.querySelectorAll('#ach > div')];
+  const stepMs=fast?75:180,holdMs=fast?600:1100;
   cards.forEach((c,i)=>{
-    setTimeout(()=>c.classList.add('tour-pulse'),i*180);
-    setTimeout(()=>c.classList.remove('tour-pulse'),i*180+1100);
+    setTimeout(()=>c.classList.add('tour-pulse'),i*stepMs);
+    setTimeout(()=>c.classList.remove('tour-pulse'),i*stepMs+holdMs);
   });
 };
 tourHooks.finaleReset=()=>{
@@ -1849,7 +1854,7 @@ const finish=(startTour,fromGesture=false)=>{
   try{sessionStorage.setItem('yr26intro','1')}catch(e){}
   if(startTour&&fromGesture){window.yr26snd?.setMute(false);window.yr26snd?.set(true)}
   el.classList.add('out');document.body.style.overflow='';
-  setTimeout(()=>el.remove(),850);
+  setTimeout(()=>el.remove(),420);
   removeEventListener('keydown',key);
   if(startTour)window.yr26tour?.start();else window.yr26tour?.showIdleDock();
 };
@@ -1859,7 +1864,7 @@ const key=e=>{
 };
 addEventListener('keydown',key);
 if(skipBtn)skipBtn.onclick=()=>finish(true,true);
-autoTimer=setTimeout(()=>finish(true,false),5200);
+autoTimer=setTimeout(()=>finish(true,false),2100);
 skipBtn?.focus({preventScroll:true});
 })();
 
@@ -2176,7 +2181,7 @@ jr.addEventListener('click',e=>{const b=e.target.closest('.jt');if(!b)return;
 
 /* meet the builder: chapter lines wipe in */
 (()=>{const lis=[...document.querySelectorAll('#chap li')];if(!lis.length)return;
-tourHooks.revealBuilder=()=>lis.forEach((l,i)=>setTimeout(()=>l.classList.add('in'),RM?0:100+i*180));
+tourHooks.revealBuilder=(fast=false)=>lis.forEach((l,i)=>setTimeout(()=>l.classList.add('in'),RM?0:(fast?35+i*75:100+i*180)));
 tourHooks.builderReset=()=>{if(!RM)lis.forEach(l=>l.classList.remove('in'))};
 if(RM||!('IntersectionObserver' in window)){lis.forEach(l=>l.classList.add('in'));return}
 const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();lis.forEach((l,i)=>setTimeout(()=>l.classList.add('in'),200+i*260))},{threshold:.25});
@@ -2210,8 +2215,12 @@ const CL=[
 ];
 const src=c=>`assets/${c[0]}/${c[1]}.mp4`,post=c=>c[0]==='v'?`assets/p/${c[1]}.webp`:`assets/${c[0]}/${c[1]}.webp`;
 const V=[rl.querySelector('.rla'),rl.querySelector('.rlb')],bg=document.getElementById('rlbg'),cap=document.getElementById('rlcap'),bar=document.getElementById('rlbar'),ov=document.getElementById('rlov'),pp=document.getElementById('rlpp'),status=document.getElementById('rlstatus'),flash=document.getElementById('rlflash');
-const TOTAL=CL.reduce((sum,clip)=>sum+clip[3],0);
-let index=0,shown=-1,completed=0,state='idle',auto=false,frame=0;
+const FULL_REEL=CL;
+const HIGHLIGHT_REEL=CL.map(c=>[c[0],c[1],c[2],2.0,c[4],c[5]]);
+const TOUR_REEL=[0,1,2,20].map(i=>{const c=CL[i];return[c[0],c[1],c[2],1.1,c[4],c[5]]});
+const sumDur=list=>Number(list.reduce((s,c)=>s+c[3],0).toFixed(1));
+let activeMode='highlight',activeList=HIGHLIGHT_REEL,TOTAL=sumDur(HIGHLIGHT_REEL);
+let index=0,shown=-1,completed=0,state='idle',auto=false,frame=0,tourCutCap=0,tourWatch=0;
 const active=()=>V[index%2];
 const notify=text=>{if(status.textContent!==text)status.textContent=text;status.hidden=!text};
 const updateButton=()=>{
@@ -2224,24 +2233,28 @@ const load=(video,clip)=>{
   video.load();
 };
 const finish=failed=>{
+  clearTimeout(tourWatch);tourWatch=0;tourCutCap=0;
   const restoreFocus=document.activeElement===pp;
   state='idle';auto=false;cancelAnimationFrame(frame);
   V.forEach(video=>{video.pause();video.classList.remove('on');video.removeAttribute('src');video.load()});
   cap.classList.remove('show');notify('');pp.hidden=true;ov.hidden=false;
   if(!failed)ov.querySelector('h3').innerHTML='<span class="metal">2026.</span> <span class="gold">Built different.</span>';
-  document.getElementById('rlmsg').textContent=failed?'The reel could not load. Tap to try again.':'That was my year in motion.';
+  const wasFull=activeMode==='full';
+  document.getElementById('rlmsg').textContent=failed?'The reel could not load. Tap to try again.':(wasFull?'That was the preserved 65s full-length reel.':'That was the 42s highlight reel.');
   document.getElementById('rlgo').textContent=failed?'▶ Try again':'↻ Watch again';
+  const fullBtn=document.getElementById('rlfull');
+  if(fullBtn)fullBtn.textContent=wasFull?'↻ Watch full-length reel':'Watch full-length reel';
   if(restoreFocus)document.getElementById('rlgo').focus({preventScroll:true});
-  dispatchEvent(new CustomEvent('yr26:reel-complete',{detail:{failed:!!failed}}));
+  dispatchEvent(new CustomEvent('yr26:reel-complete',{detail:{failed:!!failed,mode:activeMode}}));
 };
 const advance=()=>{
-  active().pause();completed+=CL[index][3];index++;
-  if(index===CL.length){bar.style.width='100%';finish(false);return}
+  active().pause();completed+=activeList[index][3];index++;
+  if(index===activeList.length){bar.style.width='100%';finish(false);return}
   play();
 };
 const tickReel=()=>{
   if(state!=='play')return;
-  const video=active(),clip=CL[index];
+  const video=active(),clip=activeList[index];
   if(video.ended){advance();return}
   if(video.readyState>=2&&!video.seeking&&video.currentTime>=clip[2]){
     notify(video.readyState<3&&!video.ended?'Buffering…':'');
@@ -2251,10 +2264,6 @@ const tickReel=()=>{
       if(flash&&!RM&&index>0){flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go')}
       cap.classList.remove('show');void cap.offsetWidth;
       cap.querySelector('small').textContent=clip[5];cap.querySelector('b').textContent=clip[4];cap.classList.add('show');
-      if(index+1<CL.length){
-        const current=index;
-        setTimeout(()=>{if(state!=='idle'&&index===current)load(other,CL[current+1])},220);
-      }
     }
     const elapsed=Math.min(clip[3],video.currentTime-clip[2]);
     bar.style.width=(completed+elapsed)/TOTAL*100+'%';
@@ -2263,8 +2272,12 @@ const tickReel=()=>{
   frame=requestAnimationFrame(tickReel);
 };
 const play=()=>{
-  const video=active(),clip=CL[index];
+  const video=active(),clip=activeList[index];
   if(!video.src.endsWith('/'+src(clip)))load(video,clip);
+  if(index+1<activeList.length){
+    const other=V[(index+1)%2],nx=activeList[index+1];
+    if(!other.src.endsWith('/'+src(nx)))load(other,nx);
+  }
   if(shown!==index)notify('Loading footage…');
   state='play';updateButton();
   video.play().catch(error=>{
@@ -2276,16 +2289,27 @@ const play=()=>{
 };
 const pause=()=>{
   if(state!=='play')return;
+  clearTimeout(tourWatch);tourWatch=0;
   state='pause';active().pause();cancelAnimationFrame(frame);notify('');updateButton();
 };
-const start=(fromTour=false)=>{
+const start=(modeArg='highlight')=>{
+  const nextMode=(modeArg===true||modeArg==='tour')?'tour':(modeArg==='full'?'full':'highlight');
   episodeVideos.forEach(video=>{if(!video.paused)video.pause()});
-  index=0;shown=-1;completed=0;bar.style.width='0%';ov.hidden=true;pp.hidden=false;play();
-  if(!fromTour)pp.focus({preventScroll:true});
+  clearTimeout(tourWatch);tourWatch=0;
+  activeMode=nextMode;
+  activeList=nextMode==='tour'?TOUR_REEL:(nextMode==='full'?FULL_REEL:HIGHLIGHT_REEL);
+  TOTAL=sumDur(activeList);
+  tourCutCap=nextMode==='tour'?4800:0;
+  index=0;shown=-1;completed=0;bar.style.width='0%';ov.hidden=true;pp.hidden=false;
+  if(tourCutCap)tourWatch=setTimeout(()=>{if(state==='play')finish(false)},tourCutCap);
+  play();
+  if(nextMode!=='tour')pp.focus({preventScroll:true});
 };
 V.forEach(video=>video.addEventListener('error',()=>{if(state!=='idle'&&video===active())finish(true)}));
-document.getElementById('rlgo').onclick=()=>start(false);
-document.getElementById('rlgs').onclick=()=>{if(window.yr26snd&&!window.yr26snd.on())document.getElementById('snd').click();start(false)};
+document.getElementById('rlgo').onclick=()=>start('highlight');
+document.getElementById('rlgs').onclick=()=>{if(window.yr26snd&&!window.yr26snd.on())document.getElementById('snd').click();start('highlight')};
+const fullBtnEl=document.getElementById('rlfull');
+if(fullBtnEl)fullBtnEl.onclick=()=>{if(window.yr26snd&&!window.yr26snd.on()&&!window.yr26snd.userMuted?.())document.getElementById('snd').click();start('full')};
 pp.onclick=()=>{auto=false;if(state==='play')pause();else play()};
 addEventListener('yr26:foreground-media',()=>{auto=false;pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){auto=false;pause()}});
@@ -2293,11 +2317,12 @@ new IntersectionObserver(([entry])=>{
   if(entry.intersectionRatio<.25&&state==='play'){auto=true;pause()}
   else if(entry.intersectionRatio>=.25&&auto&&state==='pause'){auto=false;play()}
 },{threshold:.25}).observe(rl);
-tourHooks.reelStart=()=>start(true);
+tourHooks.reelStart=()=>start('tour');
 tourHooks.reelPause=()=>{auto=false;pause()};
 tourHooks.reelResume=()=>{if(state==='pause')play()};
 tourHooks.reelStop=()=>{if(state!=='idle')finish(false)};
 tourHooks.reelState=()=>state;
+window.yr26reel={mode:()=>activeMode,durations:()=>({highlight:sumDur(HIGHLIGHT_REEL),full:sumDur(FULL_REEL),tour:sumDur(TOUR_REEL)}),playHighlight:()=>start('highlight'),playFull:()=>start('full'),stop:()=>{if(state!=='idle')finish(false)}};
 })();
 
 /* studio exhibition */
@@ -2465,12 +2490,12 @@ if(!RM){
 (()=>{const bx=document.getElementById('beastx'),st=document.getElementById('bst');if(!bx)return;
 const fin=()=>{['s1','s2','s3','s4'].forEach(c=>bx.classList.add(c));st.textContent='Ready for the next chapter'};
 let beastStarted=false;
-const runBeast=()=>{
+const runBeast=(fast=false)=>{
   if(beastStarted)return;beastStarted=true;
   if(RM){fin();return}
-  bx.classList.add('s1');setTimeout(()=>{bx.classList.add('s2');st.textContent='Spinning up'},700);
-  setTimeout(()=>{bx.classList.add('s3');dispatchEvent(new Event('yr26:power'))},2400);
-  setTimeout(()=>{bx.classList.add('s4');st.textContent='Ready for the next chapter'},3300);
+  bx.classList.add('s1');setTimeout(()=>{bx.classList.add('s2');st.textContent='Spinning up'},fast?240:700);
+  setTimeout(()=>{bx.classList.add('s3');dispatchEvent(new Event('yr26:power'))},fast?720:2400);
+  setTimeout(()=>{bx.classList.add('s4');st.textContent='Ready for the next chapter'},fast?1120:3300);
 };
 tourHooks.beastPowerUp=runBeast;
 tourHooks.beastReset=()=>{if(!RM){beastStarted=false;['s1','s2','s3','s4'].forEach(c=>bx.classList.remove(c));st.textContent='Power on'}};
@@ -2499,6 +2524,16 @@ const SVG_MUTED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 let active=false,paused=false,finished=false,runId=0,chapIdx=0,subLabel='',scrollRaf=0,dimTimer=0;
 let resumeWaiters=[],clipSkipper=null,activeVideo=null,cleanups=[],scrollResolver=null;
+let fullTour=false,tourT0=0,pauseT0=0,pausedMsTotal=0;
+const TOUR_CAP_MS=44500;
+const tourElapsed=()=>fullTour?Math.max(0,(paused?pauseT0:performance.now())-tourT0-pausedMsTotal):0;
+const fitMs=(ms,minMs=90)=>{
+  if(!fullTour)return ms;
+  const rem=TOUR_CAP_MS-tourElapsed();
+  if(rem<=3500&&chapIdx<20)return Math.min(ms,Math.max(45,Math.round(minMs*.6)));
+  if(chapIdx<20&&rem<13000)return Math.min(ms,Math.max(minMs,Math.round(ms*.4)));
+  return ms;
+};
 
 const alive=id=>active&&runId===id;
 const onCleanup=fn=>cleanups.push(fn);
@@ -2514,12 +2549,12 @@ const waitUnpaused=id=>new Promise(res=>{
   resumeWaiters.push(res);
 });
 const wait=(ms,id)=>new Promise(async res=>{
-  let rem=ms;
+  let rem=fitMs(ms,60);
   while(rem>0&&alive(id)){
     if(paused)await waitUnpaused(id);
     if(!alive(id)){res(false);return}
     const t0=performance.now();
-    await new Promise(r=>setTimeout(r,Math.min(rem,120)));
+    await new Promise(r=>setTimeout(r,Math.min(rem,90)));
     if(!paused)rem-=performance.now()-t0;
   }
   res(alive(id));
@@ -2537,12 +2572,13 @@ const targetScrollY=(target,block='start')=>{
   }
   return Math.max(0,scrollY+r.top-navH-14);
 };
-const smoothScrollTo=(target,duration=1250,id=runId,block='start')=>new Promise(res=>{
+const smoothScrollTo=(target,duration=420,id=runId,block='start')=>new Promise(res=>{
   cancelScroll();
+  const dur=fitMs(duration,180);
   const dest=Math.min(targetScrollY(target,block),Math.max(0,document.documentElement.scrollHeight-innerHeight));
   const startY=scrollY,diff=dest-startY;
   const jump=y=>{try{scrollTo({top:y,behavior:'instant'})}catch(e){scrollTo(0,y)}};
-  if(RM||duration<=0||Math.abs(diff)<6){jump(dest);res(alive(id));return}
+  if(RM||dur<=0||Math.abs(diff)<6){jump(dest);res(alive(id));return}
   scrollResolver=res;
   const t0=performance.now();
   let lastNow=t0,pausedMs=0;
@@ -2553,14 +2589,14 @@ const smoothScrollTo=(target,duration=1250,id=runId,block='start')=>new Promise(
     if(!alive(id)){finishScroll(false);return}
     if(paused){pausedMs+=now-lastNow;lastNow=now;scrollRaf=requestAnimationFrame(step);return}
     lastNow=now;
-    const q=Math.min(1,(now-t0-pausedMs)/duration);
+    const q=Math.min(1,(now-t0-pausedMs)/dur);
     jump(startY+diff*ease(q));
     if(q<1)scrollRaf=requestAnimationFrame(step);
     else finishScroll(true);
   };
   scrollRaf=requestAnimationFrame(step);
 });
-const ensureInView=(el,id=runId,duration=850,block='center')=>{
+const ensureInView=(el,id=runId,duration=360,block='center')=>{
   if(!el)return Promise.resolve(alive(id));
   const navH=document.querySelector('nav')?.offsetHeight||0;
   const r=el.getBoundingClientRect();
@@ -2568,16 +2604,18 @@ const ensureInView=(el,id=runId,duration=850,block='center')=>{
   return smoothScrollTo(el,duration,id,block);
 };
 
-const waitForHighlight=(video,id,startSec=0,maxMs=3800,allowSkip=false)=>new Promise(async res=>{
+const waitForHighlight=(video,id,startSec=0,maxMs=1350,allowSkip=false)=>new Promise(async res=>{
   if(!video||!alive(id)){res(false);return}
+  const burstMs=fitMs(maxMs,580);
+  const totalCapMs=burstMs+600;
   activeVideo=video;
   if(spotNext)spotNext.hidden=!allowSkip;
   window.yr26snd?.applyVideo(video);
-  let settled=false,stallCheck=0,playedMs=0,lastTick=performance.now(),seekApplied=false;
+  let settled=false,stallCheck=0,playedMs=0,totalWaitMs=0,lastTick=performance.now(),seekApplied=false;
   const seekPeak=()=>{
     if(seekApplied||!isFinite(video.duration)||video.duration<=0)return;
     seekApplied=true;
-    const maxStart=Math.max(0,video.duration-(maxMs/1000)-.4);
+    const maxStart=Math.max(0,video.duration-(burstMs/1000)-.4);
     const target=Math.min(Math.max(0,startSec),maxStart);
     if(target>0.2&&Math.abs(video.currentTime-target)>0.4)video.currentTime=target;
   };
@@ -2605,18 +2643,20 @@ const waitForHighlight=(video,id,startSec=0,maxMs=3800,allowSkip=false)=>new Pro
     const now=performance.now(),dt=now-lastTick;lastTick=now;
     if(!alive(id)){done();return}
     if(paused){return}
+    totalWaitMs+=dt;
+    if(totalWaitMs>=totalCapMs){done();return}
     if(video.ended){done();return}
     if(video.paused){
-      if(video.currentTime===0&&video.readyState<2){bootMs+=dt;if(bootMs>=8000)done()}
+      if(video.currentTime===0&&video.readyState<2){bootMs+=dt;if(bootMs>=1300)done()}
       return;
     }
     bootMs=0;
-    if(video.currentTime===lastT&&video.readyState<2){stuckMs+=dt;if(stuckMs>=8000)done()}
+    if(video.currentTime===lastT&&video.readyState<2){stuckMs+=dt;if(stuckMs>=1300)done()}
     else{
       lastT=video.currentTime;stuckMs=0;
-      if(!video.seeking){playedMs+=dt;if(maxMs>0&&playedMs>=maxMs)done()}
+      if(!video.seeking){playedMs+=dt;if(burstMs>0&&playedMs>=burstMs)done()}
     }
-  },250);
+  },150);
   if(paused)await waitUnpaused(id);
   if(!alive(id)){done();return}
   video.play().catch(err=>{
@@ -2630,11 +2670,11 @@ const waitForHighlight=(video,id,startSec=0,maxMs=3800,allowSkip=false)=>new Pro
 
 const chapters=[
   {id:'hero',name:'Opening & 3D gallery',run:async id=>{
-    await smoothScrollTo(0,RM?0:700,id);
-    if(!(await wait(RM?300:450,id)))return;
+    await smoothScrollTo(0,RM?0:200,id);
+    if(!(await wait(RM?80:120,id)))return;
     const nowEl=document.getElementById('now');
     if(nowEl&&nowEl.getBoundingClientRect().bottom>innerHeight-68){
-      if(!(await smoothScrollTo(document.getElementById('stage'),750,id,'center')))return;
+      if(!(await smoothScrollTo(document.getElementById('stage'),320,id,'center')))return;
     }
     const n=tourHooks.ringCount||14;
     if(RM){
@@ -2642,41 +2682,41 @@ const chapters=[
         if(!alive(id))return;
         setSub(`Frame ${i+1}/${n} · ${tourHooks.ringTitle?.(i)||''}`);
         tourHooks.ringGoTo?.(i);
-        if(!(await wait(450,id)))return;
+        if(!(await wait(140,id)))return;
       }
     }else if(tourHooks.ringOrbit){
-      await tourHooks.ringOrbit(()=>alive(id),()=>paused,11000,fi=>{
+      await tourHooks.ringOrbit(()=>alive(id),()=>paused,fitMs(2400,1400),fi=>{
         if(alive(id))setSub(`Frame ${fi+1}/${n} · ${tourHooks.ringTitle?.(fi)||''}`);
       });
     }
     setSub('');
-    await wait(RM?150:200,id);
+    await wait(80,id);
   }},
   {id:'wrapped',name:'My 2026, wrapped',run:async id=>{
     const sec=document.getElementById('wrapped');
-    if(!(await smoothScrollTo(sec,1400,id)))return;
-    if(!(await wait(450,id)))return;
+    if(!(await smoothScrollTo(sec,400,id)))return;
+    if(!(await wait(120,id)))return;
     const n=tourHooks.deckCount||9;
     for(let i=0;i<n;i++){
       if(!alive(id))return;
       setSub(`Card ${i+1}/${n}`);
       tourHooks.deckFocus?.(i);
-      if(!(await wait(950,id)))return;
+      if(!(await wait(120,id)))return;
     }
     tourHooks.deckFocus?.(-1);
     setSub('');
   }},
   {id:'builder',name:'Meet the builder',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('builder'),1150,id)))return;
-    tourHooks.revealBuilder?.();
-    if(!(await wait(1800,id)))return;
-    if(!(await ensureInView(document.getElementById('chap'),id,750,'center')))return;
-    await wait(2100,id);
+    if(!(await smoothScrollTo(document.getElementById('builder'),360,id)))return;
+    tourHooks.revealBuilder?.(true);
+    if(!(await wait(450,id)))return;
+    if(!(await ensureInView(document.getElementById('chap'),id,280,'center')))return;
+    await wait(450,id);
   }},
   {id:'family',name:'The studio family',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('family'),1150,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('family'),360,id)))return;
     tourHooks.familyReveal?.();
-    if(!(await wait(950,id)))return;
+    if(!(await wait(180,id)))return;
     const members=['Claude','Angela','Cheetah','Dex','Chloe'];
     for(let i=0;i<members.length;i++){
       if(!alive(id))return;
@@ -2684,20 +2724,15 @@ const chapters=[
       setSub(m);
       tourHooks.familyAim?.(m);
       if(m==='Chloe')tourHooks.chloeSurprise?.();
-      if(!(await wait(m==='Chloe'?1800:1400,id)))return;
+      if(!(await wait(m==='Chloe'?340:180,id)))return;
     }
     tourHooks.familyAim?.(null);
     setSub('');
-    const whoEl=document.querySelector('#family .who');
-    if(whoEl&&whoEl.getBoundingClientRect().bottom>innerHeight-76){
-      if(!(await smoothScrollTo(whoEl,750,id,'center')))return;
-      await wait(900,id);
-    }
   }},
   {id:'highlight',name:'The reel',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('rl'),1200,id,'center')))return;
+    if(!(await smoothScrollTo(document.getElementById('rl'),380,id,'center')))return;
     dispatchEvent(new Event('yr26:power'));
-    if(!(await wait(200,id)))return;
+    if(!(await wait(80,id)))return;
     await new Promise(res=>{
       let finishedReel=false;
       const onDone=()=>{if(finishedReel)return;finishedReel=true;removeEventListener('yr26:reel-complete',onDone);res()};
@@ -2707,58 +2742,55 @@ const chapters=[
     });
   }},
   {id:'expo',name:'Studio exhibition',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('expo'),1150,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('expo'),360,id)))return;
     const n=tourHooks.expoCount||6;
     for(let i=0;i<n;i++){
       if(!alive(id))return;
       setSub(`Room ${i+1}/${n}`);
       tourHooks.expoShow?.(i);
-      if(!(await wait(i<2?2400:1900,id)))return;
+      if(!(await wait(220,id)))return;
     }
     setSub('');
   }},
   {id:'behind',name:'Behind the build',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('behind'),1150,id)))return;
-    if(!(await ensureInView(document.getElementById('bbpanel'),id,700,'center')))return;
+    if(!(await smoothScrollTo(document.getElementById('behind'),360,id)))return;
+    if(!(await ensureInView(document.getElementById('bbpanel'),id,260,'center')))return;
     const builds=tourHooks.behindBuilds||[];
-    const keySteps=[1,2];
-    for(let p=0;p<builds.length;p++){
-      for(const s of keySteps){
-        if(!alive(id)||!builds[p]?.steps[s])return;
-        setSub(`${builds[p].name} · ${s+1}/${builds[p].steps.length}`);
-        tourHooks.behindSelect?.(p,s);
-        if(!(await wait(2100,id)))return;
-      }
+    for(let p=0;p<Math.min(2,builds.length);p++){
+      const s=builds[p]?.steps[2]?2:0;
+      if(!alive(id)||!builds[p]?.steps[s])return;
+      setSub(`${builds[p].name} · ${s+1}/${builds[p].steps.length}`);
+      tourHooks.behindSelect?.(p,s);
+      if(!(await wait(550,id)))return;
     }
     setSub('');
   }},
   {id:'videos',name:'RepoRoulette episodes',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('reel'),1150,id,'center')))return;
-    if(!(await wait(250,id)))return;
-    const featured=[0,1,2,3,6];
-    const peaks={0:6,1:5,2:19,3:5,6:6};
+    if(!(await smoothScrollTo(document.getElementById('reel'),360,id,'center')))return;
+    const featured=[0,2];
+    const peaks={0:6,2:19};
     onCleanup(()=>tourHooks.episodeFocus?.(-1));
     for(let k=0;k<featured.length;k++){
       const i=featured[k];
       if(!alive(id))return;
+      if(k+1<featured.length){const nxt=tourHooks.episodeEl?.(featured[k+1]);if(nxt)nxt.preload='auto'}
       const title=tourHooks.episodeTitle?.(i);
       setSub(title?`Highlight ${k+1}/${featured.length} · ${title}`:`${k+1}/${featured.length}`);
       tourHooks.episodeFocus?.(i);
       const vid=tourHooks.episodeEl?.(i);
       if(vid){
         if(vid.error)vid.load();
-        await waitForHighlight(vid,id,peaks[i]||5,3400,false);
+        await waitForHighlight(vid,id,peaks[i]||5,1350,false);
       }
-      if(!(await wait(120,id)))return;
+      if(!(await wait(60,id)))return;
     }
     tourHooks.episodeFocus?.(-1);
     setSub('');
   }},
   {id:'films',name:'Short films',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('films'),1150,id)))return;
-    if(!(await wait(400,id)))return;
-    const featured=[0,1,15,22,23];
-    const peaks={0:6,1:5,15:6,22:6,23:6};
+    if(!(await smoothScrollTo(document.getElementById('films'),360,id)))return;
+    const featured=[0,1];
+    const peaks={0:6,1:5};
     onCleanup(()=>closeSpot(true));
     for(let k=0;k<featured.length;k++){
       const i=featured[k];
@@ -2766,30 +2798,18 @@ const chapters=[
       const title=tourHooks.filmTitle?.(i);
       setSub(title?`Highlight ${k+1}/${featured.length} · ${title}`:`${k+1}/${featured.length}`);
       const vid=tourHooks.openFilm?.(i,true);
-      if(vid)await waitForHighlight(vid,id,peaks[i]||5,3800,false);
-      if(!(await wait(120,id)))return;
+      if(vid)await waitForHighlight(vid,id,peaks[i]||5,1350,false);
+      if(!(await wait(60,id)))return;
     }
     closeSpot(true);
     setSub('');
   }},
   {id:'primal',name:'Primal Kingdom',run:async id=>{
     const sec=document.getElementById('primal');
-    if(!(await smoothScrollTo(sec,1150,id)))return;
+    if(!(await smoothScrollTo(sec,360,id)))return;
     dispatchEvent(new Event('yr26:power'));
-    if(!(await wait(1900,id)))return;
-    const pkSteps=sec?.querySelector('.pksteps');
-    if(pkSteps&&pkSteps.getBoundingClientRect().bottom>innerHeight+20){
-      if(!(await smoothScrollTo(pkSteps,700,id,'center')))return;
-      if(!(await wait(1300,id)))return;
-    }
-    const stills=sec?.querySelector('.pkstills');
-    if(stills){
-      if(!(await smoothScrollTo(stills,700,id,'center')))return;
-      const maxL=Math.max(0,stills.scrollWidth-stills.clientWidth);
-      if(maxL>20&&!RM){stills.scrollTo({left:maxL,behavior:'smooth'});await wait(1300,id);stills.scrollTo({left:0,behavior:'smooth'})}
-      else await wait(700,id);
-    }
-    const clips=[['crimson',2],['sanctuary',4],['rootfall',5],['guardian',6]];
+    if(!(await wait(320,id)))return;
+    const clips=[['crimson',2],['guardian',6]];
     onCleanup(()=>closeSpot(true));
     for(let i=0;i<clips.length;i++){
       if(!alive(id))return;
@@ -2797,153 +2817,131 @@ const chapters=[
       const src=document.querySelector(`.pkmain[data-v="${key}"],.pkc[data-v="${key}"]`);
       setSub(src?.dataset.t?`${i+1}/${clips.length} · ${src.dataset.t}`:`${i+1}/${clips.length}`);
       const vid=tourHooks.openPrimalOnce?.(key);
-      if(vid)await waitForHighlight(vid,id,peak,3500,false);
-      if(!(await wait(120,id)))return;
+      if(vid)await waitForHighlight(vid,id,peak,1350,false);
+      if(!(await wait(60,id)))return;
     }
     closeSpot(true);
     setSub('');
   }},
   {id:'journey',name:'Road through 2026',run:async id=>{
     const sec=document.getElementById('journey'),lis=[...document.querySelectorAll('#jr > li')];
-    if(!(await smoothScrollTo(sec,1150,id)))return;
-    if(!(await wait(500,id)))return;
-    for(let i=0;i<lis.length;i++){
+    if(!(await smoothScrollTo(sec,360,id)))return;
+    const stops=lis.filter((li,i)=>i===0||li.classList.contains('key')||li.querySelector('#beastx'));
+    for(let k=0;k<stops.length;k++){
       if(!alive(id))return;
-      setSub(`${i+1}/${lis.length}`);
-      const li=lis[i];
-      await smoothScrollTo(li,480,id,'center');
-      tourHooks.journeyLight?.(i);
-      const hasBeast=li.querySelector('#beastx');
-      if(hasBeast){
-        tourHooks.beastPowerUp?.();
-        if(!(await wait(3500,id)))return;
+      const li=stops[k],idx=lis.indexOf(li);
+      setSub(`${k+1}/${stops.length}`);
+      await smoothScrollTo(li,220,id,'center');
+      tourHooks.journeyLight?.(idx);
+      if(li.querySelector('#beastx')){
+        tourHooks.beastPowerUp?.(true);
+        if(!(await wait(1250,id)))return;
       }else{
-        const ms=li.classList.contains('key')?1250:750;
-        if(!(await wait(ms,id)))return;
+        if(!(await wait(160,id)))return;
       }
     }
     tourHooks.journeyLight?.(lis.length-1);
     setSub('');
   }},
   {id:'timeline',name:'Monthly timeline',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('timeline'),1100,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('timeline'),340,id)))return;
     tourHooks.timelineGrow?.();
-    await wait(2700,id);
+    await wait(750,id);
   }},
   {id:'sky',name:'My GitHub sky',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('sky'),1100,id)))return;
-    if(!(await wait(800,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('sky'),360,id)))return;
     const skyc=document.getElementById('skyc');
-    if(!(await ensureInView(skyc,id,700,'center')))return;
-    const picks=[0,1,2,3,7];
+    if(!(await ensureInView(skyc,id,260,'center')))return;
+    const picks=[0,2];
     onCleanup(()=>tourHooks.skyClear?.());
     for(let k=0;k<picks.length;k++){
       const i=picks[k];
       if(!alive(id))return;
       setSub(`Constellation ${k+1}/${picks.length}`);
       tourHooks.skySelCon?.(i);
-      if(skyc&&skyc.clientHeight>innerHeight*.75&&tourHooks.skyConY){
-        const r=skyc.getBoundingClientRect(),cy=r.top+tourHooks.skyConY(i);
-        if(cy<110||cy>innerHeight-110)await smoothScrollTo(scrollY+cy-innerHeight/2,550,id);
-      }
-      if(!(await wait(1750,id)))return;
+      if(!(await wait(420,id)))return;
     }
     setSub('Repo spotlight');
     tourHooks.skyDiscover?.();
-    if(!(await wait(1900,id)))return;
+    if(!(await wait(580,id)))return;
     tourHooks.skyClear?.();
     setSub('');
   }},
   {id:'stack',name:'Stack & 3D models',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('stack'),1100,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('stack'),360,id)))return;
     tourHooks.langsGrow?.();
-    if(!(await wait(1600,id)))return;
-    if(!(await ensureInView(document.getElementById('langs'),id,650,'center')))return;
-    if(!(await wait(1300,id)))return;
+    if(!(await wait(450,id)))return;
     const mgal=document.getElementById('mgal');
-    if(mgal&&!(await smoothScrollTo(mgal,750,id,'center')))return;
-    const n=tourHooks.modelCount||3;
+    if(mgal&&!(await smoothScrollTo(mgal,280,id,'center')))return;
     onCleanup(()=>tourHooks.modelClose?.());
-    for(let i=0;i<n;i++){
-      if(!alive(id))return;
-      const cardEl=tourHooks.modelEl?.(i);
-      if(cardEl&&!(await ensureInView(cardEl,id,550,'center')))return;
-      setSub(`3D Model ${i+1}/${n}`);
-      await tourHooks.modelOpen?.(i);
-      if(!(await wait(RM?1600:3200,id)))return;
-    }
+    setSub('3D Model 1/3');
+    await Promise.race([tourHooks.modelOpen?.(0),wait(1600,id)]);
+    if(!(await wait(RM?350:800,id)))return;
     tourHooks.modelClose?.();
     setSub('Tools & engines');
     const tech=document.getElementById('tech');
-    if(tech&&!(await smoothScrollTo(tech,750,id,'center')))return;
-    await wait(2000,id);
+    if(tech&&!(await smoothScrollTo(tech,260,id,'center')))return;
+    await wait(380,id);
     setSub('');
   }},
   {id:'school',name:'Back in school',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('school'),1050,id)))return;
-    if(!(await wait(1500,id)))return;
-    if(!(await ensureInView(document.querySelector('#school .grades'),id,600,'center')))return;
-    await wait(1500,id);
+    if(!(await smoothScrollTo(document.getElementById('school'),320,id)))return;
+    if(!(await ensureInView(document.querySelector('#school .grades'),id,220,'center')))return;
+    await wait(680,id);
   }},
   {id:'work',name:'Handshake AI work',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('work'),1050,id)))return;
-    await wait(2600,id);
+    if(!(await smoothScrollTo(document.getElementById('work'),320,id)))return;
+    await wait(700,id);
   }},
   {id:'bridge',name:'Study, evaluate, build',run:async id=>{
     const br=document.querySelector('.bridge');
-    if(!(await smoothScrollTo(br,1050,id)))return;
+    if(!(await smoothScrollTo(br,320,id)))return;
     br?.querySelector('.route')?.classList.add('in-view');
-    if(!(await wait(1400,id)))return;
-    if(!(await ensureInView(br?.querySelector('.route'),id,600,'center')))return;
-    await wait(1400,id);
+    await wait(680,id);
   }},
   {id:'ai',name:'AI crew',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('ai'),1050,id)))return;
-    if(!(await wait(1900,id)))return;
-    if(!(await ensureInView(document.querySelector('#ai .flow'),id,650,'center')))return;
-    await wait(2100,id);
+    if(!(await smoothScrollTo(document.getElementById('ai'),320,id)))return;
+    if(!(await ensureInView(document.querySelector('#ai .flow'),id,220,'center')))return;
+    await wait(720,id);
   }},
   {id:'projects',name:'Projects I built',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('projects'),1050,id)))return;
-    if(!(await wait(1100,id)))return;
-    const filters=tourHooks.projectFilters||['all'];
+    if(!(await smoothScrollTo(document.getElementById('projects'),320,id)))return;
+    const picks=['games','ai','family'];
     onCleanup(()=>tourHooks.projectFilter?.('all'));
-    for(let i=1;i<filters.length;i++){
+    for(let i=0;i<picks.length;i++){
       if(!alive(id))return;
-      setSub(filters[i]);
-      tourHooks.projectFilter?.(filters[i]);
-      if(!(await wait(1100,id)))return;
+      setSub(picks[i]);
+      tourHooks.projectFilter?.(picks[i]);
+      if(!(await wait(260,id)))return;
     }
     tourHooks.projectFilter?.('all');
     setSub('');
-    await wait(700,id);
+    await wait(140,id);
   }},
   {id:'next',name:'Going into 2027',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('next'),1050,id)))return;
-    if(!(await wait(1700,id)))return;
-    if(!(await ensureInView(document.querySelector('#next li:last-child'),id,600,'center')))return;
-    await wait(1500,id);
+    if(!(await smoothScrollTo(document.getElementById('next'),320,id)))return;
+    await wait(700,id);
   }},
   {id:'finale',name:'2027 finale & credits',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('fin'),1350,id)))return;
-    tourHooks.finaleShow?.();
-    if(!(await wait(4400,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('fin'),380,id)))return;
+    tourHooks.finaleShow?.(true);
+    if(!(await wait(900,id)))return;
     const ach=document.getElementById('ach');
-    if(ach&&!(await ensureInView(ach,id,750,'center')))return;
+    if(ach)await ensureInView(ach,id,240,'center');
     tourHooks.finaleBurst?.();
-    tourHooks.finaleAchPulse?.();
-    if(!(await wait(3200,id)))return;
+    tourHooks.finaleAchPulse?.(true);
+    if(!(await wait(550,id)))return;
     const cr=document.getElementById('credits');
     if(cr){
       setSub('End credits');
-      await smoothScrollTo(cr,900,id,'center');
-      if(!(await wait(RM?3000:11500,id)))return;
+      await smoothScrollTo(cr,240,id,'center');
+      if(!(await wait(RM?450:750,id)))return;
     }
     tourHooks.finaleBurst?.();
     dispatchEvent(new Event('yr26:swell'));
     setSub('');
-    await smoothScrollTo(document.querySelector('footer'),950,id);
-    await wait(1800,id);
+    await smoothScrollTo(document.querySelector('footer'),240,id);
+    await wait(250,id);
   }}
 ];
 
@@ -2990,6 +2988,7 @@ const showIdleDock=()=>{
 const runFrom=async startIndex=>{
   const myId=++runId;
   active=true;paused=false;finished=false;subLabel='';
+  fullTour=startIndex===0;tourT0=performance.now();pauseT0=0;pausedMsTotal=0;
   document.body.classList.add('tour-on');
   dock.hidden=false;startBtn.hidden=true;ctrls.hidden=false;
   closePopups();tourHooks.revealAll?.();
@@ -3011,7 +3010,7 @@ const start=(idx=0)=>{
 };
 const pause=()=>{
   if(!active||paused||finished)return;
-  paused=true;
+  paused=true;pauseT0=performance.now();
   if(activeVideo&&!activeVideo.paused)activeVideo.pause();
   if(tourHooks.reelState?.()==='play')tourHooks.reelPause?.();
   updateUI();bumpActivity();
@@ -3020,7 +3019,7 @@ const resume=()=>{
   if(!active)return;
   if(finished){replay();return}
   if(!paused)return;
-  paused=false;
+  paused=false;if(pauseT0)pausedMsTotal+=performance.now()-pauseT0;pauseT0=0;
   if(activeVideo&&activeVideo.paused)activeVideo.play().catch(()=>{});
   if(tourHooks.reelState?.()==='pause')tourHooks.reelResume?.();
   wakePauseWaiters();updateUI();bumpActivity();
@@ -3075,7 +3074,7 @@ document.querySelector('nav')?.addEventListener('click',e=>{if(e.target.closest(
 const yieldToManual=()=>{if(active&&!paused&&!finished)pause()};
 addEventListener('wheel',yieldToManual,{passive:true});
 addEventListener('touchmove',e=>{if(!e.target.closest('#cinemaDock,#spot'))yieldToManual()},{passive:true});
-['#stage','#rprev','#rnext','#nowGo','#prev','#nextb','#vprev','#vnext','#rlgo','#rlgs'].forEach(sel=>{
+['#stage','#rprev','#rnext','#nowGo','#prev','#nextb','#vprev','#vnext','#rlgo','#rlgs','#rlfull'].forEach(sel=>{
   const el=document.querySelector(sel);
   el?.addEventListener('pointerdown',yieldToManual,{passive:true});
   el?.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Enter',' '].includes(e.key))yieldToManual()});
