@@ -310,7 +310,7 @@ def run(base):
         ok = page.evaluate("(()=>{const v=document.querySelector('#exst .exm.cur video');return !!v&&!v.paused&&v.currentTime>0})()")
         check("exhibition room footage plays", ok)
         page.locator("#exnav button", has_text="Marisela").tap(); time.sleep(1.4)
-        check("Marisela's Market room links to the live app", (page.get_attribute("#extx a", "href") or "").endswith("/MariselasMarket/"))
+        check("Marisela's Market room links to its code", (page.get_attribute("#extx a", "href") or "") == "https://github.com/DaCameraGirl/MariselasMarket")
         page.locator("#rl").scroll_into_view_if_needed()
         reel_durs = page.evaluate("window.yr26reel.durations()")
         check("default highlight reel <= 50s while full-length reel preserved",
@@ -480,7 +480,7 @@ def run(base):
         check("reduced motion manual next jumps immediately", page.evaluate("window.yr26tour.chapter().index === 1"))
         ctx.close()
 
-        # 11. auto-starting guided cinema: auto-intro -> auto-tour -> discreet sound -> fluid orbit -> 21-clip reel -> highlight bursts -> controls -> replay
+        # 11. auto-starting guided cinema: auto-intro -> 7 chapter highlight edition -> sound fallback -> fluid orbit -> natural pace reel -> full showcase chapters -> controls -> replay
         ctx = browser.new_context(viewport={"width": 1366, "height": 840})
         page = ctx.new_page()
         page.on("console", lambda m: m.type == "error" and not m.text.startswith(IGNORED_CONSOLE) and errors.append(m.text))
@@ -519,16 +519,16 @@ def run(base):
         page.locator("#tourVolBtn").click()
         page.locator("#dockVol").fill("45")
         check("dock volume slider syncs with sound control", page.input_value("#vol") == "45")
-        page.evaluate("window.yr26tour.go(0)")
+        page.evaluate("window.yr26tour.start(0)")
         page.locator("#tourNext").click()
         page.wait_for_selector("#deck .card.tour-active", timeout=6000)
         check("Next chapter reaches Wrapped and activates cards",
-              page.inner_text("#tourIdx") == "2/21" and page.locator("#deck .card.tour-active").count() == 1)
+              page.inner_text("#tourIdx") == "2/7" and page.locator("#deck .card.tour-active").count() == 1)
         page.locator("#tourPrev").click()
         time.sleep(0.5)
-        check("Prev chapter returns to Opening", page.inner_text("#tourIdx") == "1/21")
+        check("Prev chapter returns to Opening", page.inner_text("#tourIdx") == "1/7")
 
-        # chapter menu -> high-speed tour Reel cut auto-starts
+        # chapter menu -> the full showcase from the Reel chapter, cut at natural pace
         page.locator("#tourChapBtn").click()
         check("chapter menu lists all 21 chapters", page.locator("#tourMenu button[data-ch]").count() == 21)
         page.locator("#tourMenu button[data-ch='4']").click()
@@ -536,25 +536,25 @@ def run(base):
         time.sleep(0.9)
         reel_first = page.inner_text("#rlcap b")
         reel_ok = page.evaluate("[...document.querySelectorAll('#rl video')].some(v => !v.paused && v.currentTime > 0)")
-        time.sleep(1.8)
+        time.sleep(3.6)
         reel_second = page.inner_text("#rlcap b")
-        check("guided tour auto-starts fast-paced Reel",
+        check("guided tour auto-starts the natural pace Reel",
               reel_ok and reel_first != reel_second, f"{reel_first} -> {reel_second}")
 
-        # RepoRoulette episodes: plays ~1.35s highlight burst and advances automatically
+        # RepoRoulette episodes: plays a short highlight at real speed and advances automatically
         page.evaluate("window.yr26tour.go(7)")
         page.wait_for_function("document.querySelector('#reel .vid.tour-active video') !== null", timeout=6000)
         ep0_playing, ep0_st = video_playing(page, "#reel .vid:nth-child(1) video", wait=0.6)
-        page.wait_for_function("document.querySelector('#reel .vid:nth-child(3)').classList.contains('tour-active')", timeout=5000)
+        page.wait_for_function("document.querySelector('#reel .vid:nth-child(3)').classList.contains('tour-active')", timeout=10000)
         check("episode highlight burst advances automatically", ep0_playing and page.locator("#reel .vid:nth-child(3).tour-active").count() == 1, str(ep0_st))
 
-        # Short films: plays ~1.35s highlight burst and advances automatically without decision prompts
+        # Short films: plays a short highlight at real speed and advances automatically without decision prompts
         page.evaluate("window.yr26tour.go(8)")
         page.wait_for_selector("#spot", state="visible", timeout=8000)
         film0_title = page.inner_text("#spotT")
         film0_playing, film0_st = video_playing(page, "#spotM video", wait=0.6)
         prompts_hidden = page.evaluate("getComputedStyle(document.querySelector('#spot .spot-acts')).display === 'none' && getComputedStyle(document.getElementById('spotTranscript')).display === 'none'")
-        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(film0_title), timeout=5000)
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(film0_title), timeout=10000)
         film1_title = page.inner_text("#spotT")
         check("short film highlight burst advances automatically without prompts",
               film0_playing and prompts_hidden and film0_title != film1_title, f"{film0_title} -> {film1_title}")
@@ -565,7 +565,7 @@ def run(base):
         pk0_title = page.inner_text("#spotT")
         pk0_loop = page.eval_on_selector("#spotM video", "v => v.loop")
         pk0_playing, pk0_st = video_playing(page, "#spotM video", wait=0.6)
-        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(pk0_title), timeout=5000)
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(pk0_title), timeout=10000)
         check("Primal Kingdom highlight plays without loop and advances automatically",
               pk0_playing and not pk0_loop and page.inner_text("#spotT") != pk0_title,
               f"{pk0_title} -> {page.inner_text('#spotT')} ({pk0_st})")
@@ -586,7 +586,7 @@ def run(base):
         page.locator("#tourReplay").click()
         time.sleep(1.0)
         check("Replay restarts guided tour from chapter 1 at top",
-              page.inner_text("#tourIdx") == "1/21" and page.evaluate("scrollY < 100 && window.yr26tour.playing()"))
+              page.inner_text("#tourIdx") == "1/7" and page.evaluate("scrollY < 100 && window.yr26tour.playing()"))
         ctx.close()
 
         # 12. mobile auto-start check & manual player hiding idle dock
@@ -604,7 +604,7 @@ def run(base):
         close_spot(page)
         ctx.close()
 
-        # 13. end-to-end wall-clock duration: entire journey (intro + all 21 chapters) finishes in <= 55 seconds
+        # 13. end-to-end wall-clock duration: the guided highlight edition (intro + 7 chapters, reel included) finishes in about 50 seconds
         ctx = browser.new_context(viewport={"width": 1366, "height": 840})
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -612,7 +612,7 @@ def run(base):
         page.goto(base, wait_until="domcontentloaded")
         page.wait_for_function("window.yr26tour?.completed() === true", timeout=58000)
         total_secs = time.monotonic() - t_start
-        check("entire presentation completes within 55 seconds max",
+        check("guided highlight edition completes within 55 seconds of page load",
               total_secs <= 55.0 and page.locator("#odo.go").count() == 1,
               f"{total_secs:.2f}s (chapter {page.inner_text('#tourIdx')})")
         ctx.close()
