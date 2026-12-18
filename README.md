@@ -32,7 +32,7 @@ My 2026 year in review as an interactive, cinematic web page, with its own look 
 
 Plain HTML, CSS and JavaScript in `index.html`, no build step and no paid assets. Images and videos live in `assets/` (`v/` episodes, `f/` short films, `p/` posters, `pk/` Primal Kingdom clips and renders, `x/` exhibition footage and stills, `m/` 3D models, all shrunk for the web). 3D models load through Google's model-viewer only when someone taps one, and only one runs at a time. On phones the star skies stay still and the ring pauses when it's off screen. `assets/og.jpg` is the preview image shown when the link is shared. The project list, timeline, sky and cards all render from small arrays in the script, so adding a project means adding one line to the `pj` array. Add `?skipintro` to the address to skip the opening titles.
 
-Numbers come from my GitHub account, my RepoRoulette Studio records and my Handshake AI recap as of December 2026. Every live link was checked on December 13 and again on December 18, 2026. Marisela's Market links to its code until its app is published.
+Numbers come from my GitHub account, my RepoRoulette Studio records and my Handshake AI recap as of December 2026. Every live link was checked on December 13 and again on December 18, 2026. Marisela's Market links to its live app at https://mariselasmarket.com.
 
 ## Run it locally
 
