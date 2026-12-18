@@ -934,7 +934,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div class="rlbar" aria-hidden="true"><i id="rlbar"></i></div>
 <button class="rlpp" id="rlpp" hidden aria-label="Pause the reel">&#10074;&#10074;</button>
 <p class="rlstatus" id="rlstatus" role="status" hidden></p>
-<div class="rlov" id="rlov"><div><h3><span class="metal">2026</span> <span class="gold">in motion</span></h3><p id="rlmsg">Real footage, real speed, with my original soundtrack wherever your browser allows sound.</p><div class="acts"><button class="btn pri" id="rlgo">&#9654; Play highlight reel (44s)</button><button class="btn" id="rlfull">Watch full-length reel (65s)</button><a class="btn" id="rlDoc" href="https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/" target="_blank" rel="noopener">Watch the full documentary</a></div></div></div>
+<div class="rlov" id="rlov"><div><h3><span class="metal">2026</span> <span class="gold">in motion</span></h3><p id="rlmsg">Real footage, real speed, with my original soundtrack wherever your browser allows sound.</p><div class="acts"><button class="btn pri" id="rlgo">&#9654; Play highlight reel (44s)</button><button class="btn" id="rlfull">Watch full length reel (65s)</button><a class="btn" id="rlDoc" href="https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/" target="_blank" rel="noopener">Watch the full documentary</a></div></div></div>
 </div>
 </div>
 </section>
@@ -2248,7 +2248,7 @@ const finish=failed=>{
   document.getElementById('rlmsg').textContent=failed?'The reel could not load. Tap to try again.':(wasFull?'That was the full length reel.':'That was the highlight reel. The full length cut and the full documentary are right here.');
   document.getElementById('rlgo').textContent=failed?'▶ Try again':'↻ Watch again';
   const fullBtn=document.getElementById('rlfull');
-  if(fullBtn)fullBtn.textContent=(wasFull?'↻ ':'')+`Watch full-length reel (${Math.round(sumDur(FULL_REEL))}s)`;
+  if(fullBtn)fullBtn.textContent=(wasFull?'↻ ':'')+`Watch full length reel (${Math.round(sumDur(FULL_REEL))}s)`;
   if(restoreFocus)document.getElementById('rlgo').focus({preventScroll:true});
   dispatchEvent(new CustomEvent('yr26:reel-complete',{detail:{failed:!!failed,mode:activeMode}}));
 };
@@ -2320,8 +2320,8 @@ const fullBtnEl=document.getElementById('rlfull');
 if(fullBtnEl)fullBtnEl.onclick=()=>{soundOn();start('full')};
 {const hs=Math.round(sumDur(HIGHLIGHT_REEL)),fs=Math.round(sumDur(FULL_REEL));
  document.getElementById('rlgo').textContent=`▶ Play highlight reel (${hs}s)`;
- if(fullBtnEl)fullBtnEl.textContent=`Watch full-length reel (${fs}s)`;
- const sub=document.getElementById('rlsub');if(sub)sub.textContent=`Real footage at real speed. The ${hs} second highlight reel plays by default, and the ${fs} second full-length reel is always one tap away.`}
+ if(fullBtnEl)fullBtnEl.textContent=`Watch full length reel (${fs}s)`;
+ const sub=document.getElementById('rlsub');if(sub)sub.textContent=`Real footage at real speed. The ${hs} second highlight reel plays by default, and the ${fs} second full length reel is always one tap away.`}
 pp.onclick=()=>{auto=false;if(state==='play')pause();else play()};
 addEventListener('yr26:foreground-media',()=>{auto=false;pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){auto=false;pause()}});

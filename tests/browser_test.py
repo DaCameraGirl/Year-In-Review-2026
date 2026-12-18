@@ -313,8 +313,8 @@ def run(base):
         check("Marisela's Market room links to the live app", (page.get_attribute("#extx a", "href") or "") == "https://mariselasmarket.com")
         page.locator("#rl").scroll_into_view_if_needed()
         reel_durs = page.evaluate("window.yr26reel.durations()")
-        check("default highlight reel <= 50s while full-length reel preserved",
-              page.evaluate("window.yr26reel.mode() === 'highlight'") and reel_durs["highlight"] <= 50.0 and reel_durs["full"] > 60.0 and "Watch full-length reel" in page.inner_text("#rlfull"),
+        check("default highlight reel <= 50s while full length reel preserved",
+              page.evaluate("window.yr26reel.mode() === 'highlight'") and reel_durs["highlight"] <= 50.0 and reel_durs["full"] > 60.0 and "Watch full length reel" in page.inner_text("#rlfull"),
               str(reel_durs))
         page.locator("#rlgo").tap(); time.sleep(2.5)
         c1 = page.text_content("#rlcap b")
@@ -328,7 +328,7 @@ def run(base):
         page.wait_for_selector("#rlfull", state="visible", timeout=4000)
         page.locator("#rlfull").tap()
         page.wait_for_function("window.yr26reel.mode() === 'full' && document.querySelector('#rlov').hidden === true", timeout=4000)
-        check("Watch full-length reel plays the preserved 65s cut",
+        check("Watch full length reel plays the preserved 65s cut",
               page.evaluate("window.yr26reel.mode() === 'full' && window.yr26reel.durations().highlight <= 50.0 && window.yr26reel.durations().full > 60.0"))
         check("links point to the full documentary showcase",
               all(page.get_attribute(sel, "href") == "https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/"
