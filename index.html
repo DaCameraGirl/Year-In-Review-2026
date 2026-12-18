@@ -2289,7 +2289,7 @@ const play=()=>{
   state='play';updateButton();
   video.play().catch(error=>{
     if(error.name==='AbortError'||state!=='play'||video!==active())return;
-    if(error.name==='NotAllowedError'){pause();notify('Tap play to continue.')}
+    if(error.name==='NotAllowedError'){if(activeMode==='tour'){finish(false);return}pause();notify('Tap play to continue.')}
     else finish(true);
   });
   frame=requestAnimationFrame(tickReel);
@@ -2537,7 +2537,7 @@ const SVG_UNMUTED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const SVG_MUTED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
 
 let active=false,paused=false,finished=false,runId=0,chapIdx=0,subLabel='',scrollRaf=0,dimTimer=0;
-let resumeWaiters=[],clipSkipper=null,activeVideo=null,cleanups=[],scrollResolver=null;
+let resumeWaiters=[],clipSkipper=null,activeVideo=null,cleanups=[],scrollResolver=null,lastTourTarget=null;
 /* path: the chapter order being played. The guided highlight edition (HL_PATH) plays after the opening titles;
    choosing a chapter from the menu plays it in full and continues through the rest (ALL_PATH from there). */
 let path=[],pos=0,brief=true;
@@ -2582,24 +2582,26 @@ const targetScrollY=(target,block='start')=>{
   return Math.max(0,scrollY+r.top-navH-14);
 };
 const smoothScrollTo=(target,duration=900,id=runId,block='start')=>new Promise(res=>{
-  cancelScroll();
+  cancelScroll();lastTourTarget={t:target,b:block};
   const dur=duration;
   const dest=Math.min(targetScrollY(target,block),Math.max(0,document.documentElement.scrollHeight-innerHeight));
-  const startY=scrollY,diff=dest-startY;
-  const jump=y=>{try{scrollTo({top:y,behavior:'instant'})}catch(e){scrollTo(0,y)}};
+  let startY=scrollY,diff=dest-startY;
+  const jump=y=>{try{scrollTo({top:y,behavior:'instant'})}catch(e){const h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,y);h.style.scrollBehavior=b}};
   if(RM||dur<=0||Math.abs(diff)<6){jump(dest);res(alive(id));return}
   scrollResolver=res;
-  const t0=performance.now();
-  let lastNow=t0,pausedMs=0;
+  let t0=performance.now(),lastNow=t0,pausedMs=0,lastY=startY,heldHere=false;
   const ease=t=>t<.5?16*t*t*t*t*t:1-Math.pow(-2*t+2,5)/2;
   const finishScroll=ok=>{scrollRaf=0;if(scrollResolver===res)scrollResolver=null;res(ok)};
   const step=now=>{
     scrollRaf=0;
     if(!alive(id)){finishScroll(false);return}
-    if(paused){pausedMs+=now-lastNow;lastNow=now;scrollRaf=requestAnimationFrame(step);return}
+    if(paused){pausedMs+=now-lastNow;lastNow=now;heldHere=true;scrollRaf=requestAnimationFrame(step);return}
     lastNow=now;
+    /* if the visitor scrolled while the tour was paused, glide on from where they are instead of jumping back */
+    if(heldHere){heldHere=false;if(Math.abs(scrollY-lastY)>4){const d2=Math.min(targetScrollY(target,block),Math.max(0,document.documentElement.scrollHeight-innerHeight));startY=scrollY;diff=d2-startY;t0=now;pausedMs=0}}
     const q=Math.min(1,(now-t0-pausedMs)/dur);
-    jump(startY+diff*ease(q));
+    lastY=startY+diff*ease(q);
+    jump(lastY);
     if(q<1)scrollRaf=requestAnimationFrame(step);
     else finishScroll(true);
   };
@@ -2753,6 +2755,9 @@ const chapters=[
       addEventListener('yr26:reel-complete',onDone);
       onCleanup(()=>{removeEventListener('yr26:reel-complete',onDone);if(!finishedReel){finishedReel=true;tourHooks.reelStop?.();res()}});
       tourHooks.reelStart?.(brief?'tour':'highlight');
+      /* if a phone blocks the footage (low power mode, data saver) the tour still moves on */
+      const ds=window.yr26reel?.durations?.()||{};
+      wait(Math.round(((brief?ds.tour:ds.highlight)||45)*1000)+9000,id).then(()=>{if(!finishedReel){finishedReel=true;removeEventListener('yr26:reel-complete',onDone);tourHooks.reelStop?.();res()}});
     });
   }},
   {id:'expo',name:'Studio exhibition',run:async id=>{
@@ -3017,7 +3022,7 @@ const showIdleDock=()=>{
 };
 
 const runFrom=async(newPath,startPos=0,isBrief=true)=>{
-  const myId=++runId;
+  const myId=++runId;clearHold();
   path=newPath;brief=isBrief;
   active=true;paused=false;finished=false;subLabel='';
   document.body.classList.add('tour-on');
@@ -3052,7 +3057,7 @@ const resume=()=>{
   if(!active)return;
   if(finished){replay();return}
   if(!paused)return;
-  paused=false;
+  clearHold();paused=false;
   if(activeVideo&&activeVideo.paused)activeVideo.play().catch(()=>{});
   if(tourHooks.reelState?.()==='pause')tourHooks.reelResume?.();
   wakePauseWaiters();updateUI();bumpActivity();
@@ -3113,12 +3118,45 @@ addEventListener('yr26:spot-closed-by-user',()=>{
   if(active&&!paused&&!finished){pause();if(clipSkipper)clipSkipper()}
 });
 document.querySelector('nav')?.addEventListener('click',e=>{if(e.target.closest('a')&&active&&!paused&&!finished)pause()});
-const yieldToManual=()=>{if(active&&!paused&&!finished)pause()};
+const yieldToManual=()=>{if(active&&!paused&&!finished){touchHold=false;clearTimeout(holdTimer);pause()}};
 addEventListener('wheel',yieldToManual,{passive:true});
-addEventListener('touchmove',e=>{if(!e.target.closest('#cinemaDock,#spot'))yieldToManual()},{passive:true});
+/* On phones and tablets a swipe or scroll only holds the tour. Once the screen has been left alone for a few seconds
+   it glides back to where it was and carries on, so visitors can look around without fighting it. */
+let touchHold=false,holdTimer=0,gliding=0;
+function clearHold(){touchHold=false;clearTimeout(holdTimer);if(gliding){cancelAnimationFrame(gliding);gliding=0}}
+const HOLD_IDLE_MS=RM?9000:6000;
+const userMediaPlaying=()=>[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted&&v!==activeVideo)||(tourHooks.reelState?.()==='play'&&window.yr26reel?.mode?.()!=='tour'&&chapters[chapIdx]?.id!=='highlight');
+const armHold=()=>{clearTimeout(holdTimer);holdTimer=setTimeout(endHold,HOLD_IDLE_MS)};
+const holdForTouch=()=>{
+  if(gliding){cancelAnimationFrame(gliding);gliding=0}
+  if(touchHold){armHold();return}
+  if(!active||paused||finished)return;
+  pause();touchHold=true;armHold();
+};
+const endHold=()=>{
+  if(!touchHold||!active||finished||!paused){touchHold=false;return}
+  if(userMediaPlaying()||document.body.classList.contains('spot-open')&&!activeVideo){armHold();return}
+  /* glide back to the chapter before picking up, unless a tour scroll is mid flight (that one glides on by itself) */
+  const goal=!scrollRaf&&lastTourTarget?Math.min(targetScrollY(lastTourTarget.t,lastTourTarget.b),Math.max(0,document.documentElement.scrollHeight-innerHeight)):scrollY;
+  const from=scrollY,diff=goal-from;
+  const done=()=>{gliding=0;if(!touchHold)return;resume()};
+  if(RM||Math.abs(diff)<8){if(Math.abs(diff)>=8)scrollTo(0,goal);done();return}
+  const t0=performance.now(),dur=Math.min(1100,500+Math.abs(diff)*.4);
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const tick=now=>{const q=Math.min(1,(now-t0)/dur);const y=from+diff*ease(q);
+    try{scrollTo({top:y,behavior:'instant'})}catch(e){const h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,y);h.style.scrollBehavior=b}
+    if(q<1)gliding=requestAnimationFrame(tick);else done()};
+  gliding=requestAnimationFrame(tick);
+};
+const onTouchMove=e=>{if(!e.target.closest('#cinemaDock,#spot'))holdForTouch()};
+addEventListener('touchmove',onTouchMove,{passive:true});
+addEventListener('touchstart',e=>{if(touchHold&&!e.target.closest('#cinemaDock'))holdForTouch()},{passive:true});
+/* momentum scrolling after the finger lifts keeps the hold going */
+addEventListener('scroll',()=>{if(touchHold&&!gliding)armHold()},{passive:true});
+const yieldOrHold=e=>{if(e.pointerType==='touch'||e.pointerType==='pen')holdForTouch();else yieldToManual()};
 ['#stage','#rprev','#rnext','#nowGo','#prev','#nextb','#vprev','#vnext','#rlgo','#rlgs','#rlfull'].forEach(sel=>{
   const el=document.querySelector(sel);
-  el?.addEventListener('pointerdown',yieldToManual,{passive:true});
+  el?.addEventListener('pointerdown',sel==='#rlgo'||sel==='#rlfull'?yieldToManual:yieldOrHold,{passive:true});
   el?.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Enter',' '].includes(e.key))yieldToManual()});
 });
 
