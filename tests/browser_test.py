@@ -310,7 +310,7 @@ def run(base):
         ok = page.evaluate("(()=>{const v=document.querySelector('#exst .exm.cur video');return !!v&&!v.paused&&v.currentTime>0})()")
         check("exhibition room footage plays", ok)
         page.locator("#exnav button", has_text="Marisela").tap(); time.sleep(1.4)
-        check("Marisela's Market room links to its code", (page.get_attribute("#extx a", "href") or "") == "https://github.com/DaCameraGirl/MariselasMarket")
+        check("Marisela's Market room links to the live app", (page.get_attribute("#extx a", "href") or "") == "https://mariselasmarket.com")
         page.locator("#rl").scroll_into_view_if_needed()
         reel_durs = page.evaluate("window.yr26reel.durations()")
         check("default highlight reel <= 50s while full-length reel preserved",
