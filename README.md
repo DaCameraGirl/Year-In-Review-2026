@@ -7,11 +7,12 @@ My 2026 year in review as an interactive, cinematic web page, with its own look 
 ## What's on it
 
 - An opening title sequence: "DaCameraGirl Software Studios presents", then the year's 140 repos fly in as points of light and gather into a ring before the title lands. It plays once per visit, has a Skip button (Esc or Enter also skip), and never plays for people who turn on reduced motion
+- A guided cinematic highlight edition that starts on its own after the titles: seven chapters in about fifty seconds at a natural pace, so nobody has to keep scrolling. The dock lets you pause, step between chapters, open any of the 21 chapters for the full showcase, change the volume and replay. A link to the full documentary sits in the hero, the reel and the finale
 - A 3D poster ring you can drag, tilt and flick, with moving light on the posters, a "Now showing" bar, arrows to step through projects, a Watch button and a pause control for automatic desktop rotation
 - Swipeable stat cards for the year that count up as they come into view
 - Meet the Builder: my portrait from the studio family art, with my degree, my master's, my AI rating hours, my repos and my films as title cards that wipe in
 - The studio family portrait, revealed with a gold light sweep. A spotlight then finds Claude, Angela, Cheetah, Dex (in the laptop) and Chloe in turn, each with a documentary style name card using the roles from the portrait. Pointing at or tapping a name lights that person up
-- The reel: forty seconds of my year, cut live in the browser from real footage of my games, apps and films, with cinema bars and name cards. It never autoplays
+- The reel: a 44 second highlight reel of my year at real speed, cut live in the browser from real footage of my games, apps and films, with cinema bars and name cards. The 65 second full length reel and the full documentary are one tap away
 - The studio exhibition: six rooms for my flagships (Primal Kingdom, RetroArcade Grand, CheetahLab, CheetahCloud, Marisela's Market and RepoRoulette Studio) with circular reveal transitions, room footage and links to play the public ones. Private builds get a designed visual instead of screenshots
 - Behind the build: follow the development of Primal Kingdom, RetroArcade Grand, VibeCut Studio and AI Video Annotator through original footage, extracted stills and project records
 - 20 RepoRoulette Studio episodes, original footage cut from my own apps and games
@@ -25,17 +26,17 @@ My 2026 year in review as an interactive, cinematic web page, with its own look 
 - My return to school and my Handshake AI rating work, with links that connect them to the project deep dives
 - 71 featured projects you can filter and search, each with a live link, or an Under Construction banner if it has none yet
 - A 2027 finale: 2026 rolls over to 2027 under champagne fireworks, then "I didn't wait for the future. I started building it.", achievement counters, shareable achievement cards (shares through the phone's share sheet, or downloads as a PNG) rolling end credits, and a "Next up in 2027" preview
-- An optional original soundtrack, off by default, with a sound button in the corner. It's generated live in the browser, so there's no audio file to download, it quiets itself while a video plays, it has a volume slider, and it swells when 2026 turns into 2027
+- My original soundtrack, on by default wherever the browser allows sound. When a browser holds sound back until you interact, the sound button and the dock glow gold and say Enable sound, and your first tap or key press turns it on. It's generated live in the browser, so there's no audio file to download, it quiets itself while a video plays, it has a volume slider, and it swells when 2026 turns into 2027
 
 ## How it's built
 
 Plain HTML, CSS and JavaScript in `index.html`, no build step and no paid assets. Images and videos live in `assets/` (`v/` episodes, `f/` short films, `p/` posters, `pk/` Primal Kingdom clips and renders, `x/` exhibition footage and stills, `m/` 3D models, all shrunk for the web). 3D models load through Google's model-viewer only when someone taps one, and only one runs at a time. On phones the star skies stay still and the ring pauses when it's off screen. `assets/og.jpg` is the preview image shown when the link is shared. The project list, timeline, sky and cards all render from small arrays in the script, so adding a project means adding one line to the `pj` array. Add `?skipintro` to the address to skip the opening titles.
 
-Numbers come from my GitHub account, my RepoRoulette Studio records and my Handshake AI recap as of December 2026. Every live link was checked on 2026-12-13.
+Numbers come from my GitHub account, my RepoRoulette Studio records and my Handshake AI recap as of December 2026. Every live link was checked on December 13 and again on December 18, 2026. Marisela's Market links to its live app at https://mariselasmarket.com.
 
 ## Run it locally
 
-Serve this folder with `python -m http.server 8000`, then open `http://localhost:8000/`. Serving over HTTP also lets the browser load the local WebVTT files.
+Serve this folder with `npx http-server -c-1 -p 8000`, then open `http://localhost:8000/`. The reel jumps into the middle of each clip, so the server needs byte range support, which Python's built in `http.server` doesn't have (the test scripts bring their own server that does). Serving over HTTP also lets the browser load the local WebVTT files.
 
 The films and RepoRoulette episodes have English WebVTT tracks under `assets/captions/`. The player uses the same cues for its timestamped transcript. The Built Different music video track includes the timed on-screen lyrics from its preserved VibeCut project. The Primal Kingdom gameplay clips and the arcade flythrough have no audio streams.
 
@@ -47,7 +48,7 @@ The copy-ready competition description is in [COMPETITION_SUBMISSION.md](COMPETI
 
 `tests/visual_check.py` walks the page at desktop, tablet, tablet landscape, phone, compact 320 px phone, phone landscape, 125% zoom and 200% zoom sizes. It checks for text and control collisions during animations, headings hidden by the sticky menu, and player elements falling off-screen. It saves screenshots and supports Edge, Firefox and WebKit with `--engine`.
 
-The page also passes an axe-core accessibility audit (WCAG 2 A and AA plus best practices) with zero violations as of 2026-12-13.
+The page also passes an axe-core accessibility audit (WCAG 2 A and AA plus best practices) with zero violations as of December 18, 2026.
 
 ```
 pip install playwright

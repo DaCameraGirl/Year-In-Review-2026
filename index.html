@@ -294,24 +294,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 /* cinematic opening */
 .intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse 80% 60% at 50% 55%,#0f1d45,#05080f 70%);display:none;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;gap:clamp(10px,2.5svh,24px);text-align:center;overflow:hidden;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 .js .intro{display:grid}.nointro .intro{display:none}
-.intro.out{opacity:0;transition:opacity .4s ease;pointer-events:none}
-.isweep{position:absolute;inset:-30%;background:linear-gradient(105deg,transparent 42%,#e3c88f1f 47%,#fff3d64d 50%,#e3c88f1f 53%,transparent 58%);transform:translateX(-75%);animation:isweep 1.3s .05s cubic-bezier(.5,0,.2,1) forwards;pointer-events:none}
+.intro.out{opacity:0;transition:opacity .6s ease;pointer-events:none}
+.isweep{position:absolute;inset:-30%;background:linear-gradient(105deg,transparent 42%,#e3c88f1f 47%,#fff3d64d 50%,#e3c88f1f 53%,transparent 58%);transform:translateX(-75%);animation:isweep 2.4s .1s cubic-bezier(.5,0,.2,1) forwards;pointer-events:none}
 @keyframes isweep{to{transform:translateX(75%)}}
 .ibox{position:relative;display:grid;place-items:center;z-index:2;max-width:92vw}
 .ilines,.ititle{grid-area:1/1}
-.ilines{animation:iout .25s 1.02s forwards}
-.ilines p{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,min(5.2vw,7svh),60px);line-height:1.15;color:var(--silver);opacity:0;transform:translateY(16px);animation:iin .32s cubic-bezier(.2,.8,.2,1) forwards}
-.ilines p:nth-child(1){animation-delay:.08s}.ilines p:nth-child(2){animation-delay:.3s}.ilines p:nth-child(3){animation-delay:.52s;color:var(--gold)}
+.ilines{animation:iout .45s 2.05s forwards}
+.ilines p{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,min(5.2vw,7svh),60px);line-height:1.15;color:var(--silver);opacity:0;transform:translateY(16px);animation:iin .6s cubic-bezier(.2,.8,.2,1) forwards}
+.ilines p:nth-child(1){animation-delay:.2s}.ilines p:nth-child(2){animation-delay:.7s}.ilines p:nth-child(3){animation-delay:1.2s;color:var(--gold)}
 @keyframes iin{to{opacity:1;transform:none}}
 @keyframes iout{to{opacity:0;transform:scale(.96);filter:blur(4px)}}
-.ititle{opacity:0;animation:ititle .42s 1.18s cubic-bezier(.2,.8,.2,1) forwards}
+.ititle{opacity:0;animation:ititle .8s 2.3s cubic-bezier(.2,.8,.2,1) forwards}
 .ititle span{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;line-height:.9}
 .ititle .metal{font-size:clamp(64px,min(17vw,24svh),210px)}
 .ititle .gold{font-size:clamp(26px,min(6vw,8svh),74px);margin-top:8px}
-.ititle i{display:block;height:2px;margin:clamp(12px,2.5svh,22px) auto 0;width:0;background:var(--champ);box-shadow:0 0 24px #e3c88f;animation:ihz .42s 1.38s ease-out forwards}
+.ititle i{display:block;height:2px;margin:clamp(12px,2.5svh,22px) auto 0;width:0;background:var(--champ);box-shadow:0 0 24px #e3c88f;animation:ihz .7s 2.75s ease-out forwards}
 @keyframes ititle{from{opacity:0;letter-spacing:.25em;filter:blur(10px)}to{opacity:1;letter-spacing:-.01em;filter:none}}
 @keyframes ihz{to{width:min(60vw,520px)}}
-.iacts{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(10px);animation:iin .4s .15s ease forwards}
+.iacts{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(10px);animation:iin .6s .4s ease forwards}
 .iacts-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
 .ienter{min-width:160px;justify-content:center;letter-spacing:.08em;text-transform:uppercase;font-size:15px;box-shadow:0 0 28px #e3c88f44,0 14px 30px -12px #000}
 .inote{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
@@ -432,12 +432,12 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 .odo{display:flex;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(96px,17vw,220px);line-height:1;color:var(--silver);margin-bottom:10px;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;transition:filter 1.2s}
 .odo>span{display:block;height:1em}
 .odo .dg{overflow:hidden}
-.odo .dg i{display:block;font-style:normal;height:1em;transition:transform 1.0s cubic-bezier(.75,0,.2,1)}
+.odo .dg i{display:block;font-style:normal;height:1em;transition:transform 1.4s cubic-bezier(.75,0,.2,1)}
 .odo .dg i+i{color:var(--gold)}
 .odo.go .dg i{transform:translateY(-100%)}
 .odo.go{filter:drop-shadow(0 0 28px #e3c88f55)}
 .credits{position:relative;height:330px;width:min(100%,540px);margin:6px auto 34px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
-.credits .roll{animation:roll 14s linear infinite;animation-play-state:paused}
+.credits .roll{animation:roll 20s linear infinite;animation-play-state:paused}
 .credits.in .roll{animation-play-state:running}
 .credits.in:hover .roll,.credits.in:focus-within .roll{animation-play-state:paused}
 @keyframes roll{from{transform:translateY(165px)}to{transform:translateY(-100%)}}
@@ -709,6 +709,7 @@ video::cue{background:#0a1020;color:#fff}
   .snd,.sndv{bottom:auto;left:auto;right:max(12px,env(safe-area-inset-right))}
   .snd{top:calc(4px + env(safe-area-inset-top));width:44px;height:44px}
   .sndv{top:calc(94px + env(safe-area-inset-top))}
+  body:has(#cinemaDock:not([hidden])) .sndv{display:none}
   .hero{padding-top:clamp(28px,7vw,44px)}
   .hero h1{font-size:clamp(70px,17vw,112px)}
   .hero .lede,.sub{font-size:16px}
@@ -830,7 +831,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div class="ibox"><div class="ilines"><p>One woman.</p><p>A team of AI collaborators.</p><p>One extraordinary year.</p></div>
 <p class="ititle"><span class="metal">2026</span><span class="gold">Built different.</span><i></i><small class="icount">140 repos. 24 films. One year.</small></p></div>
 <div class="iacts"><button class="btn iskip" id="iskip">Skip intro</button></div></div>
-<button class="snd" id="snd" aria-pressed="false" aria-label="Soundtrack is off. Turn on my original soundtrack"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><i aria-hidden="true">&#9834;</i><span id="sndl">Sound off</span></button>
+<button class="snd" id="snd" aria-pressed="false" aria-label="Sound off. Turn on my original soundtrack"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><i aria-hidden="true">&#9834;</i><span id="sndl">Sound off</span></button>
 <div class="sndv" id="sndv" hidden><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="70"></div>
 <div class="cinema-dock" id="cinemaDock" role="region" aria-label="Cinematic tour controls" hidden>
 <div class="cd-row">
@@ -840,7 +841,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <button class="cd-btn pri" id="tourToggle" aria-label="Pause guided tour" title="Pause guided tour">&#10074;&#10074;</button>
 <button class="cd-btn" id="tourNext" aria-label="Next chapter" title="Next chapter">&#8250;</button>
 <button class="cd-btn" id="tourReplay" aria-label="Replay guided tour" title="Replay guided tour">&#8635;</button>
-<button class="cd-chap" id="tourChapBtn" aria-expanded="false" aria-controls="tourMenu" title="Choose a chapter"><span class="cd-idx" id="tourIdx">1/21</span><span class="cd-name" id="tourName">Opening</span></button>
+<button class="cd-chap" id="tourChapBtn" aria-expanded="false" aria-controls="tourMenu" title="Choose a chapter"><span class="cd-idx" id="tourIdx">1/7</span><span class="cd-name" id="tourName">Opening</span></button>
 <button class="cd-btn" id="tourMute" aria-pressed="false" aria-label="Mute audio" title="Mute audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></button>
 <button class="cd-btn" id="tourVolBtn" aria-expanded="false" aria-controls="tourVolPop" aria-label="Adjust volume" title="Adjust volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
 </div>
@@ -912,7 +913,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div tabindex="0" data-fx="71" data-fy="29" data-fr="21" data-role="Guide · Create · Teach · Empower"><b>Cheetah</b><span>My ChatGPT collaborator and coding partner.</span></div>
 <div tabindex="0" data-fx="31" data-fy="25" data-fr="21" data-role="Logic · Systems · Strategy · Build"><b>Claude</b><span>Reasoning, architecture and long build sessions.</span></div>
 <div tabindex="0" data-fx="62" data-fy="74" data-fr="15" data-role="Codex agent · Right in my repos"><b>Dex</b><span>My Codex coding agent, working right in my repos.</span></div>
-<button class="chloe" id="chloe" data-fx="38" data-fy="67" data-fr="14" data-role="CEO · Chief Emotional Officer" aria-label="Chloe, CEO. Tap for a surprise"><b>Chloe</b><span>CEO, Chief Emotional Officer. Tap me.</span></button>
+<button class="chloe" id="chloe" data-fx="38" data-fy="67" data-fr="14" data-role="CEO · Chief Emotional Officer"><b>Chloe</b><span>CEO, Chief Emotional Officer. Tap me.</span></button>
 </div>
 <p class="hintf">Point at a name to find them in the portrait. Dex lives in the laptop.</p>
 </div>
@@ -923,8 +924,8 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div class="wrap">
 <div class="rule"></div>
 <p class="eyebrow">The reel</p>
-<h2>My year in forty seconds</h2>
-<p class="sub">Highlight version (42s cut) plays by default, or switch to the preserved 65s full-length reel anytime.</p>
+<h2>My year in under fifty seconds</h2>
+<p class="sub" id="rlsub">Real footage at real speed. The 44 second highlight reel plays by default, and the 65 second full length reel is always one tap away.</p>
 <div class="rl" id="rl">
 <div class="rlbg" id="rlbg" aria-hidden="true"></div>
 <video class="rla" muted playsinline preload="none" aria-hidden="true"></video><video class="rlb" muted playsinline preload="none" aria-hidden="true"></video>
@@ -933,7 +934,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div class="rlbar" aria-hidden="true"><i id="rlbar"></i></div>
 <button class="rlpp" id="rlpp" hidden aria-label="Pause the reel">&#10074;&#10074;</button>
 <p class="rlstatus" id="rlstatus" role="status" hidden></p>
-<div class="rlov" id="rlov"><div><h3><span class="metal">2026</span> <span class="gold">in motion</span></h3><p id="rlmsg">42s highlight reel plays by default. Add my soundtrack or watch the full-length 65s cut.</p><div class="acts"><button class="btn pri" id="rlgo">&#9654; Play highlight reel (42s)</button><button class="btn" id="rlgs">Play with soundtrack</button><button class="btn" id="rlfull">Watch full-length reel</button><a class="btn" id="rlDoc" href="https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/" target="_blank" rel="noopener">Watch the full documentary</a></div></div></div>
+<div class="rlov" id="rlov"><div><h3><span class="metal">2026</span> <span class="gold">in motion</span></h3><p id="rlmsg">Real footage, real speed, with my original soundtrack wherever your browser allows sound.</p><div class="acts"><button class="btn pri" id="rlgo">&#9654; Play highlight reel (44s)</button><button class="btn" id="rlfull">Watch full length reel (65s)</button><a class="btn" id="rlDoc" href="https://dacameragirl.github.io/DaCameraGirl-2026-Documentary/" target="_blank" rel="noopener">Watch the full documentary</a></div></div></div>
 </div>
 </div>
 </section>
@@ -1381,7 +1382,7 @@ const vids=[['retroarcade','RetroArcade'],['angel-gates','Angel Gates'],['vibecu
 const captionTrack=(folder,key,show=false)=>folder==='f'||folder==='v'?`<track kind="captions" label="English" srclang="en" src="assets/captions/${folder}/${key}.vtt"${show?' default':''}>`:'';
 const videoMarkup=(folder,key,poster,attributes='controls',captionsOn=false)=>`<video src="assets/${folder}/${key}.mp4" poster="${poster}" playsinline ${attributes}>${captionTrack(folder,key,captionsOn)}</video>`;
 const reel=document.getElementById('reel');
-reel.innerHTML=vids.map(([key,title])=>`<div class="vid" data-title="${title}"><video src="assets/v/${key}.mp4" data-poster="assets/p/${key}.webp" preload="none" playsinline>${captionTrack('v',key)}</video><button class="episode-play" aria-label="Play the ${title} episode"><i aria-hidden="true">&#9654;</i><b>${title}</b></button><button class="episode-cc" aria-label="Watch ${title} with captions" data-caption="${key}">CC</button><span class="media-error" role="status" hidden></span></div>`).join('');
+reel.innerHTML=vids.map(([key,title])=>`<div class="vid" data-title="${title}"><video src="assets/v/${key}.mp4" data-poster="assets/p/${key}.webp" preload="none" playsinline>${captionTrack('v',key)}</video><button class="episode-play" aria-label="Play the ${title} episode"><i aria-hidden="true">&#9654;</i><b>${title}</b></button><button class="episode-cc" aria-label="CC: watch ${title} with captions" data-caption="${key}">CC</button><span class="media-error" role="status" hidden></span></div>`).join('');
 const episodeVideos=[...reel.querySelectorAll('video')];
 const loadPoster=video=>{if(!video.poster)video.poster=video.dataset.poster};
 const episodePosters=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -1494,7 +1495,7 @@ const pj=[
 ['AI Video Annotator','real','Warehouse video analysis that runs in the browser with no cloud.',G+'AI-Video-Annotator/'],
 ['Vaultline','real','Governance for AI training media, covering provenance, QC and compliance.',G+'Vaultline/'],
 ['SharkToothFinder','real','Mobile computer vision app for finding shark tooth fossils on the beach.',H+'SharkToothFinder'],
-['Marisela’s Market','real','Family meal planning, pantry aware grocery lists and price comparison.',G+'MariselasMarket/'],
+['Marisela’s Market','real','Family meal planning, pantry aware grocery lists and price comparison.','https://mariselasmarket.com'],
 ['Folly Beach Flow','real','Live crowd meter and traffic tracker for Folly Beach.',G+'Folly-Beach-Flow/','folly'],
 ['Andy’s Woodworks','real','Shop site for handcrafted wood pieces.',G+'andys-woodworks/'],
 ['Shawn’s Pressure Washing','real','Website for a local pressure washing business.',G+'shawns-pressure-washing/'],
@@ -1697,7 +1698,7 @@ nums.forEach(n=>io.observe(n));io.observe(mo);
 /* short films */
 const films=[["primal-kingdom", "Primal Kingdom", "I'm building my dream gorilla game", "I wanted the eyes to change right in front of you. This is the gorilla my agents and I are building in Blender."], ["arcade-crossing", "Retro Arcade × FroggerForge", "One more lane", "One bad step and this crossing is over. I built the classic crossing into the same arcade cabinet."], ["arcade-after-dark", "PixelForge × Game Engine Lab", "Two arcades. Three ways to miss.", "Miss that jump and the whole run ends. Take the same timing into an asteroid field."], ["panda-in-color", "Floating Panda Dream × Spectrum", "Two games that light up when you move", "The first game gives you a target in the sky. Take the ring, then slip between the neon hazards."], ["playground-round", "Pride Game Jam × Halloween Heat", "Same reflex. Two very different arenas.", "The street is glowing. Keep moving after the throw. In Parade Catch, your first job is to catch the bright pieces."], ["tableau-tokyo", "Passport Solitaire × Solitaire", "A new deck, a new problem", "I put Tokyo behind a real solitaire deal. That next card changes what you can move right now."], ["math-before-the-mark", "Math Bingo × Number Genius Lab", "Don't mark that square yet", "Sixty-five plus twenty-six. Which square would you mark? Now try twenty-nine times two. I found fifty-eight."], ["tiny-wins", "Jaxon's apps × Chloe's puzzle", "Three little wins I built into apps", "When the piece snaps in, you know it belongs. For Jaxon's clock, one tap gives you a new rhyme."], ["follow-the-wrong-door", "Sea Drifter × Lost Little Girl", "Would you take the blinking phone booth?", "I put a blinking phone booth in a quiet street. Would you go in? Pick it and you can reach the Ringing Home ending."], ["proof-in-the-file", "Payload Revealer × EXIF Lens × Reveal Suite", "What the file doesn't show you", "This text looks plain. The scanner counted fifteen hidden characters. Start with a clean control, then scan the look-alike."], ["beach-window", "Folly Beach Flow", "Find the window before you leave", "Here's the high tide, and here's the window after it starts dropping. Before I leave, I also check the wind."], ["judge-the-draft", "Hydra Evaluator × Quality Trainer × Selection Improvement Experts", "Which image followed the instruction?", "One response changed a color it was supposed to keep. Can you spot it? Make your pick, then score the response."], ["visible-checks", "OpenClaw Academy × My Job Assistant × Work Hours Tracker", "Show me the evidence for that answer", "The wrong answer is only useful if you can see why. So my quiz shows feedback after you make a choice."], ["shop-preview", "Vibe Coding Platform × Andy's Woodworks", "From a prompt to a cart", "One prompt gave me this storefront concept. I switched back and the same tool previewed an arcade."], ["three-hooks", "VibeCut Studio", "One product. Three different openings.", "Would this line stop your scroll? Maybe the glow-shot opening lands better."], ["compass-release", "Compass Ultra", "Why did the rollout get blocked?", "I put a hundred percent into a fifty-percent canary. Compass blocked it. The context matters. Switch the sample user before you decide."], ["pass-and-proof", "Angel Gates × GateKeeper × Vaultline", "A saved pass is only part of the job", "I gave this visitor pass a start time and an expiry. The simulator puts those limits on the record."], ["imaging-workbench", "DICOM Forge × Slicer Forge", "Six CT slices become one volume", "Six fictional C T slices went through quality checks and came out as a volume. The browser workbench lets you copy the sample command."], ["find-the-clue", "Public Profile Finder × Latent Observatory", "A match should show its work", "This sample match shows the clues used to rank it. I started with four profiles from the bundled demo."], ["wearable-finish", "Cheetah Luxe", "Watch what light does to this card", "The design changes as light moves across the finish. Turn it back and the brushed-gold face reads completely differently."], ["make-creatures", "GLB Factory × Animated Lionfish × Bubble Punch", "Three ways to make a digital creature move", "Watch the strike leave a ring. GLB Factory starts with a generated creature profile."], ["garden-defends", "Garden of Doom", "The lawn fires back", "The Baron is in my garden. What would you plant first? I planted a sunflower and watched the next wave reach it."], ["signal-harbor", "Signal Harbor", "What does this alert have to back it up?", "I want to see how many examples support a result before I trust it. And a backtest needs costs on the record, too. Synthetic data and simulated orders only."], ["warehouse-evidence", "AI Video Annotator", "What the camera saw, in rows", "I took a synthetic warehouse clip and turned it into structured rows. Here's the actual sample that went into the run."]];
 const fgrid=document.getElementById('fgrid');
-fgrid.innerHTML=films.map((f,i)=>`<button class="film" data-i="${i}" aria-label="Watch ${f[2].replace(/"/g,'&quot;')}"><img src="assets/f/${f[0]}.webp" alt="" loading="lazy" width="432" height="768"><span class="pl" aria-hidden="true">&#9654;</span><span class="fc"><small>${f[1]}</small><b>${f[2]}</b></span></button>`).join('');
+fgrid.innerHTML=films.map((f,i)=>`<button class="film" data-i="${i}"><img src="assets/f/${f[0]}.webp" alt="" loading="lazy" width="432" height="768"><span class="pl" aria-hidden="true">&#9654;</span><span class="fc"><span class="sr">Watch </span><small>${f[1]}</small><span class="sr"> </span><b>${f[2]}</b></span></button>`).join('');
 fgrid.addEventListener('click',e=>{const b=e.target.closest('.film');if(!b)return;const f=films[+b.dataset.i];
   openFilm(f[0],b)});
 tourHooks.filmCount=films.length;
@@ -1854,7 +1855,7 @@ const finish=(startTour,fromGesture=false)=>{
   try{sessionStorage.setItem('yr26intro','1')}catch(e){}
   if(startTour&&fromGesture){window.yr26snd?.setMute(false);window.yr26snd?.set(true)}
   el.classList.add('out');document.body.style.overflow='';
-  setTimeout(()=>el.remove(),420);
+  setTimeout(()=>el.remove(),650);
   removeEventListener('keydown',key);
   if(startTour)window.yr26tour?.start();else window.yr26tour?.showIdleDock();
 };
@@ -1864,7 +1865,7 @@ const key=e=>{
 };
 addEventListener('keydown',key);
 if(skipBtn)skipBtn.onclick=()=>finish(true,true);
-autoTimer=setTimeout(()=>finish(true,false),2100);
+autoTimer=setTimeout(()=>finish(true,false),3800);
 skipBtn?.focus({preventScroll:true});
 })();
 
@@ -1881,10 +1882,10 @@ document.getElementById('nowGo').onclick=e=>openSpot(posters[frontI<0?0:frontI],
 tourHooks.ringCount=posters.length;
 tourHooks.ringTitle=i=>ttl(posters[((i%posters.length)+posters.length)%posters.length]);
 tourHooks.ringGoTo=goTo;
-tourHooks.ringOrbit=(isAlive,isPaused,durationMs=14000,onBeat=null)=>new Promise(res=>{
+tourHooks.ringOrbit=(isAlive,isPaused,durationMs=14000,onBeat=null,sweepDeg=360)=>new Promise(res=>{
   if(RM||durationMs<=0){res(isAlive());return}
   glide=null;spin=0;orbitActive=true;
-  const startAng=ang,endAng=startAng-360,baseTilt=-14;
+  const startAng=ang,endAng=startAng-sweepDeg,baseTilt=-14;
   let lastT=performance.now(),pausedMs=0,t0=lastT,lastFront=frontI,rafId=0;
   const finish=ok=>{orbitActive=false;if(rafId)cancelAnimationFrame(rafId);camTilt=baseTilt;paint();wakeRing();res(ok)};
   onBeat?.(frontI<0?0:frontI);
@@ -1947,7 +1948,7 @@ const syncSndBtn=()=>{
   btn.classList.toggle('blocked',needGesture);
   btn.setAttribute('aria-pressed',live);
   lab.textContent=needGesture?'Enable sound':live?'Sound on':'Sound off';
-  btn.setAttribute('aria-label',needGesture?'Sound is ready. Tap to enable original soundtrack':live?'Soundtrack is on. Turn it off':'Soundtrack is off. Turn on my original soundtrack');
+  btn.setAttribute('aria-label',needGesture?'Enable sound. Tap to play my original soundtrack':live?'Sound on. Tap to turn my soundtrack off':'Sound off. Turn on my original soundtrack');
 };
 const set=(v,fromGesture=false)=>{on=v;if(v)muted=false;
   if(on){if(!ac)build();const rp=ac.resume();blocked=false;
@@ -1964,6 +1965,8 @@ if(dvi)dvi.addEventListener('input',()=>setVol(dvi.value));
 const swell=(root,big)=>{if(!on||muted||blocked||!ac)return;const t=ac.currentTime+.05;[0,7,12,16,19].slice(0,big?5:3).forEach((iv,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=k%2?'triangle':'sine';o.frequency.value=hz(root+iv);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(big?.07:.05,t+1.2);g.gain.exponentialRampToValueAtTime(.0001,t+(big?5:3));o.connect(g);g.connect(bus);o.start(t);o.stop(t+(big?5.1:3.1))});
   if(big)[74,78,81,86,90].forEach((m,k)=>bell(m-12,t+.9+k*.22))};
+const unlock=()=>{if(on&&!muted&&blocked&&ac){ac.resume().then(()=>{if(ac.state==='running'&&blocked){blocked=false;syncSndBtn();level();syncVideos();notifySnd()}}).catch(()=>{})}};
+['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
 addEventListener('yr26:swell',()=>swell(50,true));addEventListener('yr26:power',()=>swell(38,false));
 window.yr26snd={on:()=>on,set,isMuted:()=>muted||blocked||!on,isBlocked:()=>on&&!muted&&blocked,userMuted:()=>muted,setMute,getVol:()=>Math.round(vol*100),setVol,applyVideo};
 ['play','pause','ended','volumechange'].forEach(t=>document.addEventListener(t,e=>{if(e.target.tagName==='VIDEO')level()},true));
@@ -2002,7 +2005,7 @@ jr.style.setProperty('--p',0);upd();
 
 /* GitHub sky: the 140 repos from 2026 */
 (()=>{const cv=document.getElementById('skycv');if(!cv)return;
-const D=[["03-23",2,"Pre Flight Checklist","https://dacameragirl.github.io/Pre-Flight_Checklist/","TypeScript"],["03-30",0],["03-30",1,"Telemetry Flag Adapter","https://dacameragirl.github.io/telemetry-flag-adapter/","HTML"],["03-30",2,"Warehouse Caption Checker","https://dacameragirl.github.io/Warehouse-Caption-Checker/","TypeScript"],["04-04",2],["04-19",2,"AI Video Annotator","https://dacameragirl.github.io/AI-Video-Annotator/","TypeScript"],["04-21",1],["04-27",0,"Public Profile Finder","https://dacameragirl.github.io/Public-Profile-Finder/","JavaScript"],["04-28",2],["05-01",1,"Project101","https://dacameragirl.github.io/Project101/","HTML"],["05-01",1,"OpenClaw Interactive","https://dacameragirl.github.io/OpenClaw-Interactive/","HTML"],["05-01",0,"OpenClaw Academy","https://dacameragirl.github.io/OpenClaw-Academy/","JavaScript"],["05-02",1],["05-02",0,"my Job Assistant","https://dacameragirl.github.io/my-Job_Assistant/","JavaScript"],["05-02",3,"Time Tracker","https://dacameragirl.github.io/time-tracker/","Python"],["05-02",0],["05-03",1,"Sea Drifter","https://dacameragirl.github.io/sea-drifter/","HTML"],["05-03",0,"Jaxons Numbers Games","https://dacameragirl.github.io/Jaxons-Numbers-Games/","JavaScript"],["05-03",0,"Jaxons Number Genius Lab","https://dacameragirl.github.io/Jaxons-Number-Genius-Lab/","JavaScript"],["05-05",0,"Warehouse Annotator","https://dacameragirl.github.io/Warehouse-Annotator/","JavaScript"],["05-07",0],["05-07",0,"Selection Improvement Experts","https://dacameragirl.github.io/selection-improvement-experts/","JavaScript"],["05-12",2,"Vibe Coding Platform","https://vibe-coding-platform-seven-murex-42.vercel.app","TypeScript"],["05-15",1,"Compass Ultra","https://www.compassultra.com","HTML"],["05-17",1,"Quality Trainer","https://github.com/DaCameraGirl/Quality_Trainer","HTML"],["05-20",1,"Jaxons Potty Time","https://dacameragirl.github.io/Jaxons_Potty_Time/","HTML"],["05-20",0,"Math Bingo","https://dacameragirl.github.io/math-bingo/","JavaScript"],["05-21",0,"Compass Ultra AI Dev Ops","https://dacameragirl.github.io/Compass-Ultra-AI-Dev-Ops/","JavaScript"],["05-24",2,"Andys Woodworks","https://dacameragirl.github.io/andys-woodworks/","TypeScript"],["05-24",2,"Agent Platform","https://github.com/DaCameraGirl/agent-platform","TypeScript"],["05-24",0,"Gatekeeper","https://dacameragirl.github.io/gatekeeper/","JavaScript"],["05-27",0,"RoseOps Studio","https://dacameragirl.github.io/RoseOps-Studio/","JavaScript"],["05-27",0,"Payload Revealer","https://dacameragirl.github.io/payload-revealer/","JavaScript"],["05-28",0,"Game Engine Lab","https://dacameragirl.github.io/game-engine-lab/","JavaScript"],["05-28",0,"Pixelforge","https://dacameragirl.github.io/pixelforge/","JavaScript"],["05-30",0,"FroggerForge","https://dacameragirl.github.io/FroggerForge/","JavaScript"],["05-30",0],["05-30",0],["05-30",0],["05-30",0],["06-03",4,"Haunt City Halloween Heat","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","GDScript"],["06-03",0,"Floating Panda Dream","https://dacameragirl.github.io/floating-panda-dream/","JavaScript"],["06-04",1,"Spectrum","https://dacameragirl.github.io/Spectrum/","HTML"],["06-04",0,"Pride Game Jam 2026","https://dacameragirl.github.io/pride-game-jam-2026/","JavaScript"],["06-05",1,"Sporelight","https://dacameragirl.github.io/Sporelight/","HTML"],["06-05",0,"OpenClaw Experts","https://dacameragirl.github.io/OpenClaw-Experts/","JavaScript"],["06-06",1,"Launchpad","https://dacameragirl.github.io/launchpad/","HTML"],["06-06",3,"Quantum Command 52","https://dacameragirl.github.io/quantum-command-52/","Python"],["06-07",4],["06-08",4,"Shawns Pressure Washing","https://dacameragirl.github.io/shawns-pressure-washing/","CSS"],["06-08",0,"LostLittleGirl","https://dacameragirl.github.io/LostLittleGirl/","JavaScript"],["06-08",1,"Jaxons Rhyming Clock","https://github.com/DaCameraGirl/Jaxons-Rhyming-Clock","HTML"],["06-08",0],["06-10",3,"Compass Ultra Web Intel","https://github.com/DaCameraGirl/Compass-Ultra-Web-Intel","Python"],["06-10",3,"Angel Gates","https://dacameragirl.github.io/angel-gates/proposal.html","Python"],["06-11",0,"Chloe On A Pedastal","https://dacameragirl.github.io/Chloe_On_A_Pedastal/","JavaScript"],["06-12",4,"License Zapper","https://dacameragirl.github.io/license-zapper/","Shell"],["06-12",3,"Ai Eval Job Radar","https://dacameragirl.github.io/ai-eval-job-radar/","Python"],["06-14",4],["06-15",1,"dacameragirl.github.io","https://github.com/DaCameraGirl/dacameragirl.github.io","HTML"],["06-16",3,"Dicom Forge","https://dacameragirl.github.io/dicom-forge/","Python"],["06-16",3,"Slicer Forge","https://dacameragirl.github.io/slicer-forge/","Python"],["06-17",2,"Bettin2Win","https://dacameragirl.github.io/Bettin2Win/","TypeScript"],["06-18",2,"Hydra Evaluator App","https://github.com/DaCameraGirl/hydra-evaluator-app","TypeScript"],["06-19",1],["06-19",0,"Vibecut Studio","https://dacameragirl.github.io/vibecut-studio/","JavaScript"],["06-21",2,"Lighthouse","https://lighthouse-8b66.onrender.com","TypeScript"],["06-21",2,"Libre Design Workspace","https://dacameragirl.github.io/libre-design-workspace/","TypeScript"],["06-21",1,"Links","https://dacameragirl.github.io/links/","HTML"],["06-22",3,"IAI RESEARCH GENIE","https://github.com/DaCameraGirl/IAI_RESEARCH_GENIE","Python"],["06-23",4],["06-24",4],["06-24",0,"Latent Observatory","https://dacameragirl.github.io/latent-observatory/","JavaScript"],["06-24",3,"Vaultline","https://dacameragirl.github.io/Vaultline/","Python"],["06-25",2,"Voltline","https://github.com/DaCameraGirl/voltline","TypeScript"],["06-26",0,"Solar Planets","https://dacameragirl.github.io/solar-planets/","JavaScript"],["06-27",4],["06-29",1],["06-29",1,"Work Hours Tracker","https://dacameragirl.github.io/work-hours-tracker/","HTML"],["06-30",1,"Chases Parody GTA Haunt","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","HTML"],["07-01",2,"Exif Lens","https://dacameragirl.github.io/exif-lens/","TypeScript"],["07-02",3,"Reveal Suite","https://dacameragirl.github.io/reveal-suite/","Python"],["07-04",1],["07-04",0,"Chases Halloween Heat Realism","https://dacameragirl.github.io/Chases_Halloween_Heat_Realism/","JavaScript"],["07-04",2,"Photo To Glb Auto","https://dacameragirl.github.io/photo-to-glb-auto/","TypeScript"],["07-05",1,"Folly Beach Flow","https://dacameragirl.github.io/Folly-Beach-Flow/","HTML"],["07-06",4],["07-06",2,"GLB FACTORY","https://dacameragirl.github.io/GLB_FACTORY/","TypeScript"],["07-07",4,"Solitaire","https://dacameragirl.github.io/Solitaire/","CSS"],["07-07",1,"The Atelier","https://dacameragirl.github.io/The-Atelier/","HTML"],["07-07",2,"Worldcraft","https://dacameragirl.github.io/Worldcraft/","TypeScript"],["07-09",4],["07-09",0,"THE UPSIDE DOWN ANGEL","https://github.com/DaCameraGirl/THE_UPSIDE_DOWN_ANGEL","JavaScript"],["07-10",1],["07-14",1,"Whoop Quest","https://dacameragirl.github.io/whoop-quest/","HTML"],["07-18",1,"Openclaw Saturday Repo","https://dacameragirl.github.io/openclaw-saturday-repo/","HTML"],["07-22",1,"Mobile Mechanics","https://github.com/DaCameraGirl/mobile-mechanics","HTML"],["07-24",4,"DeckFlowWeb","https://dacameragirl.github.io/DeckFlowWeb/","Jupyter Notebook"],["08-01",0],["08-08",3],["08-12",1,"Pie Charts","https://github.com/DaCameraGirl/pie-charts","HTML"],["08-17",4],["08-18",1,"Ocean Slots","https://dacameragirl.github.io/ocean-slots/","HTML"],["08-20",1,"CrabbyPuzzle","https://dacameragirl.github.io/CrabbyPuzzle/","HTML"],["08-21",2,"Passport Solitaire","https://dacameragirl.github.io/passport-solitaire/","TypeScript"],["08-21",4],["08-21",0,"RetroArcade","https://dacameragirl.github.io/RetroArcade/","JavaScript"],["08-21",3],["08-21",4,"All In 1 Arcade","https://github.com/DaCameraGirl/All_In_1_Arcade",""],["08-22",2],["08-22",1,"Passport Solitaire World Tour","https://dacameragirl.github.io/passport-solitaire-world-tour/","HTML"],["08-24",4],["08-28",2],["08-29",4,"Holdem Arcade","https://github.com/DaCameraGirl/holdem-arcade",""],["08-29",0,"Texas Holdem Arcade","https://dacameragirl.github.io/texas-holdem-arcade/","JavaScript"],["09-01",0],["09-05",4,"Magic Music Maker Showcase","https://music-mash-lab.onrender.com",""],["09-06",0],["09-09",4,"PredictaOps Pro Showcase","https://github.com/DaCameraGirl/PredictaOps-Pro-Showcase",""],["09-14",4,"Spades Online Showcase","https://spades-online.onrender.com",""],["09-15",3],["09-20",3],["09-25",0,"DaCameraGirl Showcase","https://dacameragirl-showcase.vercel.app","JavaScript"],["10-14",4],["10-30",3],["11-03",1],["11-15",2],["11-16",1],["11-27",0],["11-27",3],["11-28",1,"Chases Parody GTA Haunt After Dark Preview","https://github.com/DaCameraGirl/Chases_Parody_GTA_Haunt_After_Dark_Preview","HTML"],["11-28",3,"Cheetahcloud Smoke Test","https://github.com/DaCameraGirl/cheetahcloud-smoke-test","Python"],["11-28",0,"RetroArcade 3D Preview","https://github.com/DaCameraGirl/RetroArcade-3D-Preview","JavaScript"],["11-28",3],["11-29",3],["11-30",4],["12-05",2,"SharkToothFinder","https://github.com/DaCameraGirl/SharkToothFinder","TypeScript"],["12-05",0],["12-06",1],["12-11",0,"MariselasMarket","https://dacameragirl.github.io/MariselasMarket/","JavaScript"]];
+const D=[["03-23",2,"Pre Flight Checklist","https://dacameragirl.github.io/Pre-Flight_Checklist/","TypeScript"],["03-30",0],["03-30",1,"Telemetry Flag Adapter","https://dacameragirl.github.io/telemetry-flag-adapter/","HTML"],["03-30",2,"Warehouse Caption Checker","https://dacameragirl.github.io/Warehouse-Caption-Checker/","TypeScript"],["04-04",2],["04-19",2,"AI Video Annotator","https://dacameragirl.github.io/AI-Video-Annotator/","TypeScript"],["04-21",1],["04-27",0,"Public Profile Finder","https://dacameragirl.github.io/Public-Profile-Finder/","JavaScript"],["04-28",2],["05-01",1,"Project101","https://dacameragirl.github.io/Project101/","HTML"],["05-01",1,"OpenClaw Interactive","https://dacameragirl.github.io/OpenClaw-Interactive/","HTML"],["05-01",0,"OpenClaw Academy","https://dacameragirl.github.io/OpenClaw-Academy/","JavaScript"],["05-02",1],["05-02",0,"my Job Assistant","https://dacameragirl.github.io/my-Job_Assistant/","JavaScript"],["05-02",3,"Time Tracker","https://dacameragirl.github.io/time-tracker/","Python"],["05-02",0],["05-03",1,"Sea Drifter","https://dacameragirl.github.io/sea-drifter/","HTML"],["05-03",0,"Jaxons Numbers Games","https://dacameragirl.github.io/Jaxons-Numbers-Games/","JavaScript"],["05-03",0,"Jaxons Number Genius Lab","https://dacameragirl.github.io/Jaxons-Number-Genius-Lab/","JavaScript"],["05-05",0,"Warehouse Annotator","https://dacameragirl.github.io/Warehouse-Annotator/","JavaScript"],["05-07",0],["05-07",0,"Selection Improvement Experts","https://dacameragirl.github.io/selection-improvement-experts/","JavaScript"],["05-12",2,"Vibe Coding Platform","https://vibe-coding-platform-seven-murex-42.vercel.app","TypeScript"],["05-15",1,"Compass Ultra","https://www.compassultra.com","HTML"],["05-17",1,"Quality Trainer","https://github.com/DaCameraGirl/Quality_Trainer","HTML"],["05-20",1,"Jaxons Potty Time","https://dacameragirl.github.io/Jaxons_Potty_Time/","HTML"],["05-20",0,"Math Bingo","https://dacameragirl.github.io/math-bingo/","JavaScript"],["05-21",0,"Compass Ultra AI Dev Ops","https://dacameragirl.github.io/Compass-Ultra-AI-Dev-Ops/","JavaScript"],["05-24",2,"Andys Woodworks","https://dacameragirl.github.io/andys-woodworks/","TypeScript"],["05-24",2,"Agent Platform","https://github.com/DaCameraGirl/agent-platform","TypeScript"],["05-24",0,"Gatekeeper","https://dacameragirl.github.io/gatekeeper/","JavaScript"],["05-27",0,"RoseOps Studio","https://dacameragirl.github.io/RoseOps-Studio/","JavaScript"],["05-27",0,"Payload Revealer","https://dacameragirl.github.io/payload-revealer/","JavaScript"],["05-28",0,"Game Engine Lab","https://dacameragirl.github.io/game-engine-lab/","JavaScript"],["05-28",0,"Pixelforge","https://dacameragirl.github.io/pixelforge/","JavaScript"],["05-30",0,"FroggerForge","https://dacameragirl.github.io/FroggerForge/","JavaScript"],["05-30",0],["05-30",0],["05-30",0],["05-30",0],["06-03",4,"Haunt City Halloween Heat","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","GDScript"],["06-03",0,"Floating Panda Dream","https://dacameragirl.github.io/floating-panda-dream/","JavaScript"],["06-04",1,"Spectrum","https://dacameragirl.github.io/Spectrum/","HTML"],["06-04",0,"Pride Game Jam 2026","https://dacameragirl.github.io/pride-game-jam-2026/","JavaScript"],["06-05",1,"Sporelight","https://dacameragirl.github.io/Sporelight/","HTML"],["06-05",0,"OpenClaw Experts","https://dacameragirl.github.io/OpenClaw-Experts/","JavaScript"],["06-06",1,"Launchpad","https://dacameragirl.github.io/launchpad/","HTML"],["06-06",3,"Quantum Command 52","https://dacameragirl.github.io/quantum-command-52/","Python"],["06-07",4],["06-08",4,"Shawns Pressure Washing","https://dacameragirl.github.io/shawns-pressure-washing/","CSS"],["06-08",0,"LostLittleGirl","https://dacameragirl.github.io/LostLittleGirl/","JavaScript"],["06-08",1,"Jaxons Rhyming Clock","https://github.com/DaCameraGirl/Jaxons-Rhyming-Clock","HTML"],["06-08",0],["06-10",3,"Compass Ultra Web Intel","https://github.com/DaCameraGirl/Compass-Ultra-Web-Intel","Python"],["06-10",3,"Angel Gates","https://dacameragirl.github.io/angel-gates/proposal.html","Python"],["06-11",0,"Chloe On A Pedastal","https://dacameragirl.github.io/Chloe_On_A_Pedastal/","JavaScript"],["06-12",4,"License Zapper","https://dacameragirl.github.io/license-zapper/","Shell"],["06-12",3,"Ai Eval Job Radar","https://dacameragirl.github.io/ai-eval-job-radar/","Python"],["06-14",4],["06-15",1,"dacameragirl.github.io","https://github.com/DaCameraGirl/dacameragirl.github.io","HTML"],["06-16",3,"Dicom Forge","https://dacameragirl.github.io/dicom-forge/","Python"],["06-16",3,"Slicer Forge","https://dacameragirl.github.io/slicer-forge/","Python"],["06-17",2,"Bettin2Win","https://dacameragirl.github.io/Bettin2Win/","TypeScript"],["06-18",2,"Hydra Evaluator App","https://github.com/DaCameraGirl/hydra-evaluator-app","TypeScript"],["06-19",1],["06-19",0,"Vibecut Studio","https://dacameragirl.github.io/vibecut-studio/","JavaScript"],["06-21",2,"Lighthouse","https://lighthouse-8b66.onrender.com","TypeScript"],["06-21",2,"Libre Design Workspace","https://dacameragirl.github.io/libre-design-workspace/","TypeScript"],["06-21",1,"Links","https://dacameragirl.github.io/links/","HTML"],["06-22",3,"IAI RESEARCH GENIE","https://github.com/DaCameraGirl/IAI_RESEARCH_GENIE","Python"],["06-23",4],["06-24",4],["06-24",0,"Latent Observatory","https://dacameragirl.github.io/latent-observatory/","JavaScript"],["06-24",3,"Vaultline","https://dacameragirl.github.io/Vaultline/","Python"],["06-25",2,"Voltline","https://github.com/DaCameraGirl/voltline","TypeScript"],["06-26",0,"Solar Planets","https://dacameragirl.github.io/solar-planets/","JavaScript"],["06-27",4],["06-29",1],["06-29",1,"Work Hours Tracker","https://dacameragirl.github.io/work-hours-tracker/","HTML"],["06-30",1,"Chases Parody GTA Haunt","https://dacameragirl.github.io/Chases_Parody_GTA_Haunt/","HTML"],["07-01",2,"Exif Lens","https://dacameragirl.github.io/exif-lens/","TypeScript"],["07-02",3,"Reveal Suite","https://dacameragirl.github.io/reveal-suite/","Python"],["07-04",1],["07-04",0,"Chases Halloween Heat Realism","https://dacameragirl.github.io/Chases_Halloween_Heat_Realism/","JavaScript"],["07-04",2,"Photo To Glb Auto","https://dacameragirl.github.io/photo-to-glb-auto/","TypeScript"],["07-05",1,"Folly Beach Flow","https://dacameragirl.github.io/Folly-Beach-Flow/","HTML"],["07-06",4],["07-06",2,"GLB FACTORY","https://dacameragirl.github.io/GLB_FACTORY/","TypeScript"],["07-07",4,"Solitaire","https://dacameragirl.github.io/Solitaire/","CSS"],["07-07",1,"The Atelier","https://dacameragirl.github.io/The-Atelier/","HTML"],["07-07",2,"Worldcraft","https://dacameragirl.github.io/Worldcraft/","TypeScript"],["07-09",4],["07-09",0,"THE UPSIDE DOWN ANGEL","https://github.com/DaCameraGirl/THE_UPSIDE_DOWN_ANGEL","JavaScript"],["07-10",1],["07-14",1,"Whoop Quest","https://dacameragirl.github.io/whoop-quest/","HTML"],["07-18",1,"Openclaw Saturday Repo","https://dacameragirl.github.io/openclaw-saturday-repo/","HTML"],["07-22",1,"Mobile Mechanics","https://github.com/DaCameraGirl/mobile-mechanics","HTML"],["07-24",4,"DeckFlowWeb","https://dacameragirl.github.io/DeckFlowWeb/","Jupyter Notebook"],["08-01",0],["08-08",3],["08-12",1,"Pie Charts","https://github.com/DaCameraGirl/pie-charts","HTML"],["08-17",4],["08-18",1,"Ocean Slots","https://dacameragirl.github.io/ocean-slots/","HTML"],["08-20",1,"CrabbyPuzzle","https://dacameragirl.github.io/CrabbyPuzzle/","HTML"],["08-21",2,"Passport Solitaire","https://dacameragirl.github.io/passport-solitaire/","TypeScript"],["08-21",4],["08-21",0,"RetroArcade","https://dacameragirl.github.io/RetroArcade/","JavaScript"],["08-21",3],["08-21",4,"All In 1 Arcade","https://github.com/DaCameraGirl/All_In_1_Arcade",""],["08-22",2],["08-22",1,"Passport Solitaire World Tour","https://dacameragirl.github.io/passport-solitaire-world-tour/","HTML"],["08-24",4],["08-28",2],["08-29",4,"Holdem Arcade","https://github.com/DaCameraGirl/holdem-arcade",""],["08-29",0,"Texas Holdem Arcade","https://dacameragirl.github.io/texas-holdem-arcade/","JavaScript"],["09-01",0],["09-05",4,"Magic Music Maker Showcase","https://music-mash-lab.onrender.com",""],["09-06",0],["09-09",4,"PredictaOps Pro Showcase","https://github.com/DaCameraGirl/PredictaOps-Pro-Showcase",""],["09-14",4,"Spades Online Showcase","https://spades-online.onrender.com",""],["09-15",3],["09-20",3],["09-25",0,"DaCameraGirl Showcase","https://dacameragirl-showcase.vercel.app","JavaScript"],["10-14",4],["10-30",3],["11-03",1],["11-15",2],["11-16",1],["11-27",0],["11-27",3],["11-28",1,"Chases Parody GTA Haunt After Dark Preview","https://github.com/DaCameraGirl/Chases_Parody_GTA_Haunt_After_Dark_Preview","HTML"],["11-28",3,"Cheetahcloud Smoke Test","https://github.com/DaCameraGirl/cheetahcloud-smoke-test","Python"],["11-28",0,"RetroArcade 3D Preview","https://github.com/DaCameraGirl/RetroArcade-3D-Preview","JavaScript"],["11-28",3],["11-29",3],["11-30",4],["12-05",2,"SharkToothFinder","https://github.com/DaCameraGirl/SharkToothFinder","TypeScript"],["12-05",0],["12-06",1],["12-11",0,"MariselasMarket","https://mariselasmarket.com","JavaScript"]];
 const box=document.getElementById('skyc'),tip=document.getElementById('skytip'),cx=cv.getContext('2d');
 const LC=[GOLD,SIL,SKY,ROSE,'#8fa0bd'],LN=['JavaScript','HTML','TypeScript','Python','Other languages'];
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -2099,7 +2102,7 @@ if(!calm&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const v
 /* finale achievements and shareable cards */
 (()=>{const host=document.getElementById('ach');if(!host)return;
 const A=[['140','new GitHub repos in 2026','repos'],['24','short films cut from my own apps and games','films'],['14','repos built in real 3D','3d'],['2','A’s in my first master’s term','grades'],['525','hours rating AI models at Handshake AI','hours']];
-host.innerHTML=A.map((a,i)=>`<div><b class="big gold" data-n="${a[0]}">${a[0]}</b><span>${a[1]}</span><button data-i="${i}" aria-label="Share a card: ${a[0]} ${a[1]}">Share card</button></div>`).join('');
+host.innerHTML=A.map((a,i)=>`<div><b class="big gold" data-n="${a[0]}">${a[0]}</b><span>${a[1]}</span><button data-i="${i}" aria-label="Share card: ${a[0]} ${a[1]}">Share card</button></div>`).join('');
 const nums=[...host.querySelectorAll('.big')];
 if(!RM&&'IntersectionObserver' in window){nums.forEach(n=>finalNum(n,n.dataset.n));primeNums([host],()=>nums.forEach(n=>n.textContent='0'));
   const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();nums.forEach((el,k)=>{const end=+el.dataset.n;let st=null;
@@ -2216,8 +2219,10 @@ const CL=[
 const src=c=>`assets/${c[0]}/${c[1]}.mp4`,post=c=>c[0]==='v'?`assets/p/${c[1]}.webp`:`assets/${c[0]}/${c[1]}.webp`;
 const V=[rl.querySelector('.rla'),rl.querySelector('.rlb')],bg=document.getElementById('rlbg'),cap=document.getElementById('rlcap'),bar=document.getElementById('rlbar'),ov=document.getElementById('rlov'),pp=document.getElementById('rlpp'),status=document.getElementById('rlstatus'),flash=document.getElementById('rlflash');
 const FULL_REEL=CL;
-const HIGHLIGHT_REEL=CL.map(c=>[c[0],c[1],c[2],2.0,c[4],c[5]]);
-const TOUR_REEL=[0,1,2,20].map(i=>{const c=CL[i];return[c[0],c[1],c[2],1.1,c[4],c[5]]});
+/* highlight: 14 of the 21 cuts at their own natural length (about 3s each, real speed), under 50s in total */
+const HIGHLIGHT_REEL=[0,1,2,3,4,5,6,8,9,12,14,18,19,20].map(i=>CL[i]);
+/* guided edition: four signature cuts, each held long enough to read */
+const TOUR_REEL=[0,1,2,20].map(i=>{const c=CL[i];return[c[0],c[1],c[2],2.6,c[4],c[5]]});
 const sumDur=list=>Number(list.reduce((s,c)=>s+c[3],0).toFixed(1));
 let activeMode='highlight',activeList=HIGHLIGHT_REEL,TOTAL=sumDur(HIGHLIGHT_REEL);
 let index=0,shown=-1,completed=0,state='idle',auto=false,frame=0,tourCutCap=0,tourWatch=0;
@@ -2240,10 +2245,10 @@ const finish=failed=>{
   cap.classList.remove('show');notify('');pp.hidden=true;ov.hidden=false;
   if(!failed)ov.querySelector('h3').innerHTML='<span class="metal">2026.</span> <span class="gold">Built different.</span>';
   const wasFull=activeMode==='full';
-  document.getElementById('rlmsg').textContent=failed?'The reel could not load. Tap to try again.':(wasFull?'That was the preserved 65s full-length reel.':'That was the 42s highlight reel.');
+  document.getElementById('rlmsg').textContent=failed?'The reel could not load. Tap to try again.':(wasFull?'That was the full length reel.':'That was the highlight reel. The full length cut and the full documentary are right here.');
   document.getElementById('rlgo').textContent=failed?'▶ Try again':'↻ Watch again';
   const fullBtn=document.getElementById('rlfull');
-  if(fullBtn)fullBtn.textContent=wasFull?'↻ Watch full-length reel':'Watch full-length reel';
+  if(fullBtn)fullBtn.textContent=(wasFull?'↻ ':'')+`Watch full length reel (${Math.round(sumDur(FULL_REEL))}s)`;
   if(restoreFocus)document.getElementById('rlgo').focus({preventScroll:true});
   dispatchEvent(new CustomEvent('yr26:reel-complete',{detail:{failed:!!failed,mode:activeMode}}));
 };
@@ -2260,6 +2265,7 @@ const tickReel=()=>{
     notify(video.readyState<3&&!video.ended?'Buffering…':'');
     if(shown!==index){
       shown=index;video.classList.add('on');const other=V[(index+1)%2];other.classList.remove('on');
+      if(index+1<activeList.length){const cur=index,nx=activeList[cur+1];setTimeout(()=>{if(state!=='idle'&&index===cur&&!other.src.endsWith('/'+src(nx)))load(other,nx)},480)}
       bg.style.backgroundImage=`url(${post(clip)})`;
       if(flash&&!RM&&index>0){flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go')}
       cap.classList.remove('show');void cap.offsetWidth;
@@ -2275,8 +2281,9 @@ const play=()=>{
   const video=active(),clip=activeList[index];
   if(!video.src.endsWith('/'+src(clip)))load(video,clip);
   if(index+1<activeList.length){
+    /* preload the next cut now only if its player is off screen; otherwise wait until the crossfade ends */
     const other=V[(index+1)%2],nx=activeList[index+1];
-    if(!other.src.endsWith('/'+src(nx)))load(other,nx);
+    if(!other.classList.contains('on')&&!other.src.endsWith('/'+src(nx)))load(other,nx);
   }
   if(shown!==index)notify('Loading footage…');
   state='play';updateButton();
@@ -2299,17 +2306,22 @@ const start=(modeArg='highlight')=>{
   activeMode=nextMode;
   activeList=nextMode==='tour'?TOUR_REEL:(nextMode==='full'?FULL_REEL:HIGHLIGHT_REEL);
   TOTAL=sumDur(activeList);
-  tourCutCap=nextMode==='tour'?4800:0;
+  tourCutCap=nextMode==='tour'?Math.round(TOTAL*1000)+6000:0;
   index=0;shown=-1;completed=0;bar.style.width='0%';ov.hidden=true;pp.hidden=false;
   if(tourCutCap)tourWatch=setTimeout(()=>{if(state==='play')finish(false)},tourCutCap);
   play();
   if(nextMode!=='tour')pp.focus({preventScroll:true});
 };
 V.forEach(video=>video.addEventListener('error',()=>{if(state!=='idle'&&video===active())finish(true)}));
-document.getElementById('rlgo').onclick=()=>start('highlight');
-document.getElementById('rlgs').onclick=()=>{if(window.yr26snd&&!window.yr26snd.on())document.getElementById('snd').click();start('highlight')};
+/* sound on by default: a tap on play also starts the soundtrack, unless the visitor switched sound off */
+const soundOn=()=>{const s=window.yr26snd;if(s&&!s.userMuted?.()&&(!s.on()||s.isBlocked?.())){s.setMute(false);s.set(true,true)}};
+document.getElementById('rlgo').onclick=()=>{soundOn();start('highlight')};
 const fullBtnEl=document.getElementById('rlfull');
-if(fullBtnEl)fullBtnEl.onclick=()=>{if(window.yr26snd&&!window.yr26snd.on()&&!window.yr26snd.userMuted?.())document.getElementById('snd').click();start('full')};
+if(fullBtnEl)fullBtnEl.onclick=()=>{soundOn();start('full')};
+{const hs=Math.round(sumDur(HIGHLIGHT_REEL)),fs=Math.round(sumDur(FULL_REEL));
+ document.getElementById('rlgo').textContent=`▶ Play highlight reel (${hs}s)`;
+ if(fullBtnEl)fullBtnEl.textContent=`Watch full length reel (${fs}s)`;
+ const sub=document.getElementById('rlsub');if(sub)sub.textContent=`Real footage at real speed. The ${hs} second highlight reel plays by default, and the ${fs} second full length reel is always one tap away.`}
 pp.onclick=()=>{auto=false;if(state==='play')pause();else play()};
 addEventListener('yr26:foreground-media',()=>{auto=false;pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){auto=false;pause()}});
@@ -2317,7 +2329,9 @@ new IntersectionObserver(([entry])=>{
   if(entry.intersectionRatio<.25&&state==='play'){auto=true;pause()}
   else if(entry.intersectionRatio>=.25&&auto&&state==='pause'){auto=false;play()}
 },{threshold:.25}).observe(rl);
-tourHooks.reelStart=()=>start('tour');
+tourHooks.reelStart=(mode='tour')=>start(mode);
+/* warm up the first cut a little ahead of the reel chapter so the guided edition never waits on it */
+tourHooks.reelPrime=()=>{if(state==='idle'&&!V[0].src.endsWith('/'+src(TOUR_REEL[0])))load(V[0],TOUR_REEL[0])};
 tourHooks.reelPause=()=>{auto=false;pause()};
 tourHooks.reelResume=()=>{if(state==='pause')play()};
 tourHooks.reelStop=()=>{if(state!=='idle')finish(false)};
@@ -2332,7 +2346,7 @@ const EX=[
  {t:'RetroArcade Grand',era:'Started as solitaire',line:'A walkable 3D resort with a 30 cabinet arcade and a sports pavilion.',tags:['30 cabinets','Sports pavilion','Plays in the browser'],m:['video','assets/x/grand.mp4','assets/x/grand.webp'],a:[['Walk the resort','https://dacameragirl.github.io/RetroArcade/',1],['Behind the build','build:1']]},
  {t:'CheetahLab',era:'Private build',line:'A private AI coding and chat workstation that I control.',tags:['Private','Real and running'],m:['orb','CL'],a:[['Meet the AI crew','go:#ai']]},
  {t:'CheetahCloud',era:'Private build',line:'My self-hosted command center for apps and agents.',tags:['Self-hosted','Private','Real and running'],m:['orb','CC'],a:[['Meet the AI crew','go:#ai']]},
- {t:'Marisela’s Market',era:'Live now',line:'Family meal planning, pantry aware grocery lists and price comparison.',tags:['Meal plans','Pantry aware','Live app'],m:['market'],a:[['Open the app','https://dacameragirl.github.io/MariselasMarket/',1]]},
+ {t:'Marisela’s Market',era:'Live now',line:'Family meal planning, pantry aware grocery lists and price comparison.',tags:['Meal plans','Pantry aware','Live app'],m:['market'],a:[['Open the app','https://mariselasmarket.com',1]]},
  {t:'RepoRoulette Studio',era:'My own show',line:'I pick a repo, film it, and cut it into a short episode. Twenty episodes and twenty four films so far.',tags:['20 episodes','24 films','Real footage'],m:['mosaic'],a:[['Watch the episodes','go:#videos',1],['See the films','go:#films']]}];
 const RN=['I','II','III','IV','V','VI'];let cur=-1,seen=false;
 nav.innerHTML=EX.map((e,i)=>`<button role="tab" id="ext${i}" aria-selected="false" aria-controls="exst" tabindex="-1"><i>${RN[i]}</i><b>${e.t}</b></button>`).join('');
@@ -2524,16 +2538,11 @@ const SVG_MUTED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 let active=false,paused=false,finished=false,runId=0,chapIdx=0,subLabel='',scrollRaf=0,dimTimer=0;
 let resumeWaiters=[],clipSkipper=null,activeVideo=null,cleanups=[],scrollResolver=null;
-let fullTour=false,tourT0=0,pauseT0=0,pausedMsTotal=0;
-const TOUR_CAP_MS=44500;
-const tourElapsed=()=>fullTour?Math.max(0,(paused?pauseT0:performance.now())-tourT0-pausedMsTotal):0;
-const fitMs=(ms,minMs=90)=>{
-  if(!fullTour)return ms;
-  const rem=TOUR_CAP_MS-tourElapsed();
-  if(rem<=3500&&chapIdx<20)return Math.min(ms,Math.max(45,Math.round(minMs*.6)));
-  if(chapIdx<20&&rem<13000)return Math.min(ms,Math.max(minMs,Math.round(ms*.4)));
-  return ms;
-};
+/* path: the chapter order being played. The guided highlight edition (HL_PATH) plays after the opening titles;
+   choosing a chapter from the menu plays it in full and continues through the rest (ALL_PATH from there). */
+let path=[],pos=0,brief=true;
+/* timings are never compressed: every wait and scroll runs at its natural length */
+const fitMs=ms=>ms;
 
 const alive=id=>active&&runId===id;
 const onCleanup=fn=>cleanups.push(fn);
@@ -2549,7 +2558,7 @@ const waitUnpaused=id=>new Promise(res=>{
   resumeWaiters.push(res);
 });
 const wait=(ms,id)=>new Promise(async res=>{
-  let rem=fitMs(ms,60);
+  let rem=ms;
   while(rem>0&&alive(id)){
     if(paused)await waitUnpaused(id);
     if(!alive(id)){res(false);return}
@@ -2572,9 +2581,9 @@ const targetScrollY=(target,block='start')=>{
   }
   return Math.max(0,scrollY+r.top-navH-14);
 };
-const smoothScrollTo=(target,duration=420,id=runId,block='start')=>new Promise(res=>{
+const smoothScrollTo=(target,duration=900,id=runId,block='start')=>new Promise(res=>{
   cancelScroll();
-  const dur=fitMs(duration,180);
+  const dur=duration;
   const dest=Math.min(targetScrollY(target,block),Math.max(0,document.documentElement.scrollHeight-innerHeight));
   const startY=scrollY,diff=dest-startY;
   const jump=y=>{try{scrollTo({top:y,behavior:'instant'})}catch(e){scrollTo(0,y)}};
@@ -2596,7 +2605,7 @@ const smoothScrollTo=(target,duration=420,id=runId,block='start')=>new Promise(r
   };
   scrollRaf=requestAnimationFrame(step);
 });
-const ensureInView=(el,id=runId,duration=360,block='center')=>{
+const ensureInView=(el,id=runId,duration=700,block='center')=>{
   if(!el)return Promise.resolve(alive(id));
   const navH=document.querySelector('nav')?.offsetHeight||0;
   const r=el.getBoundingClientRect();
@@ -2604,10 +2613,11 @@ const ensureInView=(el,id=runId,duration=360,block='center')=>{
   return smoothScrollTo(el,duration,id,block);
 };
 
-const waitForHighlight=(video,id,startSec=0,maxMs=1350,allowSkip=false)=>new Promise(async res=>{
+const waitForHighlight=(video,id,startSec=0,maxMs=3000,allowSkip=false)=>new Promise(async res=>{
   if(!video||!alive(id)){res(false);return}
-  const burstMs=fitMs(maxMs,580);
-  const totalCapMs=burstMs+600;
+  const burstMs=maxMs;
+  /* a slow network gets time to buffer, but a stalled clip never holds the tour for long */
+  const totalCapMs=burstMs+4000;
   activeVideo=video;
   if(spotNext)spotNext.hidden=!allowSkip;
   window.yr26snd?.applyVideo(video);
@@ -2647,11 +2657,11 @@ const waitForHighlight=(video,id,startSec=0,maxMs=1350,allowSkip=false)=>new Pro
     if(totalWaitMs>=totalCapMs){done();return}
     if(video.ended){done();return}
     if(video.paused){
-      if(video.currentTime===0&&video.readyState<2){bootMs+=dt;if(bootMs>=1300)done()}
+      if(video.currentTime===0&&video.readyState<2){bootMs+=dt;if(bootMs>=3500)done()}
       return;
     }
     bootMs=0;
-    if(video.currentTime===lastT&&video.readyState<2){stuckMs+=dt;if(stuckMs>=1300)done()}
+    if(video.currentTime===lastT&&video.readyState<2){stuckMs+=dt;if(stuckMs>=3500)done()}
     else{
       lastT=video.currentTime;stuckMs=0;
       if(!video.seeking){playedMs+=dt;if(burstMs>0&&playedMs>=burstMs)done()}
@@ -2668,55 +2678,59 @@ const waitForHighlight=(video,id,startSec=0,maxMs=1350,allowSkip=false)=>new Pro
   });
 });
 
+/* Each chapter runs at a natural pace. hl marks the chapters in the guided highlight edition,
+   which plays automatically after the opening titles and stays under 50 seconds with the titles included.
+   brief is true on that highlight pass; the chapter menu plays any chapter in full and carries on from there. */
 const chapters=[
-  {id:'hero',name:'Opening & 3D gallery',run:async id=>{
-    await smoothScrollTo(0,RM?0:200,id);
-    if(!(await wait(RM?80:120,id)))return;
+  {id:'hero',name:'Opening & 3D gallery',hl:true,run:async(id,brief)=>{
+    await smoothScrollTo(0,RM?0:700,id);
+    if(!(await wait(RM?200:350,id)))return;
     const nowEl=document.getElementById('now');
     if(nowEl&&nowEl.getBoundingClientRect().bottom>innerHeight-68){
-      if(!(await smoothScrollTo(document.getElementById('stage'),320,id,'center')))return;
+      if(!(await smoothScrollTo(document.getElementById('stage'),800,id,'center')))return;
     }
     const n=tourHooks.ringCount||14;
     if(RM){
-      for(let i=0;i<n;i++){
+      for(let i=0;i<(brief?4:n);i++){
         if(!alive(id))return;
         setSub(`Frame ${i+1}/${n} · ${tourHooks.ringTitle?.(i)||''}`);
         tourHooks.ringGoTo?.(i);
-        if(!(await wait(140,id)))return;
+        if(!(await wait(900,id)))return;
       }
     }else if(tourHooks.ringOrbit){
-      await tourHooks.ringOrbit(()=>alive(id),()=>paused,fitMs(2400,1400),fi=>{
+      await tourHooks.ringOrbit(()=>alive(id),()=>paused,brief?4600:11000,fi=>{
         if(alive(id))setSub(`Frame ${fi+1}/${n} · ${tourHooks.ringTitle?.(fi)||''}`);
-      });
+      },brief?128:360);
     }
     setSub('');
-    await wait(80,id);
+    await wait(250,id);
   }},
-  {id:'wrapped',name:'My 2026, wrapped',run:async id=>{
+  {id:'wrapped',name:'My 2026, wrapped',hl:true,run:async(id,brief)=>{
     const sec=document.getElementById('wrapped');
-    if(!(await smoothScrollTo(sec,400,id)))return;
-    if(!(await wait(120,id)))return;
-    const n=tourHooks.deckCount||9;
+    if(!(await smoothScrollTo(sec,900,id)))return;
+    if(!(await wait(300,id)))return;
+    const n=brief?Math.min(3,tourHooks.deckCount||9):(tourHooks.deckCount||9);
     for(let i=0;i<n;i++){
       if(!alive(id))return;
-      setSub(`Card ${i+1}/${n}`);
+      setSub(`Card ${i+1}/${tourHooks.deckCount||9}`);
       tourHooks.deckFocus?.(i);
-      if(!(await wait(120,id)))return;
+      if(!(await wait(brief?1000:1300,id)))return;
     }
     tourHooks.deckFocus?.(-1);
     setSub('');
   }},
   {id:'builder',name:'Meet the builder',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('builder'),360,id)))return;
-    tourHooks.revealBuilder?.(true);
-    if(!(await wait(450,id)))return;
-    if(!(await ensureInView(document.getElementById('chap'),id,280,'center')))return;
-    await wait(450,id);
+    if(!(await smoothScrollTo(document.getElementById('builder'),900,id)))return;
+    tourHooks.revealBuilder?.(false);
+    if(!(await wait(1600,id)))return;
+    if(!(await ensureInView(document.getElementById('chap'),id,700,'center')))return;
+    await wait(1800,id);
   }},
-  {id:'family',name:'The studio family',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('family'),360,id)))return;
+  {id:'family',name:'The studio family',hl:true,run:async(id,brief)=>{
+    tourHooks.reelPrime?.();
+    if(!(await smoothScrollTo(document.getElementById('family'),900,id)))return;
     tourHooks.familyReveal?.();
-    if(!(await wait(180,id)))return;
+    if(!(await wait(brief?550:950,id)))return;
     const members=['Claude','Angela','Cheetah','Dex','Chloe'];
     for(let i=0;i<members.length;i++){
       if(!alive(id))return;
@@ -2724,49 +2738,50 @@ const chapters=[
       setSub(m);
       tourHooks.familyAim?.(m);
       if(m==='Chloe')tourHooks.chloeSurprise?.();
-      if(!(await wait(m==='Chloe'?340:180,id)))return;
+      if(!(await wait(m==='Chloe'?(brief?1100:1800):(brief?750:1400),id)))return;
     }
     tourHooks.familyAim?.(null);
     setSub('');
   }},
-  {id:'highlight',name:'The reel',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('rl'),380,id,'center')))return;
+  {id:'highlight',name:'The reel',hl:true,run:async(id,brief)=>{
+    if(!(await smoothScrollTo(document.getElementById('rl'),900,id,'center')))return;
     dispatchEvent(new Event('yr26:power'));
-    if(!(await wait(80,id)))return;
+    if(!(await wait(200,id)))return;
     await new Promise(res=>{
       let finishedReel=false;
       const onDone=()=>{if(finishedReel)return;finishedReel=true;removeEventListener('yr26:reel-complete',onDone);res()};
       addEventListener('yr26:reel-complete',onDone);
       onCleanup(()=>{removeEventListener('yr26:reel-complete',onDone);if(!finishedReel){finishedReel=true;tourHooks.reelStop?.();res()}});
-      tourHooks.reelStart?.();
+      tourHooks.reelStart?.(brief?'tour':'highlight');
     });
   }},
   {id:'expo',name:'Studio exhibition',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('expo'),360,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('expo'),900,id)))return;
     const n=tourHooks.expoCount||6;
     for(let i=0;i<n;i++){
       if(!alive(id))return;
       setSub(`Room ${i+1}/${n}`);
       tourHooks.expoShow?.(i);
-      if(!(await wait(220,id)))return;
+      if(!(await wait(i<2?2400:1900,id)))return;
     }
     setSub('');
   }},
   {id:'behind',name:'Behind the build',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('behind'),360,id)))return;
-    if(!(await ensureInView(document.getElementById('bbpanel'),id,260,'center')))return;
+    if(!(await smoothScrollTo(document.getElementById('behind'),900,id)))return;
+    if(!(await ensureInView(document.getElementById('bbpanel'),id,700,'center')))return;
     const builds=tourHooks.behindBuilds||[];
-    for(let p=0;p<Math.min(2,builds.length);p++){
-      const s=builds[p]?.steps[2]?2:0;
-      if(!alive(id)||!builds[p]?.steps[s])return;
-      setSub(`${builds[p].name} · ${s+1}/${builds[p].steps.length}`);
-      tourHooks.behindSelect?.(p,s);
-      if(!(await wait(550,id)))return;
+    for(let p=0;p<builds.length;p++){
+      for(const s of [1,2]){
+        if(!alive(id)||!builds[p]?.steps[s])break;
+        setSub(`${builds[p].name} · ${s+1}/${builds[p].steps.length}`);
+        tourHooks.behindSelect?.(p,s);
+        if(!(await wait(2100,id)))return;
+      }
     }
     setSub('');
   }},
   {id:'videos',name:'RepoRoulette episodes',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('reel'),360,id,'center')))return;
+    if(!(await smoothScrollTo(document.getElementById('reel'),900,id,'center')))return;
     const featured=[0,2];
     const peaks={0:6,2:19};
     onCleanup(()=>tourHooks.episodeFocus?.(-1));
@@ -2780,15 +2795,15 @@ const chapters=[
       const vid=tourHooks.episodeEl?.(i);
       if(vid){
         if(vid.error)vid.load();
-        await waitForHighlight(vid,id,peaks[i]||5,1350,false);
+        await waitForHighlight(vid,id,peaks[i]||5,3800,true);
       }
-      if(!(await wait(60,id)))return;
+      if(!(await wait(300,id)))return;
     }
     tourHooks.episodeFocus?.(-1);
     setSub('');
   }},
   {id:'films',name:'Short films',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('films'),360,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('films'),900,id)))return;
     const featured=[0,1];
     const peaks={0:6,1:5};
     onCleanup(()=>closeSpot(true));
@@ -2798,18 +2813,18 @@ const chapters=[
       const title=tourHooks.filmTitle?.(i);
       setSub(title?`Highlight ${k+1}/${featured.length} · ${title}`:`${k+1}/${featured.length}`);
       const vid=tourHooks.openFilm?.(i,true);
-      if(vid)await waitForHighlight(vid,id,peaks[i]||5,1350,false);
-      if(!(await wait(60,id)))return;
+      if(vid)await waitForHighlight(vid,id,peaks[i]||5,3800,true);
+      if(!(await wait(300,id)))return;
     }
     closeSpot(true);
     setSub('');
   }},
-  {id:'primal',name:'Primal Kingdom',run:async id=>{
+  {id:'primal',name:'Primal Kingdom',hl:true,run:async(id,brief)=>{
     const sec=document.getElementById('primal');
-    if(!(await smoothScrollTo(sec,360,id)))return;
+    if(!(await smoothScrollTo(sec,900,id)))return;
     dispatchEvent(new Event('yr26:power'));
-    if(!(await wait(320,id)))return;
-    const clips=[['crimson',2],['guardian',6]];
+    if(!(await wait(brief?250:600,id)))return;
+    const clips=brief?[['crimson',2]]:[['crimson',2],['guardian',6]];
     onCleanup(()=>closeSpot(true));
     for(let i=0;i<clips.length;i++){
       if(!alive(id))return;
@@ -2817,41 +2832,52 @@ const chapters=[
       const src=document.querySelector(`.pkmain[data-v="${key}"],.pkc[data-v="${key}"]`);
       setSub(src?.dataset.t?`${i+1}/${clips.length} · ${src.dataset.t}`:`${i+1}/${clips.length}`);
       const vid=tourHooks.openPrimalOnce?.(key);
-      if(vid)await waitForHighlight(vid,id,peak,1350,false);
-      if(!(await wait(60,id)))return;
+      if(vid)await waitForHighlight(vid,id,peak,brief?3000:3800,!brief);
+      if(!(await wait(200,id)))return;
     }
     closeSpot(true);
     setSub('');
   }},
-  {id:'journey',name:'Road through 2026',run:async id=>{
+  {id:'journey',name:'Road through 2026',hl:true,run:async(id,brief)=>{
     const sec=document.getElementById('journey'),lis=[...document.querySelectorAll('#jr > li')];
-    if(!(await smoothScrollTo(sec,360,id)))return;
+    const beastLi=lis.find(li=>li.querySelector('#beastx'));
+    if(brief&&beastLi){
+      /* highlight edition: go straight to THE BEAST coming online */
+      setSub('THE BEAST');
+      if(!(await smoothScrollTo(beastLi,1000,id,'center')))return;
+      tourHooks.journeyLight?.(lis.indexOf(beastLi));
+      tourHooks.beastPowerUp?.(false);
+      if(!(await wait(3300,id)))return;
+      setSub('');
+      return;
+    }
+    if(!(await smoothScrollTo(sec,900,id)))return;
     const stops=lis.filter((li,i)=>i===0||li.classList.contains('key')||li.querySelector('#beastx'));
     for(let k=0;k<stops.length;k++){
       if(!alive(id))return;
       const li=stops[k],idx=lis.indexOf(li);
       setSub(`${k+1}/${stops.length}`);
-      await smoothScrollTo(li,220,id,'center');
+      await smoothScrollTo(li,700,id,'center');
       tourHooks.journeyLight?.(idx);
       if(li.querySelector('#beastx')){
-        tourHooks.beastPowerUp?.(true);
-        if(!(await wait(1250,id)))return;
+        tourHooks.beastPowerUp?.(false);
+        if(!(await wait(3400,id)))return;
       }else{
-        if(!(await wait(160,id)))return;
+        if(!(await wait(1100,id)))return;
       }
     }
     tourHooks.journeyLight?.(lis.length-1);
     setSub('');
   }},
   {id:'timeline',name:'Monthly timeline',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('timeline'),340,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('timeline'),900,id)))return;
     tourHooks.timelineGrow?.();
-    await wait(750,id);
+    await wait(2200,id);
   }},
   {id:'sky',name:'My GitHub sky',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('sky'),360,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('sky'),900,id)))return;
     const skyc=document.getElementById('skyc');
-    if(!(await ensureInView(skyc,id,260,'center')))return;
+    if(!(await ensureInView(skyc,id,700,'center')))return;
     const picks=[0,2];
     onCleanup(()=>tourHooks.skyClear?.());
     for(let k=0;k<picks.length;k++){
@@ -2859,91 +2885,95 @@ const chapters=[
       if(!alive(id))return;
       setSub(`Constellation ${k+1}/${picks.length}`);
       tourHooks.skySelCon?.(i);
-      if(!(await wait(420,id)))return;
+      if(!(await wait(2200,id)))return;
     }
     setSub('Repo spotlight');
     tourHooks.skyDiscover?.();
-    if(!(await wait(580,id)))return;
+    if(!(await wait(2000,id)))return;
     tourHooks.skyClear?.();
     setSub('');
   }},
   {id:'stack',name:'Stack & 3D models',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('stack'),360,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('stack'),900,id)))return;
     tourHooks.langsGrow?.();
-    if(!(await wait(450,id)))return;
+    if(!(await wait(1500,id)))return;
     const mgal=document.getElementById('mgal');
-    if(mgal&&!(await smoothScrollTo(mgal,280,id,'center')))return;
+    if(mgal&&!(await smoothScrollTo(mgal,700,id,'center')))return;
     onCleanup(()=>tourHooks.modelClose?.());
     setSub('3D Model 1/3');
-    await Promise.race([tourHooks.modelOpen?.(0),wait(1600,id)]);
-    if(!(await wait(RM?350:800,id)))return;
+    await Promise.race([tourHooks.modelOpen?.(0),wait(3000,id)]);
+    if(!(await wait(RM?900:2200,id)))return;
     tourHooks.modelClose?.();
     setSub('Tools & engines');
     const tech=document.getElementById('tech');
-    if(tech&&!(await smoothScrollTo(tech,260,id,'center')))return;
-    await wait(380,id);
+    if(tech&&!(await smoothScrollTo(tech,700,id,'center')))return;
+    await wait(1400,id);
     setSub('');
   }},
   {id:'school',name:'Back in school',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('school'),320,id)))return;
-    if(!(await ensureInView(document.querySelector('#school .grades'),id,220,'center')))return;
-    await wait(680,id);
+    if(!(await smoothScrollTo(document.getElementById('school'),900,id)))return;
+    if(!(await ensureInView(document.querySelector('#school .grades'),id,700,'center')))return;
+    await wait(2000,id);
   }},
   {id:'work',name:'Handshake AI work',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('work'),320,id)))return;
-    await wait(700,id);
+    if(!(await smoothScrollTo(document.getElementById('work'),900,id)))return;
+    await wait(2200,id);
   }},
   {id:'bridge',name:'Study, evaluate, build',run:async id=>{
     const br=document.querySelector('.bridge');
-    if(!(await smoothScrollTo(br,320,id)))return;
+    if(!(await smoothScrollTo(br,900,id)))return;
     br?.querySelector('.route')?.classList.add('in-view');
-    await wait(680,id);
+    await wait(2000,id);
   }},
   {id:'ai',name:'AI crew',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('ai'),320,id)))return;
-    if(!(await ensureInView(document.querySelector('#ai .flow'),id,220,'center')))return;
-    await wait(720,id);
+    if(!(await smoothScrollTo(document.getElementById('ai'),900,id)))return;
+    if(!(await ensureInView(document.querySelector('#ai .flow'),id,700,'center')))return;
+    await wait(2000,id);
   }},
   {id:'projects',name:'Projects I built',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('projects'),320,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('projects'),900,id)))return;
     const picks=['games','ai','family'];
     onCleanup(()=>tourHooks.projectFilter?.('all'));
     for(let i=0;i<picks.length;i++){
       if(!alive(id))return;
       setSub(picks[i]);
       tourHooks.projectFilter?.(picks[i]);
-      if(!(await wait(260,id)))return;
+      if(!(await wait(1400,id)))return;
     }
     tourHooks.projectFilter?.('all');
     setSub('');
-    await wait(140,id);
+    await wait(400,id);
   }},
   {id:'next',name:'Going into 2027',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('next'),320,id)))return;
-    await wait(700,id);
+    if(!(await smoothScrollTo(document.getElementById('next'),900,id)))return;
+    await wait(2000,id);
   }},
-  {id:'finale',name:'2027 finale & credits',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('fin'),380,id)))return;
-    tourHooks.finaleShow?.(true);
-    if(!(await wait(900,id)))return;
+  {id:'finale',name:'2027 finale & credits',hl:true,run:async(id,brief)=>{
+    if(!(await smoothScrollTo(document.getElementById('fin'),1000,id)))return;
+    tourHooks.finaleShow?.(false);
+    if(!(await wait(brief?2600:3800,id)))return;
     const ach=document.getElementById('ach');
-    if(ach)await ensureInView(ach,id,240,'center');
+    if(ach)await ensureInView(ach,id,800,'center');
     tourHooks.finaleBurst?.();
-    tourHooks.finaleAchPulse?.(true);
-    if(!(await wait(550,id)))return;
+    tourHooks.finaleAchPulse?.(false);
+    if(!(await wait(brief?900:1600,id)))return;
     const cr=document.getElementById('credits');
-    if(cr){
+    if(cr&&!brief){
       setSub('End credits');
-      await smoothScrollTo(cr,240,id,'center');
-      if(!(await wait(RM?450:750,id)))return;
+      await smoothScrollTo(cr,800,id,'center');
+      if(!(await wait(RM?900:2600,id)))return;
     }
     tourHooks.finaleBurst?.();
     dispatchEvent(new Event('yr26:swell'));
     setSub('');
-    await smoothScrollTo(document.querySelector('footer'),240,id);
-    await wait(250,id);
+    /* end on the replay and full documentary buttons */
+    const acts=document.querySelector('.fin-acts');
+    await smoothScrollTo(acts||document.querySelector('footer'),800,id,'center');
+    await wait(300,id);
   }}
 ];
+const HL_PATH=chapters.map((c,i)=>c.hl?i:-1).filter(i=>i>=0);
+const ALL_PATH=chapters.map((c,i)=>i);
 
 const buildMenu=()=>{
   menuEl.innerHTML=chapters.map((c,i)=>`<button type="button" data-ch="${i}" aria-current="${i===chapIdx}"><i>${String(i+1).padStart(2,'0')}</i><span>${c.name}</span></button>`).join('');
@@ -2951,9 +2981,10 @@ const buildMenu=()=>{
 const setSub=s=>{subLabel=s||'';updateUI()};
 const updateUI=()=>{
   const c=chapters[chapIdx]||chapters[0];
-  idxEl.textContent=`${chapIdx+1}/${chapters.length}`;
+  const total=path.length||chapters.length;
+  idxEl.textContent=`${Math.min(pos,total-1)+1}/${total}`;
   nameEl.textContent=subLabel?`${c.name} · ${subLabel}`:c.name;
-  progEl.style.width=((chapIdx+(finished?1:.15))/chapters.length*100).toFixed(1)+'%';
+  progEl.style.width=((pos+(finished?1:.15))/total*100).toFixed(1)+'%';
   document.body.classList.toggle('tour-playing',active&&!paused&&!finished);
   togB.textContent=paused||finished?'▶':'❚❚';
   const togLabel=finished?'Replay guided tour':paused?'Resume guided tour':'Pause guided tour';
@@ -2985,17 +3016,17 @@ const showIdleDock=()=>{
   dock.hidden=false;startBtn.hidden=false;ctrls.hidden=true;closePopups();
 };
 
-const runFrom=async startIndex=>{
+const runFrom=async(newPath,startPos=0,isBrief=true)=>{
   const myId=++runId;
+  path=newPath;brief=isBrief;
   active=true;paused=false;finished=false;subLabel='';
-  fullTour=startIndex===0;tourT0=performance.now();pauseT0=0;pausedMsTotal=0;
   document.body.classList.add('tour-on');
   dock.hidden=false;startBtn.hidden=true;ctrls.hidden=false;
   closePopups();tourHooks.revealAll?.();
-  for(let i=startIndex;i<chapters.length;i++){
+  for(let p=Math.max(0,startPos);p<path.length;p++){
     if(!alive(myId))return;
-    chapIdx=i;subLabel='';updateUI();bumpActivity();
-    await chapters[i].run(myId);
+    pos=p;chapIdx=path[p];subLabel='';updateUI();bumpActivity();
+    await chapters[chapIdx].run(myId,brief);
     if(!alive(myId))return;
     runCleanups();
     cancelScroll();
@@ -3006,11 +3037,13 @@ const runFrom=async startIndex=>{
 
 const start=(idx=0)=>{
   if(window.yr26snd&&!window.yr26snd.on()&&!window.yr26snd.userMuted?.())window.yr26snd.set(true);
-  runFrom(Math.max(0,Math.min(chapters.length-1,idx)));
+  const target=Math.max(0,Math.min(chapters.length-1,idx));
+  if(target===0)runFrom(HL_PATH,0,true);
+  else runFrom(ALL_PATH,target,false);
 };
 const pause=()=>{
   if(!active||paused||finished)return;
-  paused=true;pauseT0=performance.now();
+  paused=true;
   if(activeVideo&&!activeVideo.paused)activeVideo.pause();
   if(tourHooks.reelState?.()==='play')tourHooks.reelPause?.();
   updateUI();bumpActivity();
@@ -3019,7 +3052,7 @@ const resume=()=>{
   if(!active)return;
   if(finished){replay();return}
   if(!paused)return;
-  paused=false;if(pauseT0)pausedMsTotal+=performance.now()-pauseT0;pauseT0=0;
+  paused=false;
   if(activeVideo&&activeVideo.paused)activeVideo.play().catch(()=>{});
   if(tourHooks.reelState?.()==='pause')tourHooks.reelResume?.();
   wakePauseWaiters();updateUI();bumpActivity();
@@ -3030,15 +3063,24 @@ const replay=()=>{
   tourHooks.builderReset?.();tourHooks.familyReset?.();tourHooks.journeyReset?.();
   tourHooks.beastReset?.();tourHooks.timelineReset?.();tourHooks.langsReset?.();tourHooks.finaleReset?.();
   if(window.yr26snd){window.yr26snd.setMute(false);if(!window.yr26snd.on())window.yr26snd.set(true)}
-  runFrom(0);
+  runFrom(HL_PATH,0,true);
 };
+const stopRun=()=>{runId++;runCleanups();cancelScroll();closeSpot(true)};
+/* go(i): play chapter i in full, then carry on through the chapters after it */
 const go=idx=>{
   const target=Math.max(0,Math.min(chapters.length-1,idx));
-  runId++;runCleanups();cancelScroll();closeSpot(true);
-  runFrom(target);
+  stopRun();
+  runFrom(ALL_PATH,target,false);
 };
-const prev=()=>go(chapIdx-1);
-const next=()=>go(chapIdx+1);
+/* prev and next step along the path that is playing, so the highlight edition stays the highlight edition */
+const step=d=>{
+  const cur=path.length?path:HL_PATH;
+  const np=Math.max(0,Math.min(cur.length-1,pos+d));
+  stopRun();
+  runFrom(cur,np,cur===HL_PATH?brief:false);
+};
+const prev=()=>step(-1);
+const next=()=>step(1);
 const skipClip=()=>{if(clipSkipper)clipSkipper()};
 
 buildMenu();
@@ -3082,8 +3124,9 @@ addEventListener('touchmove',e=>{if(!e.target.closest('#cinemaDock,#spot'))yield
 
 window.yr26tour={
   active:()=>active,playing:()=>active&&!paused&&!finished,paused:()=>paused,completed:()=>finished,
-  chapter:()=>({index:chapIdx,total:chapters.length,id:chapters[chapIdx]?.id,name:chapters[chapIdx]?.name,sub:subLabel}),
-  chapters:chapters.map(c=>({id:c.id,name:c.name})),
+  chapter:()=>({index:chapIdx,total:chapters.length,id:chapters[chapIdx]?.id,name:chapters[chapIdx]?.name,sub:subLabel,step:pos,steps:path.length,highlight:path===HL_PATH}),
+  chapters:chapters.map(c=>({id:c.id,name:c.name,highlight:!!c.hl})),
+  highlightPath:HL_PATH.slice(),
   start,pause,resume,toggle,replay,prev,next,go,skipClip,showIdleDock
 };
 })();
