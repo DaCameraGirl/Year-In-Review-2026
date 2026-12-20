@@ -368,6 +368,14 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 .jr p{color:var(--dim);margin-top:8px;max-width:36em}
 .jr li.beast h3{background:var(--champ);-webkit-background-clip:text;background-clip:text;color:transparent}
 .jr li.beast::before{width:20px;height:20px;left:-38px;top:3px}
+/* Christmas earnings milestone: scoped to the final timeline entry */
+.jr .christmas-milestone .christmas-card{max-width:40em;margin-top:18px;padding:clamp(16px,3vw,28px);border:1px solid #c9a96a77;border-radius:18px;background:linear-gradient(145deg,#17284b,#0d172f 70%);box-shadow:0 14px 36px -18px #000}
+.jr .christmas-milestone .christmas-amount{display:block;margin:4px 0;font-family:"Cormorant Garamond",serif;font-size:clamp(42px,7vw,70px);font-weight:700;line-height:1.05;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.jr .christmas-milestone .christmas-status{margin:0;font-size:14px;color:var(--dim)}
+.jr .christmas-milestone .christmas-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.jr .christmas-milestone .christmas-stats div{min-width:0}
+.jr .christmas-milestone .christmas-stats dt{font-size:13px;color:var(--dim)}
+.jr .christmas-milestone .christmas-stats dd{margin:4px 0 0;font-size:clamp(18px,3vw,25px);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 /* github sky */
 .sky{background:radial-gradient(ellipse 70% 60% at 50% 40%,#13265e,#070b16 75%)}
 .skyleg{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px;font-size:14px;color:var(--dim)}
@@ -1030,7 +1038,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div class="wrap">
 <div class="rule"></div>
 <h2>The road through 2026</h2>
-<p class="sub">Follow the gold line, from my first repo of the year to the day I unleashed the Beast. Tap a frame to watch that moment.</p>
+<p class="sub">Follow the gold line, from my first repo of the year to my Christmas breakthrough. Tap a frame to watch that moment.</p>
 <ol class="jr" id="jr">
 <li><time>Mar 23</time><h3>The first repo</h3><p>Pre-Flight Checklist went up and started the count.</p></li>
 <li class="th"><time>May</time><h3>31 repos in one month</h3><p>Compass Ultra, Sea Drifter, GateKeeper, RoseOps Studio and more.</p><button class="jt" data-k="sea-drifter" aria-label="Watch the Sea Drifter episode"><img src="assets/p/sea-drifter.webp" alt="" loading="lazy"></button></li>
@@ -1046,6 +1054,20 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <li class="key beast"><time>Dec 9</time><h3>Unleashing the Beast: Building the Next Chapter</h3><p>I bought a dedicated gaming and AI development desktop. Everything above was built on limited hardware. Now the machine finally matches the work, and the next chapter gets built on it.</p><div class="beastx" id="beastx" aria-hidden="true"><div class="then"><svg viewBox="0 0 80 56"><rect x="10" y="4" width="60" height="38" rx="3" fill="none" stroke="#c9d1dc" stroke-width="2"/><path d="M2 48h76l-6 6H8z" fill="none" stroke="#c9d1dc" stroke-width="2"/></svg><small>Then</small></div><div class="barr"><i></i></div><div class="rig"><div class="shock"></div><svg viewBox="0 0 120 170"><rect x="8" y="6" width="104" height="158" rx="10" fill="#0c1428" stroke="#c9d1dc" stroke-width="2"/><rect class="glass" x="18" y="16" width="84" height="138" rx="6" stroke="#c9d1dc55" stroke-width="1.5"/><g class="fan"><circle cx="60" cy="48" r="22" fill="none" stroke="#e3c88f" stroke-width="2"/><path d="M60 48 L60 30 M60 48 L76 56 M60 48 L44 56" stroke="#e3c88f" stroke-width="5" stroke-linecap="round"/></g><g class="fan fan2"><circle cx="60" cy="104" r="22" fill="none" stroke="#7da2ff" stroke-width="2"/><path d="M60 104 L60 86 M60 104 L76 112 M60 104 L44 112" stroke="#7da2ff" stroke-width="5" stroke-linecap="round"/></g><rect x="40" y="140" width="40" height="4" rx="2" fill="#c9d1dc55"/><circle class="led" cx="100" cy="150" r="3.5"/></svg></div><div class="bstat"><small id="bst">Power on</small><div class="bbar"><i></i></div></div></div></li>
 <li class="key beast"><h3>THE BEAST is online</h3><p>I unboxed and powered up my CyberPowerPC workstation. The original HP was where this chapter started. THE BEAST is the dedicated Windows machine for the next one.</p>
 <dl class="hardware-handoff"><div><dt>The original HP</dt><dd>My starting workstation as I built the studio’s first projects.</dd></div><div><dt>THE BEAST</dt><dd>AMD Ryzen 5 8400F, NVIDIA GeForce RTX 5060 and 16 GB of installed RAM.</dd></div></dl></li>
+<li class="christmas-milestone" id="christmas-breakthrough">
+<time datetime="2026-12-20">Dec 20</time><h3>The Christmas Breakthrough</h3>
+<p>Five days before Christmas, I reached my highest-earning week of 2026 at Handshake AI. A milestone worth celebrating after a year of building, studying and showing up for the work.</p>
+<div class="christmas-card">
+<strong class="christmas-amount">$5,129.46</strong>
+<p class="christmas-status">Pending weekly earnings · Dec 14–21, 2026</p>
+<dl class="christmas-stats">
+<div><dt>Completed tasks</dt><dd>31</dd></div>
+<div><dt>Payable hours</dt><dd>42h 44m</dd></div>
+<div><dt>Deductions</dt><dd>$0.00</dd></div>
+<div><dt>Total paid to date</dt><dd>$28,151.67</dd></div>
+</dl>
+</div>
+</li>
 </ol>
 </div>
 </section>
