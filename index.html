@@ -831,7 +831,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <div class="ibox"><div class="ilines"><p>One woman.</p><p>A team of AI collaborators.</p><p>One extraordinary year.</p></div>
 <p class="ititle"><span class="metal">2026</span><span class="gold">Built different.</span><i></i><small class="icount">140 repos. 24 films. One year.</small></p></div>
 <div class="iacts"><button class="btn iskip" id="iskip">Skip intro</button></div></div>
-<button class="snd" id="snd" aria-pressed="false" aria-label="Sound off. Turn on my original soundtrack"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><i aria-hidden="true">&#9834;</i><span id="sndl">Sound off</span></button>
+<button class="snd" id="snd" aria-pressed="false" aria-label="Sound on by default. Tap anywhere if audio is blocked"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><i aria-hidden="true">&#9834;</i><span id="sndl">Sound ready</span></button>
 <div class="sndv" id="sndv" hidden><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="70"></div>
 <div class="cinema-dock" id="cinemaDock" role="region" aria-label="Cinematic tour controls" hidden>
 <div class="cd-row">
@@ -1916,7 +1916,7 @@ const hz=m=>440*Math.pow(2,(m-69)/12);
 const build=()=>{ac=new AC_();master=ac.createGain();master.gain.value=0;bus=ac.createBiquadFilter();bus.type='lowpass';bus.frequency.value=1500;
   const dl=ac.createDelay(1);dl.delayTime.value=.42;const fb=ac.createGain();fb.gain.value=.35;const wet=ac.createGain();wet.gain.value=.32;
   bus.connect(master);bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);master.connect(ac.destination);
-  ac.onstatechange=()=>{const nb=on&&!muted&&ac.state!=='running';if(nb!==blocked){blocked=nb;syncSndBtn();syncVideos();notifySnd()}}};
+  ac.onstatechange=()=>{const nb=on&&!muted&&ac.state!=='running';if(nb!==blocked){blocked=nb;syncSndBtn();level();syncVideos();notifySnd()}}};
 const pad=(ch,t)=>ch.slice(0,4).forEach((m,k)=>['sine','triangle'].forEach((w,j)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=hz(k?m:m-12);o.detune.value=j?7:-7;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+2.6);g.gain.linearRampToValueAtTime(.035,t+6.5);g.gain.linearRampToValueAtTime(0,t+9.4);o.connect(g);g.connect(bus);o.start(t);o.stop(t+9.5)}));
 const bell=(m,t)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz(m+12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);o.connect(g);g.connect(bus);o.start(t);o.stop(t+2.7)};
@@ -1947,30 +1947,32 @@ const syncSndBtn=()=>{
   if(sv)sv.hidden=!live;
   btn.classList.toggle('blocked',needGesture);
   btn.setAttribute('aria-pressed',live);
-  lab.textContent=needGesture?'Enable sound':live?'Sound on':'Sound off';
-  btn.setAttribute('aria-label',needGesture?'Enable sound. Tap to play my original soundtrack':live?'Sound on. Tap to turn my soundtrack off':'Sound off. Turn on my original soundtrack');
+  lab.textContent=needGesture?'Sound ready':live?'Sound on':'Sound off';
+  btn.setAttribute('aria-label',needGesture?'Sound on by default. Tap anywhere to play my original soundtrack':live?'Sound on. Tap to turn my soundtrack off':'Sound off. Turn on my original soundtrack');
 };
 const set=(v,fromGesture=false)=>{on=v;if(v)muted=false;
-  if(on){if(!ac)build();const rp=ac.resume();blocked=false;
-    if(rp&&rp.then)rp.then(()=>{const nb=on&&!muted&&ac.state!=='running';if(nb!==blocked){blocked=nb;syncSndBtn();syncVideos();notifySnd()}}).catch(()=>{if(on&&!muted&&!blocked){blocked=true;syncSndBtn();syncVideos();notifySnd()}});
+  if(on){if(!ac)build();const rp=ac.resume();blocked=ac.state!=='running';
+    if(rp&&rp.then)rp.then(()=>{const nb=on&&!muted&&ac.state!=='running';if(nb!==blocked){blocked=nb;syncSndBtn();level();syncVideos();notifySnd()}}).catch(()=>{if(on&&!muted&&!blocked){blocked=true;syncSndBtn();level();syncVideos();notifySnd()}});
     if(!fromGesture)setTimeout(()=>{if(on&&!muted&&ac.state!=='running'&&!blocked){blocked=true;syncSndBtn();syncVideos();notifySnd()}},250);
     if(nextT<ac.currentTime)nextT=ac.currentTime+.1;sched();clearInterval(timer);timer=setInterval(sched,600);level()}
   else{blocked=false;if(ac){level();clearInterval(timer);timer=null;setTimeout(()=>{if(!on)ac.suspend().catch(()=>{})},1200)}}
   syncSndBtn();syncVideos();notifySnd()};
-const setMute=m=>{muted=!!m;if(!muted&&on&&ac&&ac.state!=='running'){ac.resume().catch(()=>{});blocked=false}else if(muted)blocked=false;syncSndBtn();level();syncVideos();notifySnd()};
-const setVol=pct=>{const n=Math.max(0,Math.min(100,Number(pct)||0));vol=n/100;if(n>0&&muted)muted=false;if(n>0&&on&&ac&&ac.state!=='running'){ac.resume().catch(()=>{});blocked=false}syncSndBtn();syncVolUI(Math.round(n));level();syncVideos();notifySnd()};
-btn.onclick=()=>{if(!on||muted||blocked){setMute(false);set(true,true)}else set(false,true)};
+const setMute=m=>{muted=!!m;if(!muted&&on&&ac&&ac.state!=='running'){ac.resume().catch(()=>{});blocked=ac.state!=='running'}else if(muted)blocked=false;syncSndBtn();level();syncVideos();notifySnd()};
+const setVol=pct=>{const n=Math.max(0,Math.min(100,Number(pct)||0));vol=n/100;if(n>0&&muted)muted=false;if(n>0&&on&&ac&&ac.state!=='running'){ac.resume().catch(()=>{});blocked=ac.state!=='running'}syncSndBtn();syncVolUI(Math.round(n));level();syncVideos();notifySnd()};
+btn.onclick=()=>{if(!on||muted||blocked){setMute(false);set(true,true)}else{set(false,true);setMute(true)}};
 if(vi)vi.addEventListener('input',()=>setVol(vi.value));
 if(dvi)dvi.addEventListener('input',()=>setVol(dvi.value));
 const swell=(root,big)=>{if(!on||muted||blocked||!ac)return;const t=ac.currentTime+.05;[0,7,12,16,19].slice(0,big?5:3).forEach((iv,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=k%2?'triangle':'sine';o.frequency.value=hz(root+iv);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(big?.07:.05,t+1.2);g.gain.exponentialRampToValueAtTime(.0001,t+(big?5:3));o.connect(g);g.connect(bus);o.start(t);o.stop(t+(big?5.1:3.1))});
   if(big)[74,78,81,86,90].forEach((m,k)=>bell(m-12,t+.9+k*.22))};
-const unlock=()=>{if(on&&!muted&&blocked&&ac){ac.resume().then(()=>{if(ac.state==='running'&&blocked){blocked=false;syncSndBtn();level();syncVideos();notifySnd()}}).catch(()=>{})}};
-['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
+const unlock=e=>{if(e.target?.closest?.('#snd,#tourMute'))return;if(on&&!muted&&ac&&(blocked||ac.state!=='running')){ac.resume().then(()=>{if(on&&!muted&&ac.state==='running'){blocked=false;syncSndBtn();level();syncVideos();notifySnd()}}).catch(()=>{})}};
+['pointerdown','pointerup','keydown','touchend','click'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
 addEventListener('yr26:swell',()=>swell(50,true));addEventListener('yr26:power',()=>swell(38,false));
 window.yr26snd={on:()=>on,set,isMuted:()=>muted||blocked||!on,isBlocked:()=>on&&!muted&&blocked,userMuted:()=>muted,setMute,getVol:()=>Math.round(vol*100),setVol,applyVideo};
 ['play','pause','ended','volumechange'].forEach(t=>document.addEventListener(t,e=>{if(e.target.tagName==='VIDEO')level()},true));
 document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;document.hidden?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})});
+/* Request sound immediately; the first regular tap unlocks it if autoplay is blocked. */
+set(true);
 })();
 
 /* family portrait reveal */
@@ -2999,7 +3001,7 @@ const updateUI=()=>{
   muteB.innerHTML=isMuted?SVG_MUTED:SVG_UNMUTED;
   muteB.classList.toggle('blocked',!!isBlocked);
   muteB.setAttribute('aria-pressed',String(isMuted&&!isBlocked));
-  const muteLabel=isBlocked?'Enable sound':isMuted?'Unmute audio':'Mute audio';
+  const muteLabel=isBlocked?'Sound ready. Tap anywhere to start audio':isMuted?'Unmute audio':'Mute audio';
   muteB.setAttribute('aria-label',muteLabel);
   muteB.title=muteLabel;
   menuEl.querySelectorAll('button[data-ch]').forEach((b,i)=>b.setAttribute('aria-current',String(i===chapIdx)));
