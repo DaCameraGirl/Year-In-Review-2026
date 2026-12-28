@@ -53,6 +53,7 @@ The page also passes an axe-core accessibility audit (WCAG 2 A and AA plus best 
 ```
 pip install playwright
 python tests/browser_test.py                  # tests this folder on a local server
+python tests/browser_test.py --part tour      # one part: core, desktop, tour, mobile or full
 python tests/browser_test.py --base https://dacameragirl.github.io/Year-In-Review-2026/
 python tests/visual_check.py                  # the same choice of local or --base
 python tests/visual_check.py --engine webkit  # or firefox; --views phone,desktop for a subset

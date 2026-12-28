@@ -169,7 +169,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .next li{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--dim)}
 .next li b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.1;margin-bottom:8px;color:var(--ink)}
 footer{color:var(--dim);font-size:15px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}footer a{white-space:nowrap}
 .hero{position:relative}.hero>.wrap{position:relative;z-index:1}
 #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .stage .panel{cursor:pointer}
@@ -408,7 +408,7 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 #icv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ipres{position:relative;z-index:2;padding:clamp(4px,2svh,24px) 20px 0;font-weight:700;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);opacity:0;animation:ipres 4.2s .15s ease forwards}
 @keyframes ipres{0%{opacity:0;letter-spacing:.7em}20%{opacity:.95;letter-spacing:.42em}85%{opacity:.95}100%{opacity:0}}
-.icount{display:block;margin-top:clamp(10px,2svh,18px);font-weight:700;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--silver);opacity:0;animation:iin .75s 4s ease forwards;transform:translateY(10px)}
+.icount{display:block;margin-top:clamp(10px,2svh,18px);font-weight:700;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--silver);opacity:0;animation:iin .5s 2.9s ease forwards;transform:translateY(10px)}
 @property --fx{syntax:'<percentage>';inherits:true;initial-value:50%}
 @property --fy{syntax:'<percentage>';inherits:true;initial-value:50%}
 @property --fr{syntax:'<percentage>';inherits:true;initial-value:30%}
@@ -744,13 +744,16 @@ video::cue{background:#0a1020;color:#fff}
   .spot .cap p{margin:8px 0 12px}
 }
 @media(pointer:coarse){
-  nav,.now,.cinema-dock{backdrop-filter:none;background:#0a1020f5}
+  nav,.now,.cinema-dock{backdrop-filter:none;background:#0a1020}
 }
 /* guided cinema dock and tour highlights */
-.cinema-dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:55;border-radius:999px;border:1px solid #e3c88f66;background:#0a1020ea;backdrop-filter:blur(10px);box-shadow:0 16px 40px -12px #000,0 0 24px #4a78ff28;padding:4px 6px;max-width:calc(100vw - 180px);transition:opacity .45s ease,transform .35s ease}
+.cinema-dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:55;border-radius:999px;border:1px solid #e3c88f66;background:#0a1020f2;backdrop-filter:blur(10px);box-shadow:0 16px 40px -12px #000,0 0 24px #4a78ff28;padding:4px 6px;max-width:calc(100vw - 180px);transition:opacity .45s ease,transform .35s ease}
 .cinema-dock[hidden]{display:none}
-.cinema-dock.idle-dim{opacity:.68}
-.cinema-dock:hover,.cinema-dock:focus-within,.cinema-dock.menu-open{opacity:1}
+/* idle: the controls step back, but the bar stays solid so page text never shows through it */
+.cinema-dock>*{transition:opacity .4s ease}
+.cinema-dock.idle-dim>*{opacity:.62}
+.cinema-dock:hover>*,.cinema-dock:focus-within>*,.cinema-dock.menu-open>*{opacity:1}
+@media(pointer:coarse){.cinema-dock{background:#0a1020;backdrop-filter:none}}
 .cd-row{display:flex;align-items:center;gap:4px}
 .cd-controls{display:flex;align-items:center;gap:4px}
 .cd-controls[hidden],.cd-start[hidden],.cd-pop[hidden]{display:none}
@@ -1704,17 +1707,19 @@ if(calm){requestAnimationFrame(()=>{run=false;draw(performance.now())})}else new
 
 /* count up numbers and grow the timeline when they come into view */
 (()=>{const nums=[...document.querySelectorAll('.card .big,.fig .big')].filter(el=>/^\d/.test(el.textContent));
-const count=el=>{const m=(el.dataset.full||el.textContent).match(/^([\d,]+)(.*)$/);if(!m)return;const end=+m[1].replace(/,/g,''),rest=m[2],dur=1400;let st=null;
+const count=el=>{const m=(el.dataset.full||el.textContent).match(/^([\d,]+)(.*)$/);if(!m)return;el.dataset.counted='';const end=+m[1].replace(/,/g,''),rest=m[2],dur=1400;let st=null;
   setTimeout(()=>{el.textContent=m[1]+rest},dur+250);
   const step=()=>{const now=performance.now();if(st===null)st=now;const k=Math.max(0,Math.min(1,(now-st)/dur)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e).toLocaleString()+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const mo=document.getElementById('months');
 tourHooks.timelineGrow=()=>mo.classList.add('grown');
 tourHooks.timelineReset=()=>{if(!RM)mo.classList.remove('grown')};
 if(RM||!('IntersectionObserver' in window)){mo.classList.add('grown');return}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);if(e.target===mo)mo.classList.add('grown');else count(e.target)}),{threshold:.3});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);mo.classList.add('grown')}),{threshold:.3});
+/* a number counts up from the first frame it is on screen, so it can never sit at zero in view */
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);count(e.target)}),{threshold:0});
 nums.forEach(n=>{n.dataset.full=n.textContent;finalNum(n,n.textContent)});
-primeNums(nums,n=>{n.textContent=n.dataset.full.replace(/^[\d,]+/,'0')});
-nums.forEach(n=>io.observe(n));io.observe(mo);
+primeNums(nums,n=>{if(n.dataset.counted==null)n.textContent=n.dataset.full.replace(/^[\d,]+/,'0')});
+nums.forEach(n=>nio.observe(n));io.observe(mo);
 })();
 
 /* short films */
@@ -1887,7 +1892,8 @@ const key=e=>{
 };
 addEventListener('keydown',key);
 if(skipBtn)skipBtn.onclick=()=>finish(true,true);
-autoTimer=setTimeout(()=>finish(true,false),3800);
+/* the last line of the titles is fully drawn at 3.4s; leave it time to be read */
+autoTimer=setTimeout(()=>finish(true,false),4700);
 skipBtn?.focus({preventScroll:true});
 })();
 
@@ -2128,10 +2134,11 @@ if(!calm&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const v
 const A=[['140','new GitHub repos in 2026','repos'],['24','short films cut from my own apps and games','films'],['14','repos built in real 3D','3d'],['2','A’s in my first master’s term','grades'],['525','hours rating AI models at Handshake AI','hours']];
 host.innerHTML=A.map((a,i)=>`<div><b class="big gold" data-n="${a[0]}">${a[0]}</b><span>${a[1]}</span><button data-i="${i}" aria-label="Share card: ${a[0]} ${a[1]}">Share card</button></div>`).join('');
 const nums=[...host.querySelectorAll('.big')];
-if(!RM&&'IntersectionObserver' in window){nums.forEach(n=>finalNum(n,n.dataset.n));primeNums([host],()=>nums.forEach(n=>n.textContent='0'));
-  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();nums.forEach((el,k)=>{const end=+el.dataset.n;let st=null;
+if(!RM&&'IntersectionObserver' in window){nums.forEach(n=>finalNum(n,n.dataset.n));primeNums([host],()=>{if(!achCounted)nums.forEach(n=>n.textContent='0')});
+  let achCounted=false;
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();achCounted=true;nums.forEach((el,k)=>{const end=+el.dataset.n;let st=null;
     const step=()=>{const now=performance.now();if(st===null)st=now+k*120;const q=Math.max(0,Math.min(1,(now-st)/1500));el.textContent=Math.round(end*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step);
-    setTimeout(()=>el.textContent=el.dataset.n,2400)})},{threshold:.4});io.observe(host)}
+    setTimeout(()=>el.textContent=el.dataset.n,2400)})},{threshold:0});io.observe(host)}
 const card=async(n,label)=>{try{await document.fonts.load('600 300px "Cormorant Garamond"');await document.fonts.load('700 40px Manrope')}catch(e){}
   const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
   const g=x.createRadialGradient(540,560,40,540,640,950);g.addColorStop(0,'#1c3a8f');g.addColorStop(.55,'#0e1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1350);
