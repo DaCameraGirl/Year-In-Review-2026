@@ -485,6 +485,8 @@ section.band:has(> .wrap.rv.in)::before{animation:seam 1.6s ease-out forwards}
 .rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .42s ease,transform 3.2s cubic-bezier(.2,.65,.3,1)}
 .rl video.fit{object-fit:contain}
 .rl video.on{opacity:1;transform:scale(1)}
+.rlst{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .42s ease,transform 3.6s cubic-bezier(.2,.65,.3,1)}
+.rlst.on{opacity:1;transform:scale(1)}
 .rlflash{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 30%,#fff3d655 50%,transparent 70%);opacity:0;transform:translateX(-100%)}
 .rlflash.go{animation:rlflash .48s ease-out}
 @keyframes rlflash{0%{opacity:.9;transform:translateX(-80%)}100%{opacity:0;transform:translateX(100%)}}
@@ -735,13 +737,16 @@ video::cue{background:#0a1020;color:#fff}
   .spot .cap p{margin:8px 0 12px}
 }
 @media(pointer:coarse){
-  nav,.now,.cinema-dock{backdrop-filter:none;background:#0a1020f5}
+  nav,.now,.cinema-dock{backdrop-filter:none;background:#0a1020}
 }
 /* guided cinema dock and tour highlights */
-.cinema-dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:55;border-radius:999px;border:1px solid #e3c88f66;background:#0a1020ea;backdrop-filter:blur(10px);box-shadow:0 16px 40px -12px #000,0 0 24px #4a78ff28;padding:4px 6px;max-width:calc(100vw - 180px);transition:opacity .45s ease,transform .35s ease}
+.cinema-dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:55;border-radius:999px;border:1px solid #e3c88f66;background:#0a1020f2;backdrop-filter:blur(10px);box-shadow:0 16px 40px -12px #000,0 0 24px #4a78ff28;padding:4px 6px;max-width:calc(100vw - 180px);transition:opacity .45s ease,transform .35s ease}
 .cinema-dock[hidden]{display:none}
-.cinema-dock.idle-dim{opacity:.68}
-.cinema-dock:hover,.cinema-dock:focus-within,.cinema-dock.menu-open{opacity:1}
+/* idle: the controls step back, but the bar stays solid so page text never shows through it */
+.cinema-dock>*{transition:opacity .4s ease}
+.cinema-dock.idle-dim>*{opacity:.62}
+.cinema-dock:hover>*,.cinema-dock:focus-within>*,.cinema-dock.menu-open>*{opacity:1}
+@media(pointer:coarse){.cinema-dock{background:#0a1020;backdrop-filter:none}}
 .cd-row{display:flex;align-items:center;gap:4px}
 .cd-controls{display:flex;align-items:center;gap:4px}
 .cd-controls[hidden],.cd-start[hidden],.cd-pop[hidden]{display:none}
@@ -771,12 +776,13 @@ body.tour-playing .bbplay,body.tour-playing #spot .spot-acts,body.tour-playing #
 .cd-menu button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .spot-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 body.spot-open:not(.tour-on) .cinema-dock{opacity:0;visibility:hidden;pointer-events:none}
+body.tour-playing .sndv{display:none!important}
 body.tour-on footer{padding-bottom:calc(clamp(48px,7vw,104px) + 60px)}
 body.tour-on .toast{bottom:78px}
 body.tour-on .spot{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 body.tour-on .spot .media{max-height:calc(100svh - 160px)}
 body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),900px)}
-.card.tour-active,.vid.tour-active,.mcard.tour-active{border-color:var(--gold)!important;box-shadow:0 0 0 1px var(--gold),0 26px 50px -18px #000,0 0 36px #e3c88f55!important}
+.card.tour-active,.vid.tour-active,.mcard.tour-active,.pj.tour-active{border-color:var(--gold)!important;box-shadow:0 0 0 1px var(--gold),0 26px 50px -18px #000,0 0 36px #e3c88f55!important}
 .card.tour-active{transform:rotateY(-5deg) rotateX(3deg) translateY(-6px) scale(1.03);--mx:70%;--my:18%}
 .ach div{transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease}
 .ach div.tour-pulse{border-color:var(--gold);transform:translateY(-6px) scale(1.04);box-shadow:0 18px 40px -12px #e3c88f66}
@@ -927,7 +933,7 @@ body.tour-on .spot .media.wide{width:min(62vw,calc((100svh - 170px) * 16 / 9),90
 <p class="sub">Highlight version (42s cut) plays by default, or switch to the preserved 65s full-length reel anytime.</p>
 <div class="rl" id="rl">
 <div class="rlbg" id="rlbg" aria-hidden="true"></div>
-<video class="rla" muted playsinline preload="none" aria-hidden="true"></video><video class="rlb" muted playsinline preload="none" aria-hidden="true"></video>
+<video class="rla" muted playsinline preload="none" aria-hidden="true"></video><video class="rlb" muted playsinline preload="none" aria-hidden="true"></video><div class="rlst" id="rlst" aria-hidden="true"></div>
 <div class="rlflash" id="rlflash" aria-hidden="true"></div>
 <div class="rlcap" id="rlcap" aria-live="polite"><small></small><b></b></div>
 <div class="rlbar" aria-hidden="true"><i id="rlbar"></i></div>
@@ -1554,6 +1560,12 @@ tourHooks.projectFilter=key=>{
   });
   draw();
 };
+tourHooks.projectSpot=name=>{
+  grid.querySelectorAll('.pj.tour-active').forEach(a=>a.classList.remove('tour-active'));
+  const card=name?[...grid.querySelectorAll('.pj')].find(a=>a.querySelector('h3')?.textContent===name):null;
+  card?.classList.add('tour-active');
+  return card||null;
+};
 
 /* spotlight: click a poster to open its episode */
 let spotOn=false,spotFrom=null,spotBackground=[],spotOverflow='',spotProgrammatic=false;
@@ -1681,17 +1693,19 @@ if(calm){requestAnimationFrame(()=>{run=false;draw(performance.now())})}else new
 
 /* count up numbers and grow the timeline when they come into view */
 (()=>{const nums=[...document.querySelectorAll('.card .big,.fig .big')].filter(el=>/^\d/.test(el.textContent));
-const count=el=>{const m=(el.dataset.full||el.textContent).match(/^([\d,]+)(.*)$/);if(!m)return;const end=+m[1].replace(/,/g,''),rest=m[2],dur=1400;let st=null;
+const count=el=>{const m=(el.dataset.full||el.textContent).match(/^([\d,]+)(.*)$/);if(!m)return;el.dataset.counted='';const end=+m[1].replace(/,/g,''),rest=m[2],dur=1400;let st=null;
   setTimeout(()=>{el.textContent=m[1]+rest},dur+250);
   const step=()=>{const now=performance.now();if(st===null)st=now;const k=Math.max(0,Math.min(1,(now-st)/dur)),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e).toLocaleString()+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const mo=document.getElementById('months');
 tourHooks.timelineGrow=()=>mo.classList.add('grown');
 tourHooks.timelineReset=()=>{if(!RM)mo.classList.remove('grown')};
 if(RM||!('IntersectionObserver' in window)){mo.classList.add('grown');return}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);if(e.target===mo)mo.classList.add('grown');else count(e.target)}),{threshold:.3});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);mo.classList.add('grown')}),{threshold:.3});
+/* a number counts up from the first frame it is on screen, so it can never sit at zero in view */
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);count(e.target)}),{threshold:0});
 nums.forEach(n=>{n.dataset.full=n.textContent;finalNum(n,n.textContent)});
-primeNums(nums,n=>{n.textContent=n.dataset.full.replace(/^[\d,]+/,'0')});
-nums.forEach(n=>io.observe(n));io.observe(mo);
+primeNums(nums,n=>{if(n.dataset.counted==null)n.textContent=n.dataset.full.replace(/^[\d,]+/,'0')});
+nums.forEach(n=>nio.observe(n));io.observe(mo);
 })();
 
 /* short films */
@@ -2101,10 +2115,11 @@ if(!calm&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const v
 const A=[['140','new GitHub repos in 2026','repos'],['24','short films cut from my own apps and games','films'],['14','repos built in real 3D','3d'],['2','A’s in my first master’s term','grades'],['525','hours rating AI models at Handshake AI','hours']];
 host.innerHTML=A.map((a,i)=>`<div><b class="big gold" data-n="${a[0]}">${a[0]}</b><span>${a[1]}</span><button data-i="${i}" aria-label="Share a card: ${a[0]} ${a[1]}">Share card</button></div>`).join('');
 const nums=[...host.querySelectorAll('.big')];
-if(!RM&&'IntersectionObserver' in window){nums.forEach(n=>finalNum(n,n.dataset.n));primeNums([host],()=>nums.forEach(n=>n.textContent='0'));
-  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();nums.forEach((el,k)=>{const end=+el.dataset.n;let st=null;
+if(!RM&&'IntersectionObserver' in window){nums.forEach(n=>finalNum(n,n.dataset.n));primeNums([host],()=>{if(!achCounted)nums.forEach(n=>n.textContent='0')});
+  let achCounted=false;
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();achCounted=true;nums.forEach((el,k)=>{const end=+el.dataset.n;let st=null;
     const step=()=>{const now=performance.now();if(st===null)st=now+k*120;const q=Math.max(0,Math.min(1,(now-st)/1500));el.textContent=Math.round(end*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step);
-    setTimeout(()=>el.textContent=el.dataset.n,2400)})},{threshold:.4});io.observe(host)}
+    setTimeout(()=>el.textContent=el.dataset.n,2400)})},{threshold:0});io.observe(host)}
 const card=async(n,label)=>{try{await document.fonts.load('600 300px "Cormorant Garamond"');await document.fonts.load('700 40px Manrope')}catch(e){}
   const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
   const g=x.createRadialGradient(540,560,40,540,640,950);g.addColorStop(0,'#1c3a8f');g.addColorStop(.55,'#0e1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1350);
@@ -2213,34 +2228,63 @@ const CL=[
  ['pk','guardian',6,3.3,'Primal Kingdom','Guardian battle · UE 5.8'],
  ['v','chloe',7,3.5,'Chloe on a Pedestal','Chief Emotional Officer']
 ];
-const src=c=>`assets/${c[0]}/${c[1]}.mp4`,post=c=>c[0]==='v'?`assets/p/${c[1]}.webp`:`assets/${c[0]}/${c[1]}.webp`;
-const V=[rl.querySelector('.rla'),rl.querySelector('.rlb')],bg=document.getElementById('rlbg'),cap=document.getElementById('rlcap'),bar=document.getElementById('rlbar'),ov=document.getElementById('rlov'),pp=document.getElementById('rlpp'),status=document.getElementById('rlstatus'),flash=document.getElementById('rlflash');
+/* stills: designed frames for projects with no public footage (a live app screenshot, a private build) */
+const STILLS={
+ market:{bg:'assets/x/market.webp',html:'<div class="mktbg"></div><div class="brw"><i></i><img src="assets/x/market.webp" alt="" decoding="async"></div>'},
+ cheetahcloud:{bg:'',html:'<div class="orb"><i></i><i></i><i></i><b>CC</b></div>'}
+};
+const isStill=c=>c[0]==='still';
+const src=c=>`assets/${c[0]}/${c[1]}.mp4`,post=c=>isStill(c)?STILLS[c[1]].bg:c[0]==='v'?`assets/p/${c[1]}.webp`:`assets/${c[0]}/${c[1]}.webp`;
+const V=[rl.querySelector('.rla'),rl.querySelector('.rlb')],bg=document.getElementById('rlbg'),cap=document.getElementById('rlcap'),bar=document.getElementById('rlbar'),ov=document.getElementById('rlov'),pp=document.getElementById('rlpp'),status=document.getElementById('rlstatus'),flash=document.getElementById('rlflash'),still=document.getElementById('rlst');
 const FULL_REEL=CL;
-const HIGHLIGHT_REEL=CL.map(c=>[c[0],c[1],c[2],2.0,c[4],c[5]]);
-const TOUR_REEL=[0,1,2,20].map(i=>{const c=CL[i];return[c[0],c[1],c[2],1.1,c[4],c[5]]});
+/* highlight cut: the strongest moments, under 50 seconds, built around the flagships */
+const HIGHLIGHT_REEL=[
+ ['pk','crimson',2,4.0,'Primal Kingdom','Crimson Awakening'],
+ ['x','grand',2,3.6,'RetroArcade 3D','Walk the arcade floor'],
+ ['pk','guardian',6,3.4,'Primal Kingdom','Guardian battle · UE 5.8'],
+ ['still','market',0,3.6,'Marisela’s Market','Live family meal planner'],
+ ['v','vibecut',19,3.4,'VibeCut Studio','Built Different music video'],
+ ['still','cheetahcloud',0,3.4,'CheetahCloud','My command center for apps & agents'],
+ ['pk','sanctuary',4,3.0,'Primal Kingdom','The Sanctuary · UE 5.8'],
+ ['x','grand',9,3.0,'RetroArcade Grand','30 cabinets & a sports pavilion'],
+ ['f','warehouse-evidence',6,2.8,'AI Video Annotator','Browser-local detection'],
+ ['f','signal-harbor',6,2.6,'Signal Harbor','Quant backtests & audit trails'],
+ ['pk','rootfall',5,3.2,'Primal Kingdom','Rootfall island campaign'],
+ ['v','sea-drifter',6,2.6,'Sea Drifter','Made for Jaxon'],
+ ['v','chloe',7,3.4,'Chloe on a Pedestal','Chief Emotional Officer']
+];
 const sumDur=list=>Number(list.reduce((s,c)=>s+c[3],0).toFixed(1));
 let activeMode='highlight',activeList=HIGHLIGHT_REEL,TOTAL=sumDur(HIGHLIGHT_REEL);
-let index=0,shown=-1,completed=0,state='idle',auto=false,frame=0,tourCutCap=0,tourWatch=0;
-const active=()=>V[index%2];
+let index=0,shown=-1,completed=0,state='idle',auto=false,frame=0,stillMs=0,stillLast=0,slots=[];
+/* videos alternate between the two players by video order, so a still between two clips never lands both on one player */
+const slotMap=list=>{let n=0;return list.map(c=>isStill(c)?-1:(n++)%2)};
+const active=()=>slots[index]>=0?V[slots[index]]:null;
+const nextVideoIndex=from=>{for(let k=from;k<activeList.length;k++)if(!isStill(activeList[k]))return k;return -1};
 const notify=text=>{if(status.textContent!==text)status.textContent=text;status.hidden=!text};
 const updateButton=()=>{
   pp.textContent=state==='play'?'❚❚':'▶';
   pp.setAttribute('aria-label',state==='play'?'Pause the reel':'Resume the reel');
 };
+const clipKey=clip=>src(clip)+'#'+clip[2];
 const load=(video,clip)=>{
-  video.poster=post(clip);video.src=src(clip);video.preload='auto';
+  if(video.dataset.clip===clipKey(clip))return;
+  const sameFile=video.getAttribute('src')===src(clip)&&video.readyState>=1;
+  video.dataset.clip=clipKey(clip);video.poster=post(clip);
+  if(sameFile){video.currentTime=clip[2];return}
+  video.src=src(clip);video.preload='auto';
   video.onloadedmetadata=()=>{video.currentTime=clip[2]};
   video.load();
 };
+const reelSeconds=()=>Math.round(sumDur(HIGHLIGHT_REEL));
 const finish=failed=>{
-  clearTimeout(tourWatch);tourWatch=0;tourCutCap=0;
   const restoreFocus=document.activeElement===pp;
   state='idle';auto=false;cancelAnimationFrame(frame);
-  V.forEach(video=>{video.pause();video.classList.remove('on');video.removeAttribute('src');video.load()});
+  V.forEach(video=>{video.pause();video.classList.remove('on');video.removeAttribute('src');delete video.dataset.clip;video.load()});
+  if(still){still.classList.remove('on');still.innerHTML=''}
   cap.classList.remove('show');notify('');pp.hidden=true;ov.hidden=false;
   if(!failed)ov.querySelector('h3').innerHTML='<span class="metal">2026.</span> <span class="gold">Built different.</span>';
   const wasFull=activeMode==='full';
-  document.getElementById('rlmsg').textContent=failed?'The reel could not load. Tap to try again.':(wasFull?'That was the preserved 65s full-length reel.':'That was the 42s highlight reel.');
+  document.getElementById('rlmsg').textContent=failed?'The reel could not load. Tap to try again.':(wasFull?'That was the preserved 65s full-length reel.':`That was the ${reelSeconds()}s highlight reel.`);
   document.getElementById('rlgo').textContent=failed?'▶ Try again':'↻ Watch again';
   const fullBtn=document.getElementById('rlfull');
   if(fullBtn)fullBtn.textContent=wasFull?'↻ Watch full-length reel':'Watch full-length reel';
@@ -2248,22 +2292,42 @@ const finish=failed=>{
   dispatchEvent(new CustomEvent('yr26:reel-complete',{detail:{failed:!!failed,mode:activeMode}}));
 };
 const advance=()=>{
-  active().pause();completed+=activeList[index][3];index++;
+  active()?.pause();completed+=activeList[index][3];index++;
   if(index===activeList.length){bar.style.width='100%';finish(false);return}
   play();
 };
-const tickReel=()=>{
+const showCaption=clip=>{
+  shown=index;
+  bg.style.backgroundImage=post(clip)?`url(${post(clip)})`:'none';
+  if(flash&&!RM&&index>0){flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go')}
+  cap.classList.remove('show');void cap.offsetWidth;
+  cap.querySelector('small').textContent=clip[5];cap.querySelector('b').textContent=clip[4];cap.classList.add('show');
+};
+const tickReel=now=>{
   if(state!=='play')return;
-  const video=active(),clip=activeList[index];
+  const clip=activeList[index];
+  if(isStill(clip)){
+    if(shown!==index){
+      showCaption(clip);notify('');
+      V.forEach(v=>v.classList.remove('on'));
+      still.innerHTML=STILLS[clip[1]].html;still.classList.remove('on');void still.offsetWidth;still.classList.add('on');
+      stillMs=0;stillLast=now;
+    }
+    stillMs+=Math.min(250,now-stillLast);stillLast=now;
+    const elapsed=Math.min(clip[3],stillMs/1000);
+    bar.style.width=(completed+elapsed)/TOTAL*100+'%';
+    if(elapsed>=clip[3]){advance();return}
+    frame=requestAnimationFrame(tickReel);
+    return;
+  }
+  const video=active();
   if(video.ended){advance();return}
-  if(video.readyState>=2&&!video.seeking&&video.currentTime>=clip[2]){
+  if(video.readyState>=2&&!video.seeking&&video.currentTime>=clip[2]-.05){
     notify(video.readyState<3&&!video.ended?'Buffering…':'');
     if(shown!==index){
-      shown=index;video.classList.add('on');const other=V[(index+1)%2];other.classList.remove('on');
-      bg.style.backgroundImage=`url(${post(clip)})`;
-      if(flash&&!RM&&index>0){flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go')}
-      cap.classList.remove('show');void cap.offsetWidth;
-      cap.querySelector('small').textContent=clip[5];cap.querySelector('b').textContent=clip[4];cap.classList.add('show');
+      showCaption(clip);
+      video.classList.add('on');V.forEach(v=>{if(v!==video)v.classList.remove('on')});
+      if(still)still.classList.remove('on');
     }
     const elapsed=Math.min(clip[3],video.currentTime-clip[2]);
     bar.style.width=(completed+elapsed)/TOTAL*100+'%';
@@ -2272,15 +2336,14 @@ const tickReel=()=>{
   frame=requestAnimationFrame(tickReel);
 };
 const play=()=>{
-  const video=active(),clip=activeList[index];
-  if(!video.src.endsWith('/'+src(clip)))load(video,clip);
-  if(index+1<activeList.length){
-    const other=V[(index+1)%2],nx=activeList[index+1];
-    if(!other.src.endsWith('/'+src(nx)))load(other,nx);
-  }
-  if(shown!==index)notify('Loading footage…');
+  const clip=activeList[index],video=active();
+  if(video)load(video,clip);
+  const nx=nextVideoIndex(index+1);
+  if(nx>=0&&V[slots[nx]]!==video)load(V[slots[nx]],activeList[nx]);
+  if(shown!==index&&video)notify('Loading footage…');
   state='play';updateButton();
-  video.play().catch(error=>{
+  stillLast=performance.now();
+  if(video)video.play().catch(error=>{
     if(error.name==='AbortError'||state!=='play'||video!==active())return;
     if(error.name==='NotAllowedError'){pause();notify('Tap play to continue.')}
     else finish(true);
@@ -2289,21 +2352,18 @@ const play=()=>{
 };
 const pause=()=>{
   if(state!=='play')return;
-  clearTimeout(tourWatch);tourWatch=0;
-  state='pause';active().pause();cancelAnimationFrame(frame);notify('');updateButton();
+  state='pause';active()?.pause();cancelAnimationFrame(frame);notify('');updateButton();
 };
-const start=(modeArg='highlight')=>{
-  const nextMode=(modeArg===true||modeArg==='tour')?'tour':(modeArg==='full'?'full':'highlight');
+const start=(modeArg='highlight',fromTour=false)=>{
+  const nextMode=modeArg==='full'?'full':'highlight';
   episodeVideos.forEach(video=>{if(!video.paused)video.pause()});
-  clearTimeout(tourWatch);tourWatch=0;
   activeMode=nextMode;
-  activeList=nextMode==='tour'?TOUR_REEL:(nextMode==='full'?FULL_REEL:HIGHLIGHT_REEL);
+  activeList=nextMode==='full'?FULL_REEL:HIGHLIGHT_REEL;
+  slots=slotMap(activeList);
   TOTAL=sumDur(activeList);
-  tourCutCap=nextMode==='tour'?4800:0;
   index=0;shown=-1;completed=0;bar.style.width='0%';ov.hidden=true;pp.hidden=false;
-  if(tourCutCap)tourWatch=setTimeout(()=>{if(state==='play')finish(false)},tourCutCap);
   play();
-  if(nextMode!=='tour')pp.focus({preventScroll:true});
+  if(!fromTour)pp.focus({preventScroll:true});
 };
 V.forEach(video=>video.addEventListener('error',()=>{if(state!=='idle'&&video===active())finish(true)}));
 document.getElementById('rlgo').onclick=()=>start('highlight');
@@ -2317,12 +2377,12 @@ new IntersectionObserver(([entry])=>{
   if(entry.intersectionRatio<.25&&state==='play'){auto=true;pause()}
   else if(entry.intersectionRatio>=.25&&auto&&state==='pause'){auto=false;play()}
 },{threshold:.25}).observe(rl);
-tourHooks.reelStart=()=>start('tour');
+tourHooks.reelStart=()=>start('highlight',true);
 tourHooks.reelPause=()=>{auto=false;pause()};
 tourHooks.reelResume=()=>{if(state==='pause')play()};
 tourHooks.reelStop=()=>{if(state!=='idle')finish(false)};
 tourHooks.reelState=()=>state;
-window.yr26reel={mode:()=>activeMode,durations:()=>({highlight:sumDur(HIGHLIGHT_REEL),full:sumDur(FULL_REEL),tour:sumDur(TOUR_REEL)}),playHighlight:()=>start('highlight'),playFull:()=>start('full'),stop:()=>{if(state!=='idle')finish(false)}};
+window.yr26reel={mode:()=>activeMode,state:()=>state,clips:()=>HIGHLIGHT_REEL.map(c=>c[4]),durations:()=>({highlight:sumDur(HIGHLIGHT_REEL),full:sumDur(FULL_REEL)}),playHighlight:()=>start('highlight'),playFull:()=>start('full'),stop:()=>{if(state!=='idle')finish(false)}};
 })();
 
 /* studio exhibition */
@@ -2387,6 +2447,7 @@ addEventListener('yr26:spotlight-change',playIt);
 show(0,0);
 tourHooks.expoCount=EX.length;
 tourHooks.expoShow=i=>show(i,1);
+tourHooks.expoTitle=i=>EX[i]?.t||'';
 })();
 
 /* behind the build */
@@ -2524,16 +2585,8 @@ const SVG_MUTED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 let active=false,paused=false,finished=false,runId=0,chapIdx=0,subLabel='',scrollRaf=0,dimTimer=0;
 let resumeWaiters=[],clipSkipper=null,activeVideo=null,cleanups=[],scrollResolver=null;
-let fullTour=false,tourT0=0,pauseT0=0,pausedMsTotal=0;
-const TOUR_CAP_MS=44500;
-const tourElapsed=()=>fullTour?Math.max(0,(paused?pauseT0:performance.now())-tourT0-pausedMsTotal):0;
-const fitMs=(ms,minMs=90)=>{
-  if(!fullTour)return ms;
-  const rem=TOUR_CAP_MS-tourElapsed();
-  if(rem<=3500&&chapIdx<20)return Math.min(ms,Math.max(45,Math.round(minMs*.6)));
-  if(chapIdx<20&&rem<13000)return Math.min(ms,Math.max(minMs,Math.round(ms*.4)));
-  return ms;
-};
+/* pacing: every beat gets its full time so each section can be read and enjoyed; reduced motion shortens the holds */
+const fitMs=ms=>RM?Math.min(ms,Math.round(ms*.6)):ms;
 
 const alive=id=>active&&runId===id;
 const onCleanup=fn=>cleanups.push(fn);
@@ -2549,7 +2602,7 @@ const waitUnpaused=id=>new Promise(res=>{
   resumeWaiters.push(res);
 });
 const wait=(ms,id)=>new Promise(async res=>{
-  let rem=fitMs(ms,60);
+  let rem=fitMs(ms);
   while(rem>0&&alive(id)){
     if(paused)await waitUnpaused(id);
     if(!alive(id)){res(false);return}
@@ -2574,15 +2627,16 @@ const targetScrollY=(target,block='start')=>{
 };
 const smoothScrollTo=(target,duration=420,id=runId,block='start')=>new Promise(res=>{
   cancelScroll();
-  const dur=fitMs(duration,180);
   const dest=Math.min(targetScrollY(target,block),Math.max(0,document.documentElement.scrollHeight-innerHeight));
   const startY=scrollY,diff=dest-startY;
+  /* longer trips glide for longer, so the camera never whips past the page */
+  const dur=Math.max(duration,Math.min(2100,700+Math.abs(diff)*.32));
   const jump=y=>{try{scrollTo({top:y,behavior:'instant'})}catch(e){scrollTo(0,y)}};
   if(RM||dur<=0||Math.abs(diff)<6){jump(dest);res(alive(id));return}
   scrollResolver=res;
   const t0=performance.now();
   let lastNow=t0,pausedMs=0;
-  const ease=t=>t<.5?16*t*t*t*t*t:1-Math.pow(-2*t+2,5)/2;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const finishScroll=ok=>{scrollRaf=0;if(scrollResolver===res)scrollResolver=null;res(ok)};
   const step=now=>{
     scrollRaf=0;
@@ -2606,7 +2660,7 @@ const ensureInView=(el,id=runId,duration=360,block='center')=>{
 
 const waitForHighlight=(video,id,startSec=0,maxMs=1350,allowSkip=false)=>new Promise(async res=>{
   if(!video||!alive(id)){res(false);return}
-  const burstMs=fitMs(maxMs,580);
+  const burstMs=maxMs;
   const totalCapMs=burstMs+600;
   activeVideo=video;
   if(spotNext)spotNext.hidden=!allowSkip;
@@ -2668,13 +2722,24 @@ const waitForHighlight=(video,id,startSec=0,maxMs=1350,allowSkip=false)=>new Pro
   });
 });
 
+/* the director's script: every chapter holds long enough to read, watch and feel, about five minutes end to end */
+const waitReel=(id,capMs)=>new Promise(res=>{
+  let settled=false;
+  const done=ok=>{if(settled)return;settled=true;removeEventListener('yr26:reel-complete',onDone);res(ok)};
+  const onDone=()=>done(alive(id));
+  addEventListener('yr26:reel-complete',onDone);
+  onCleanup(()=>{if(!settled){done(false);tourHooks.reelStop?.()}});
+  tourHooks.reelStart?.();
+  /* safety net on a stalled network: pause-aware, so a paused tour never times out */
+  wait(capMs,id).then(()=>{if(!settled){tourHooks.reelStop?.();done(alive(id))}});
+});
 const chapters=[
   {id:'hero',name:'Opening & 3D gallery',run:async id=>{
-    await smoothScrollTo(0,RM?0:200,id);
-    if(!(await wait(RM?80:120,id)))return;
+    await smoothScrollTo(0,RM?0:600,id);
+    if(!(await wait(700,id)))return;
     const nowEl=document.getElementById('now');
     if(nowEl&&nowEl.getBoundingClientRect().bottom>innerHeight-68){
-      if(!(await smoothScrollTo(document.getElementById('stage'),320,id,'center')))return;
+      if(!(await smoothScrollTo(document.getElementById('stage'),900,id,'center')))return;
     }
     const n=tourHooks.ringCount||14;
     if(RM){
@@ -2682,41 +2747,41 @@ const chapters=[
         if(!alive(id))return;
         setSub(`Frame ${i+1}/${n} · ${tourHooks.ringTitle?.(i)||''}`);
         tourHooks.ringGoTo?.(i);
-        if(!(await wait(140,id)))return;
+        if(!(await wait(700,id)))return;
       }
     }else if(tourHooks.ringOrbit){
-      await tourHooks.ringOrbit(()=>alive(id),()=>paused,fitMs(2400,1400),fi=>{
+      await tourHooks.ringOrbit(()=>alive(id),()=>paused,12000,fi=>{
         if(alive(id))setSub(`Frame ${fi+1}/${n} · ${tourHooks.ringTitle?.(fi)||''}`);
       });
     }
     setSub('');
-    await wait(80,id);
+    await wait(1000,id);
   }},
   {id:'wrapped',name:'My 2026, wrapped',run:async id=>{
     const sec=document.getElementById('wrapped');
-    if(!(await smoothScrollTo(sec,400,id)))return;
-    if(!(await wait(120,id)))return;
+    if(!(await smoothScrollTo(sec,900,id)))return;
+    if(!(await wait(1000,id)))return;
     const n=tourHooks.deckCount||9;
     for(let i=0;i<n;i++){
       if(!alive(id))return;
       setSub(`Card ${i+1}/${n}`);
       tourHooks.deckFocus?.(i);
-      if(!(await wait(120,id)))return;
+      if(!(await wait(i===0?2100:1700,id)))return;
     }
     tourHooks.deckFocus?.(-1);
     setSub('');
   }},
   {id:'builder',name:'Meet the builder',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('builder'),360,id)))return;
-    tourHooks.revealBuilder?.(true);
-    if(!(await wait(450,id)))return;
-    if(!(await ensureInView(document.getElementById('chap'),id,280,'center')))return;
-    await wait(450,id);
+    if(!(await smoothScrollTo(document.getElementById('builder'),900,id)))return;
+    tourHooks.revealBuilder?.(false);
+    if(!(await wait(2600,id)))return;
+    if(!(await ensureInView(document.getElementById('chap'),id,800,'center')))return;
+    await wait(3600,id);
   }},
   {id:'family',name:'The studio family',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('family'),360,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('family'),900,id)))return;
     tourHooks.familyReveal?.();
-    if(!(await wait(180,id)))return;
+    if(!(await wait(1900,id)))return;
     const members=['Claude','Angela','Cheetah','Dex','Chloe'];
     for(let i=0;i<members.length;i++){
       if(!alive(id))return;
@@ -2724,49 +2789,50 @@ const chapters=[
       setSub(m);
       tourHooks.familyAim?.(m);
       if(m==='Chloe')tourHooks.chloeSurprise?.();
-      if(!(await wait(m==='Chloe'?340:180,id)))return;
+      if(!(await wait(m==='Chloe'?2900:2100,id)))return;
     }
     tourHooks.familyAim?.(null);
     setSub('');
+    await wait(500,id);
   }},
   {id:'highlight',name:'The reel',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('rl'),380,id,'center')))return;
+    if(!(await smoothScrollTo(document.getElementById('rl'),1000,id,'center')))return;
     dispatchEvent(new Event('yr26:power'));
-    if(!(await wait(80,id)))return;
-    await new Promise(res=>{
-      let finishedReel=false;
-      const onDone=()=>{if(finishedReel)return;finishedReel=true;removeEventListener('yr26:reel-complete',onDone);res()};
-      addEventListener('yr26:reel-complete',onDone);
-      onCleanup(()=>{removeEventListener('yr26:reel-complete',onDone);if(!finishedReel){finishedReel=true;tourHooks.reelStop?.();res()}});
-      tourHooks.reelStart?.();
-    });
+    if(!(await wait(800,id)))return;
+    setSub('Highlight reel');
+    if(!(await waitReel(id,70000)))return;
+    setSub('');
+    await wait(1800,id);
   }},
   {id:'expo',name:'Studio exhibition',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('expo'),360,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('expo'),900,id)))return;
+    if(!(await wait(700,id)))return;
     const n=tourHooks.expoCount||6;
+    /* flagship rooms hold longest: Primal Kingdom, RetroArcade, CheetahCloud, Marisela's Market */
+    const hold=[5600,5600,3200,5200,5200,3400];
     for(let i=0;i<n;i++){
       if(!alive(id))return;
-      setSub(`Room ${i+1}/${n}`);
+      setSub(`Room ${i+1}/${n} · ${tourHooks.expoTitle?.(i)||''}`);
       tourHooks.expoShow?.(i);
-      if(!(await wait(220,id)))return;
+      if(!(await wait(hold[i]||3600,id)))return;
     }
     setSub('');
   }},
   {id:'behind',name:'Behind the build',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('behind'),360,id)))return;
-    if(!(await ensureInView(document.getElementById('bbpanel'),id,260,'center')))return;
+    if(!(await smoothScrollTo(document.getElementById('behind'),900,id)))return;
+    if(!(await ensureInView(document.getElementById('bbpanel'),id,700,'center')))return;
     const builds=tourHooks.behindBuilds||[];
     for(let p=0;p<Math.min(2,builds.length);p++){
       const s=builds[p]?.steps[2]?2:0;
       if(!alive(id)||!builds[p]?.steps[s])return;
-      setSub(`${builds[p].name} · ${s+1}/${builds[p].steps.length}`);
+      setSub(`${builds[p].name} · ${builds[p].steps[s][0]}`);
       tourHooks.behindSelect?.(p,s);
-      if(!(await wait(550,id)))return;
+      if(!(await wait(5400,id)))return;
     }
     setSub('');
   }},
   {id:'videos',name:'RepoRoulette episodes',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('reel'),360,id,'center')))return;
+    if(!(await smoothScrollTo(document.getElementById('reel'),900,id,'center')))return;
     const featured=[0,2];
     const peaks={0:6,2:19};
     onCleanup(()=>tourHooks.episodeFocus?.(-1));
@@ -2775,20 +2841,22 @@ const chapters=[
       if(!alive(id))return;
       if(k+1<featured.length){const nxt=tourHooks.episodeEl?.(featured[k+1]);if(nxt)nxt.preload='auto'}
       const title=tourHooks.episodeTitle?.(i);
-      setSub(title?`Highlight ${k+1}/${featured.length} · ${title}`:`${k+1}/${featured.length}`);
+      setSub(title?`Episode ${k+1}/${featured.length} · ${title}`:`${k+1}/${featured.length}`);
       tourHooks.episodeFocus?.(i);
+      if(!(await wait(700,id)))return;
       const vid=tourHooks.episodeEl?.(i);
       if(vid){
         if(vid.error)vid.load();
-        await waitForHighlight(vid,id,peaks[i]||5,1350,false);
+        await waitForHighlight(vid,id,peaks[i]||5,4200,true);
       }
-      if(!(await wait(60,id)))return;
+      if(!(await wait(400,id)))return;
     }
     tourHooks.episodeFocus?.(-1);
     setSub('');
   }},
   {id:'films',name:'Short films',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('films'),360,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('films'),900,id)))return;
+    if(!(await wait(900,id)))return;
     const featured=[0,1];
     const peaks={0:6,1:5};
     onCleanup(()=>closeSpot(true));
@@ -2796,19 +2864,20 @@ const chapters=[
       const i=featured[k];
       if(!alive(id))return;
       const title=tourHooks.filmTitle?.(i);
-      setSub(title?`Highlight ${k+1}/${featured.length} · ${title}`:`${k+1}/${featured.length}`);
+      setSub(title?`Film ${k+1}/${featured.length} · ${title}`:`${k+1}/${featured.length}`);
       const vid=tourHooks.openFilm?.(i,true);
-      if(vid)await waitForHighlight(vid,id,peaks[i]||5,1350,false);
-      if(!(await wait(60,id)))return;
+      if(vid)await waitForHighlight(vid,id,peaks[i]||5,5200,true);
+      if(!(await wait(300,id)))return;
     }
     closeSpot(true);
     setSub('');
+    await wait(500,id);
   }},
   {id:'primal',name:'Primal Kingdom',run:async id=>{
     const sec=document.getElementById('primal');
-    if(!(await smoothScrollTo(sec,360,id)))return;
+    if(!(await smoothScrollTo(sec,900,id)))return;
     dispatchEvent(new Event('yr26:power'));
-    if(!(await wait(320,id)))return;
+    if(!(await wait(2400,id)))return;
     const clips=[['crimson',2],['guardian',6]];
     onCleanup(()=>closeSpot(true));
     for(let i=0;i<clips.length;i++){
@@ -2817,41 +2886,44 @@ const chapters=[
       const src=document.querySelector(`.pkmain[data-v="${key}"],.pkc[data-v="${key}"]`);
       setSub(src?.dataset.t?`${i+1}/${clips.length} · ${src.dataset.t}`:`${i+1}/${clips.length}`);
       const vid=tourHooks.openPrimalOnce?.(key);
-      if(vid)await waitForHighlight(vid,id,peak,1350,false);
-      if(!(await wait(60,id)))return;
+      if(vid)await waitForHighlight(vid,id,peak,5200,true);
+      if(!(await wait(300,id)))return;
     }
     closeSpot(true);
     setSub('');
+    await wait(500,id);
   }},
   {id:'journey',name:'Road through 2026',run:async id=>{
     const sec=document.getElementById('journey'),lis=[...document.querySelectorAll('#jr > li')];
-    if(!(await smoothScrollTo(sec,360,id)))return;
+    if(!(await smoothScrollTo(sec,900,id)))return;
+    if(!(await wait(900,id)))return;
     const stops=lis.filter((li,i)=>i===0||li.classList.contains('key')||li.querySelector('#beastx'));
     for(let k=0;k<stops.length;k++){
       if(!alive(id))return;
       const li=stops[k],idx=lis.indexOf(li);
-      setSub(`${k+1}/${stops.length}`);
-      await smoothScrollTo(li,220,id,'center');
+      setSub(`${k+1}/${stops.length} · ${li.querySelector('h3')?.textContent||''}`);
+      await smoothScrollTo(li,900,id,'center');
       tourHooks.journeyLight?.(idx);
       if(li.querySelector('#beastx')){
-        tourHooks.beastPowerUp?.(true);
-        if(!(await wait(1250,id)))return;
+        tourHooks.beastPowerUp?.(false);
+        if(!(await wait(4600,id)))return;
       }else{
-        if(!(await wait(160,id)))return;
+        if(!(await wait(2600,id)))return;
       }
     }
     tourHooks.journeyLight?.(lis.length-1);
     setSub('');
   }},
   {id:'timeline',name:'Monthly timeline',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('timeline'),340,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('timeline'),900,id)))return;
     tourHooks.timelineGrow?.();
-    await wait(750,id);
+    await wait(4200,id);
   }},
   {id:'sky',name:'My GitHub sky',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('sky'),360,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('sky'),900,id)))return;
     const skyc=document.getElementById('skyc');
-    if(!(await ensureInView(skyc,id,260,'center')))return;
+    if(!(await ensureInView(skyc,id,700,'center')))return;
+    if(!(await wait(1200,id)))return;
     const picks=[0,2];
     onCleanup(()=>tourHooks.skyClear?.());
     for(let k=0;k<picks.length;k++){
@@ -2859,89 +2931,98 @@ const chapters=[
       if(!alive(id))return;
       setSub(`Constellation ${k+1}/${picks.length}`);
       tourHooks.skySelCon?.(i);
-      if(!(await wait(420,id)))return;
+      if(!(await wait(3000,id)))return;
     }
     setSub('Repo spotlight');
     tourHooks.skyDiscover?.();
-    if(!(await wait(580,id)))return;
+    if(!(await wait(3200,id)))return;
     tourHooks.skyClear?.();
     setSub('');
   }},
   {id:'stack',name:'Stack & 3D models',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('stack'),360,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('stack'),900,id)))return;
     tourHooks.langsGrow?.();
-    if(!(await wait(450,id)))return;
+    if(!(await wait(3000,id)))return;
     const mgal=document.getElementById('mgal');
-    if(mgal&&!(await smoothScrollTo(mgal,280,id,'center')))return;
+    if(mgal&&!(await smoothScrollTo(mgal,900,id,'center')))return;
     onCleanup(()=>tourHooks.modelClose?.());
     setSub('3D Model 1/3');
-    await Promise.race([tourHooks.modelOpen?.(0),wait(1600,id)]);
-    if(!(await wait(RM?350:800,id)))return;
+    await Promise.race([tourHooks.modelOpen?.(0),wait(3500,id)]);
+    if(!(await wait(RM?1200:3000,id)))return;
     tourHooks.modelClose?.();
     setSub('Tools & engines');
     const tech=document.getElementById('tech');
-    if(tech&&!(await smoothScrollTo(tech,260,id,'center')))return;
-    await wait(380,id);
+    if(tech&&!(await smoothScrollTo(tech,900,id,'center')))return;
+    await wait(3000,id);
     setSub('');
   }},
   {id:'school',name:'Back in school',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('school'),320,id)))return;
-    if(!(await ensureInView(document.querySelector('#school .grades'),id,220,'center')))return;
-    await wait(680,id);
+    if(!(await smoothScrollTo(document.getElementById('school'),900,id)))return;
+    if(!(await wait(1600,id)))return;
+    if(!(await ensureInView(document.querySelector('#school .grades'),id,800,'center')))return;
+    await wait(3400,id);
   }},
   {id:'work',name:'Handshake AI work',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('work'),320,id)))return;
-    await wait(700,id);
+    if(!(await smoothScrollTo(document.getElementById('work'),900,id)))return;
+    await wait(5000,id);
   }},
   {id:'bridge',name:'Study, evaluate, build',run:async id=>{
     const br=document.querySelector('.bridge');
-    if(!(await smoothScrollTo(br,320,id)))return;
+    if(!(await smoothScrollTo(br,900,id)))return;
     br?.querySelector('.route')?.classList.add('in-view');
-    await wait(680,id);
+    await wait(4400,id);
   }},
   {id:'ai',name:'AI crew',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('ai'),320,id)))return;
-    if(!(await ensureInView(document.querySelector('#ai .flow'),id,220,'center')))return;
-    await wait(720,id);
+    if(!(await smoothScrollTo(document.getElementById('ai'),900,id)))return;
+    if(!(await wait(1400,id)))return;
+    if(!(await ensureInView(document.querySelector('#ai .flow'),id,800,'center')))return;
+    await wait(3600,id);
   }},
   {id:'projects',name:'Projects I built',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('projects'),320,id)))return;
-    const picks=['games','ai','family'];
-    onCleanup(()=>tourHooks.projectFilter?.('all'));
+    if(!(await smoothScrollTo(document.getElementById('projects'),900,id)))return;
+    if(!(await wait(1200,id)))return;
+    /* the flagships get their own spotlight in the project wall */
+    const picks=[['games','Primal Kingdom'],['games','RetroArcade 3D'],['real','Marisela’s Market'],['ai','CheetahCloud']];
+    onCleanup(()=>{tourHooks.projectSpot?.(null);tourHooks.projectFilter?.('all')});
     for(let i=0;i<picks.length;i++){
       if(!alive(id))return;
-      setSub(picks[i]);
-      tourHooks.projectFilter?.(picks[i]);
-      if(!(await wait(260,id)))return;
+      const [cat,name]=picks[i];
+      setSub(name);
+      tourHooks.projectFilter?.(cat);
+      const card=tourHooks.projectSpot?.(name);
+      if(card&&!(await ensureInView(card,id,800,'center')))return;
+      if(!(await wait(3200,id)))return;
     }
+    tourHooks.projectSpot?.(null);
     tourHooks.projectFilter?.('all');
     setSub('');
-    await wait(140,id);
+    await smoothScrollTo(document.getElementById('projects'),800,id);
+    await wait(900,id);
   }},
   {id:'next',name:'Going into 2027',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('next'),320,id)))return;
-    await wait(700,id);
+    if(!(await smoothScrollTo(document.getElementById('next'),900,id)))return;
+    await wait(5600,id);
   }},
   {id:'finale',name:'2027 finale & credits',run:async id=>{
-    if(!(await smoothScrollTo(document.getElementById('fin'),380,id)))return;
-    tourHooks.finaleShow?.(true);
-    if(!(await wait(900,id)))return;
+    if(!(await smoothScrollTo(document.getElementById('fin'),1000,id)))return;
+    tourHooks.finaleShow?.(false);
+    if(!(await wait(3400,id)))return;
     const ach=document.getElementById('ach');
-    if(ach)await ensureInView(ach,id,240,'center');
+    if(ach)await ensureInView(ach,id,900,'center');
     tourHooks.finaleBurst?.();
-    tourHooks.finaleAchPulse?.(true);
-    if(!(await wait(550,id)))return;
+    tourHooks.finaleAchPulse?.(false);
+    if(!(await wait(4200,id)))return;
     const cr=document.getElementById('credits');
     if(cr){
       setSub('End credits');
-      await smoothScrollTo(cr,240,id,'center');
-      if(!(await wait(RM?450:750,id)))return;
+      await smoothScrollTo(cr,1000,id,'center');
+      if(!(await wait(RM?3000:8000,id)))return;
     }
     tourHooks.finaleBurst?.();
     dispatchEvent(new Event('yr26:swell'));
     setSub('');
-    await smoothScrollTo(document.querySelector('footer'),240,id);
-    await wait(250,id);
+    await smoothScrollTo(document.querySelector('footer'),1000,id);
+    await wait(2000,id);
   }}
 ];
 
@@ -2988,7 +3069,6 @@ const showIdleDock=()=>{
 const runFrom=async startIndex=>{
   const myId=++runId;
   active=true;paused=false;finished=false;subLabel='';
-  fullTour=startIndex===0;tourT0=performance.now();pauseT0=0;pausedMsTotal=0;
   document.body.classList.add('tour-on');
   dock.hidden=false;startBtn.hidden=true;ctrls.hidden=false;
   closePopups();tourHooks.revealAll?.();
@@ -3010,7 +3090,7 @@ const start=(idx=0)=>{
 };
 const pause=()=>{
   if(!active||paused||finished)return;
-  paused=true;pauseT0=performance.now();
+  paused=true;
   if(activeVideo&&!activeVideo.paused)activeVideo.pause();
   if(tourHooks.reelState?.()==='play')tourHooks.reelPause?.();
   updateUI();bumpActivity();
@@ -3019,7 +3099,7 @@ const resume=()=>{
   if(!active)return;
   if(finished){replay();return}
   if(!paused)return;
-  paused=false;if(pauseT0)pausedMsTotal+=performance.now()-pauseT0;pauseT0=0;
+  paused=false;
   if(activeVideo&&activeVideo.paused)activeVideo.play().catch(()=>{});
   if(tourHooks.reelState?.()==='pause')tourHooks.reelResume?.();
   wakePauseWaiters();updateUI();bumpActivity();

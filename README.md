@@ -11,7 +11,8 @@ My 2026 year in review as an interactive, cinematic web page, with its own look 
 - Swipeable stat cards for the year that count up as they come into view
 - Meet the Builder: my portrait from the studio family art, with my degree, my master's, my AI rating hours, my repos and my films as title cards that wipe in
 - The studio family portrait, revealed with a gold light sweep. A spotlight then finds Claude, Angela, Cheetah, Dex (in the laptop) and Chloe in turn, each with a documentary style name card using the roles from the portrait. Pointing at or tapping a name lights that person up
-- The reel: forty seconds of my year, cut live in the browser from real footage of my games, apps and films, with cinema bars and name cards. It never autoplays
+- A hands-free guided tour that starts after the opening titles and walks through all 21 chapters in about five minutes, holding on each one long enough to read and watch. A dock in the corner pauses, skips, jumps to any chapter, and turns sound on. Scrolling or swiping on your own pauses it
+- The reel: a 42 second highlight cut of my strongest moments (Primal Kingdom, RetroArcade 3D, Marisela's Market, CheetahCloud, VibeCut Studio and more), cut live in the browser from real footage with cinema bars and name cards. The guided tour plays it, and the original 65 second full-length reel is one tap away
 - The studio exhibition: six rooms for my flagships (Primal Kingdom, RetroArcade Grand, CheetahLab, CheetahCloud, Marisela's Market and RepoRoulette Studio) with circular reveal transitions, room footage and links to play the public ones. Private builds get a designed visual instead of screenshots
 - Behind the build: follow the development of Primal Kingdom, RetroArcade Grand, VibeCut Studio and AI Video Annotator through original footage, extracted stills and project records
 - 20 RepoRoulette Studio episodes, original footage cut from my own apps and games

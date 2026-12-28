@@ -316,6 +316,10 @@ def run(base):
         check("default highlight reel <= 50s while full-length reel preserved",
               page.evaluate("window.yr26reel.mode() === 'highlight'") and reel_durs["highlight"] <= 50.0 and reel_durs["full"] > 60.0 and "Watch full-length reel" in page.inner_text("#rlfull"),
               str(reel_durs))
+        reel_clips = page.evaluate("window.yr26reel.clips()")
+        check("highlight reel favors the strongest moments and features the flagships",
+              len(reel_clips) <= 15 and all(any(name in c for c in reel_clips) for name in
+                  ["Primal Kingdom", "RetroArcade 3D", "Marisela", "CheetahCloud"]), ", ".join(reel_clips))
         page.locator("#rlgo").tap(); time.sleep(2.5)
         c1 = page.text_content("#rlcap b")
         playing = page.evaluate("[...document.querySelectorAll('#rl video')].some(v=>!v.paused&&v.currentTime>0)")
@@ -500,8 +504,10 @@ def run(base):
             check("discreet sound control enables audio without interrupting tour",
                   not page.evaluate("window.yr26snd.isBlocked()") and not page.evaluate("window.yr26snd.isMuted()") and page.evaluate("window.yr26tour.playing()"))
         first_poster = page.inner_text("#nowT")
+        # the orbit begins after the opening settles and eases in gently, so measure once it is under way
+        page.wait_for_function("document.getElementById('tourName').textContent.includes('Frame')", timeout=8000)
         a_start = ring_angle(page)
-        time.sleep(1.1)
+        time.sleep(2.0)
         a_mid = ring_angle(page)
         check("guided tour smoothly orbits 3D gallery frames",
               abs(a_mid - a_start) > 6 and "Frame" in page.inner_text("#tourName"),
@@ -528,33 +534,33 @@ def run(base):
         time.sleep(0.5)
         check("Prev chapter returns to Opening", page.inner_text("#tourIdx") == "1/21")
 
-        # chapter menu -> high-speed tour Reel cut auto-starts
+        # chapter menu -> the guided tour plays the full highlight reel
         page.locator("#tourChapBtn").click()
         check("chapter menu lists all 21 chapters", page.locator("#tourMenu button[data-ch]").count() == 21)
         page.locator("#tourMenu button[data-ch='4']").click()
-        page.wait_for_function("document.querySelector('#rlov').hidden === true", timeout=8000)
-        time.sleep(0.9)
+        page.wait_for_function("document.querySelector('#rlov').hidden === true && document.querySelector('#rlcap b').textContent !== ''", timeout=10000)
         reel_first = page.inner_text("#rlcap b")
         reel_ok = page.evaluate("[...document.querySelectorAll('#rl video')].some(v => !v.paused && v.currentTime > 0)")
-        time.sleep(1.8)
+        page.wait_for_function("document.querySelector('#rlcap b').textContent !== " + repr(reel_first), timeout=8000)
         reel_second = page.inner_text("#rlcap b")
-        check("guided tour auto-starts fast-paced Reel",
-              reel_ok and reel_first != reel_second, f"{reel_first} -> {reel_second}")
+        check("guided tour plays the highlight reel and cuts between moments",
+              reel_ok and reel_first != reel_second and page.evaluate("window.yr26reel.mode() === 'highlight'"),
+              f"{reel_first} -> {reel_second}")
 
-        # RepoRoulette episodes: plays ~1.35s highlight burst and advances automatically
+        # RepoRoulette episodes: plays a ~4s highlight and advances automatically
         page.evaluate("window.yr26tour.go(7)")
         page.wait_for_function("document.querySelector('#reel .vid.tour-active video') !== null", timeout=6000)
         ep0_playing, ep0_st = video_playing(page, "#reel .vid:nth-child(1) video", wait=0.6)
-        page.wait_for_function("document.querySelector('#reel .vid:nth-child(3)').classList.contains('tour-active')", timeout=5000)
+        page.wait_for_function("document.querySelector('#reel .vid:nth-child(3)').classList.contains('tour-active')", timeout=10000)
         check("episode highlight burst advances automatically", ep0_playing and page.locator("#reel .vid:nth-child(3).tour-active").count() == 1, str(ep0_st))
 
-        # Short films: plays ~1.35s highlight burst and advances automatically without decision prompts
+        # Short films: plays a ~5s highlight and advances automatically without decision prompts
         page.evaluate("window.yr26tour.go(8)")
         page.wait_for_selector("#spot", state="visible", timeout=8000)
         film0_title = page.inner_text("#spotT")
         film0_playing, film0_st = video_playing(page, "#spotM video", wait=0.6)
         prompts_hidden = page.evaluate("getComputedStyle(document.querySelector('#spot .spot-acts')).display === 'none' && getComputedStyle(document.getElementById('spotTranscript')).display === 'none'")
-        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(film0_title), timeout=5000)
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(film0_title), timeout=10000)
         film1_title = page.inner_text("#spotT")
         check("short film highlight burst advances automatically without prompts",
               film0_playing and prompts_hidden and film0_title != film1_title, f"{film0_title} -> {film1_title}")
@@ -565,7 +571,7 @@ def run(base):
         pk0_title = page.inner_text("#spotT")
         pk0_loop = page.eval_on_selector("#spotM video", "v => v.loop")
         pk0_playing, pk0_st = video_playing(page, "#spotM video", wait=0.6)
-        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(pk0_title), timeout=5000)
+        page.wait_for_function("document.getElementById('spotT').textContent !== " + repr(pk0_title), timeout=10000)
         check("Primal Kingdom highlight plays without loop and advances automatically",
               pk0_playing and not pk0_loop and page.inner_text("#spotT") != pk0_title,
               f"{pk0_title} -> {page.inner_text('#spotT')} ({pk0_st})")
@@ -584,7 +590,8 @@ def run(base):
         check("guided finale rolls 2026 to 2027 and activates credits",
               page.locator("#odo.go").count() == 1 and page.locator("#credits.in").count() == 1 and page.locator("#finReplay").is_visible())
         page.locator("#tourReplay").click()
-        time.sleep(1.0)
+        # the glide back to the top takes up to ~2s at the new pacing
+        page.wait_for_function("scrollY < 100", timeout=5000)
         check("Replay restarts guided tour from chapter 1 at top",
               page.inner_text("#tourIdx") == "1/21" and page.evaluate("scrollY < 100 && window.yr26tour.playing()"))
         ctx.close()
@@ -604,17 +611,41 @@ def run(base):
         close_spot(page)
         ctx.close()
 
-        # 13. end-to-end wall-clock duration: entire journey (intro + all 21 chapters) finishes in <= 55 seconds
+        # 13. end to end as a first-time visitor: the whole story plays hands-free at a readable pace,
+        #     the reel stays under 50 seconds, and no statistic ever sits at zero on screen
         ctx = browser.new_context(viewport={"width": 1366, "height": 840})
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
         t_start = time.monotonic()
         page.goto(base, wait_until="domcontentloaded")
-        page.wait_for_function("window.yr26tour?.completed() === true", timeout=58000)
+        page.wait_for_function("window.yr26tour?.playing() === true", timeout=12000)
+        enter, stuck, zero_since = {}, [], None
+        zero_js = ("[...document.querySelectorAll('.card .big,.fig .big,#ach .big')].filter(el => {"
+                   "const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth"
+                   " && /^0(\\D|$)/.test(el.textContent.trim())}).length")
+        while time.monotonic() - t_start < 480:
+            state = page.evaluate("[window.yr26tour.chapter().index, window.yr26tour.completed()]")
+            now = time.monotonic() - t_start
+            enter.setdefault(state[0], now)
+            if page.evaluate(zero_js):
+                zero_since = zero_since or now
+                if now - zero_since > 1.5:
+                    stuck.append(f"{now:.0f}s ch{state[0]}")
+            else:
+                zero_since = None
+            if state[1]:
+                break
+            time.sleep(0.25)
         total_secs = time.monotonic() - t_start
-        check("entire presentation completes within 55 seconds max",
-              total_secs <= 55.0 and page.locator("#odo.go").count() == 1,
-              f"{total_secs:.2f}s (chapter {page.inner_text('#tourIdx')})")
+        order = sorted(enter)
+        holds = {i: (enter[order[k + 1]] if k + 1 < len(order) else total_secs) - enter[i] for k, i in enumerate(order)}
+        short = {i: round(h, 1) for i, h in holds.items() if h < 3.5}
+        check("hands-free tour plays every chapter to the end", page.evaluate("window.yr26tour.completed()") and order == list(range(21)),
+              f"{total_secs:.0f}s, chapters {order}")
+        check("every chapter holds long enough to take in (>= 3.5s)", not short, str(short))
+        check("the tour's reel chapter stays under 50 seconds", holds.get(4, 99) < 50, f"{holds.get(4, 0):.1f}s")
+        check("whole presentation stays within about six minutes", total_secs < 400, f"{total_secs:.0f}s")
+        check("no statistic sits at zero on screen during the tour", not stuck, ", ".join(stuck[:5]))
         ctx.close()
 
         check("no console errors", not errors, "; ".join(errors[:3]))
