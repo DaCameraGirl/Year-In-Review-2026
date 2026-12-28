@@ -4,9 +4,23 @@ Engineering checkpoint. Read this first, then `AGENTS.md`. Last updated 2026-12-
 
 ## Where things stand
 
-- **Live site:** `main` at `9cccca2`. Nothing in this checkpoint has been deployed.
-- **Ready for release review:** branch `polish/post-submission`, based on that `main`.
-- **Archive:** branch `wip/five-minute-tour-2026-12-18` keeps the unfinished December 18 work exactly as it was found. The submitted site went a different way (a seven chapter highlight edition), so do not merge the archive as it is.
+**On hold, no active session.** Angela will review first. Until Angela approves, do not merge to `main` or change the public site's content.
+
+- **Live site:** `main` at `9cccca2`. The live page was compared with that commit on 2026-12-28 and matches (ignoring line endings). Nothing in this checkpoint has been deployed.
+- **Ready for release review:** branch `polish/post-submission`, based on that `main`. The tested code is commit `6c5923e`; later commits on the branch change only this file. No pull request is open.
+
+### Branches
+
+All are on GitHub. Keep every one of them.
+
+| Branch | Commit | Purpose |
+| --- | --- | --- |
+| `main` | `9cccca2` | Live site |
+| `polish/post-submission` | `6c5923e` plus handoff notes | Finished fixes, awaiting approval |
+| `wip/five-minute-tour-2026-12-18` | `265b4a6` | Archive of the unfinished December 18 work, exactly as found. The submitted site went a different way (a seven chapter highlight edition), so do not merge it as it is |
+| `submission/year-in-review-final-2026-12-18` | `aa7748b` | Submission history |
+| `fix/mobile-auto-progression-2026-12-18` | `4a6afdf` | Already merged through pull request 2 |
+| `review/primal-production-stats` | `8c937df` | Unmerged, December 15, not reviewed here |
 
 ## What `polish/post-submission` changes
 
@@ -32,8 +46,19 @@ Not run: Firefox and WebKit, physical phones, and the axe accessibility audit (l
 
 ## Open items
 
-1. Angela: approve or decline releasing `polish/post-submission` to `main`.
-2. After a release, run both test files again with `--base` pointed at the live site.
-3. Idea kept in the archive branch, not on the live site: highlight reel frames for Marisela's Market and CheetahCloud, and a spotlight on flagship project cards.
-4. Branch `review/primal-production-stats` (December 15) is unmerged. It predates this checkpoint and was not touched.
-5. The Music Mash Lab link returned HTTP 503 on 2026-12-28. The fault is in that app, not in this repository. All other public links responded.
+Decisions for Angela:
+
+1. Finish the content review of the live site. The notes are kept privately, outside this repository.
+2. Then approve or decline releasing `polish/post-submission` to `main`.
+3. Decide whether to add the DaCameraGirl Studios creator credit. Neither `main` nor the fixes branch has it yet.
+
+After a release: run both test files again with `--base` pointed at the live site.
+
+Other notes:
+
+- Idea kept in the archive branch, not on the live site: highlight reel frames for Marisela's Market and CheetahCloud, and a spotlight on flagship project cards.
+- The Music Mash Lab link returned HTTP 503 on 2026-12-28. The fault is in that app, not in this repository. All other public links responded.
+
+## To resume
+
+`git fetch`, check out `polish/post-submission`, confirm `git status` is clean and that `origin/main` is still `9cccca2`, then start with the decisions above.
